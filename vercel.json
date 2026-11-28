@@ -486,6 +486,11 @@
       "source": "/notice/cbse-058847ec63",
       "destination": "/notice/enrolment-of-experienced-teachers-as-mentors-under-the-mentoring-initiative-for",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-f800333384",
+      "destination": "/notice/cctv-surveillance-requirements-for-ctet-examination-centres-december-2026",
+      "permanent": true
     }
   ],
   "rewrites": [
