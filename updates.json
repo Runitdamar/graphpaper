@@ -838,5 +838,15 @@
     "status": "approved",
     "auto": true,
     "slug": "enrolment-of-experienced-teachers-as-mentors-under-the-mentoring-initiative-for"
+  },
+  {
+    "id": "cbse-f800333384",
+    "tag": "Circular",
+    "title": "CCTV Surveillance requirements for CTET examination centres - December 2026",
+    "date": "2026-11-28",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/CCTV_Surveillance_Requirement_CTET_December_28112026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
