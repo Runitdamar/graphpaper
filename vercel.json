@@ -496,6 +496,11 @@
       "source": "/notice/cbse-156b1c5b0d",
       "destination": "/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drug-free",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-8886a3da28",
+      "destination": "/notice/mandatory-installation-of-cctv-surveillance-systems-in-schools-for-eligibility",
+      "permanent": true
     }
   ],
   "rewrites": [
