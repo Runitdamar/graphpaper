@@ -173,7 +173,7 @@ VIEWS.welcome = function(){
    '<h1 style="font-size:clamp(34px,7vw,56px);margin-bottom:12px">Hi there! Which class are you in?</h1>' +
    '<p style="margin:0 auto 32px;color:var(--mut);max-width:460px">Pick your class and, for Class 11 and 12, your stream, and we’ll set up your page.</p>' +
    pickerCard() +
-   '<div style="margin-top:20px"><a href="#/home" style="font-weight:700;text-decoration:underline">Skip for now</a></div></div></div>';
+   (ST.cls ? '<div style="margin-top:20px"><a href="#/home" style="font-weight:700;text-decoration:underline">Keep Class ' + ST.cls + '</a></div>' : '') + '</div></div>';
 };
 
 VIEWS.booklist = function(){
@@ -216,11 +216,11 @@ function landing(){
     '<h1 id="pg" tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.08;margin:0 0 16px">Your school year, all in one cozy place.</h1>' +
     '<p style="color:var(--mut);margin:0 0 22px;max-width:520px;font-size:18px">NCERT books, the syllabus and official CBSE notices for Class 9 to 12. Free, with no sign-up.</p>' +
     '<div style="display:flex;flex-wrap:wrap;gap:10px;font-weight:700;font-size:15px"><span class="pill" style="background:var(--a3);padding:6px 14px">Class 9 to 12</span><span class="pill" style="background:var(--a4);padding:6px 14px">Official sources only</span><span class="pill" style="background:var(--a5);padding:6px 14px">Free</span></div>' +
-    '<p style="margin:24px 0 0"><a href="#/updates" style="font-weight:700;text-decoration:underline">Just browsing? See the latest CBSE updates</a></p></div>' +
+    '</div>' +
     '<div id="boards" style="scroll-margin-top:16px"><div class="fr" style="font-weight:600;font-size:26px;margin:0 0 12px">Let\u2019s set up your page</div>' + pickerCard() + '</div></div>' +
     '<div class="wrap sec"><h2 style="font-size:34px;margin:0 0 8px">What you\u2019ll find here</h2><p style="margin:0 0 24px;color:var(--mut);max-width:560px">Everything links to the official CBSE and NCERT websites. We never host the files ourselves.</p>' +
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">' +
-    featCard("--a1", "news", "Official updates", "CBSE circulars, date sheets and results, newest first.", "#/updates") +
+    featCard("--a1", "news", "Official updates", "CBSE circulars, date sheets and results, newest first. Pick your class to start.", "#/home?s=boards") +
     featCard("--a3", "book", "NCERT books", "Class 9 to 12, chapter by chapter, with a whole-book download and a printable book list. Pick your class to start.", "#/home?s=boards") +
     featCard("--a2", "doc", "Syllabus and papers", "The official 2026-27 syllabus, sample papers and question banks where CBSE publishes them. Pick your class to start.", "#/home?s=boards") +
     '</div></div>' +
@@ -229,7 +229,7 @@ function landing(){
     howStep(2, "Get your page", "Books, syllabus, papers and notices show up for your class and stream, with the rest tucked away.") +
     howStep(3, "Open the official source", "Every link goes straight to CBSE or NCERT, so what you read is what the board published.") +
     '</div></div></div>' +
-    (latest.length ? '<div class="wrap sec" style="padding-bottom:64px"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px"><h2 style="font-size:34px;margin:0">Fresh from CBSE</h2><a class="btn dark" href="#/updates" style="display:inline-flex;padding:12px 26px">See all updates</a></div><div class="grid g3">' + latest.map(function(x){ return noticeCard(x); }).join("") + '</div></div>' : '');
+    (latest.length ? '<div class="wrap sec" style="padding-bottom:64px"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px"><h2 style="font-size:34px;margin:0">Fresh from CBSE</h2></div><div class="grid g3">' + latest.map(function(x){ return noticeCard(x); }).join("") + '</div></div>' : '');
 }
 VIEWS.home = function(){ return ST.cls ? homeReturning() : landing(); };
 function shelfCard(bg, icon, title, text, href){
@@ -864,6 +864,7 @@ function route(keepScroll){
   if (!VIEWS[name]) name = "notfound";
   if (name === "updates" && r.arg && !UCAT[r.arg] && !/^class-(9|1[0-2])$/.test(r.arg)) name = "notfound";
   if (name === "class" && r.cls && hasStreams(r.cls) && !r.stream) name = "streams";
+  if (!ST.cls && /^(class|subject|chapter|books|syllabus|papers|sqp|pyq|qbank|booklist)$/.test(name)) name = "welcome";
   if (ST.cls && hasStreams(ST.cls) && !ST.streamSet && /^(class|books|syllabus|papers|sqp|pyq|qbank|booklist)$/.test(name)){ ST.wc = ST.wc || ST.cls; name = "welcome"; }
   if (!keepScroll){
     if (name !== "updates" || !ST.fromSearch){ if (name === "updates" || ST.navFrom === "updates"){ ST.type = "all"; ST.q = ""; ST.ub = "all"; ST.fs = ""; ST.fsub = ""; ST.fy = ""; } }
@@ -878,6 +879,7 @@ function route(keepScroll){
   setBusy();
   $("#hdr").hidden = $("#foot").hidden = (name === "welcome");
   if (name !== "welcome") applyClass();
+  var tnav = $("#topnav nav"); if (tnav) tnav.hidden = (name === "home" && !ST.cls);
   $("#view").innerHTML = VIEWS[name](r);
   if (name === "status") statRun();
   markNav(name);
