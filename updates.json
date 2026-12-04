@@ -871,5 +871,15 @@
     "status": "approved",
     "auto": true,
     "slug": "mandatory-installation-of-cctv-surveillance-systems-in-schools-for-eligibility"
+  },
+  {
+    "id": "cbse-ddd81e5afb",
+    "tag": "Circular",
+    "title": "Online portal for aviling exemptions/facilities by CWSN students in examinations - reg.",
+    "date": "2026-12-04",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Online_Portal_Facilities_CWSN_04122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
