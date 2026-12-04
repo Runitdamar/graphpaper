@@ -501,6 +501,11 @@
       "source": "/notice/cbse-8886a3da28",
       "destination": "/notice/mandatory-installation-of-cctv-surveillance-systems-in-schools-for-eligibility",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-ddd81e5afb",
+      "destination": "/notice/online-portal-for-aviling-exemptions-facilities-by-cwsn-students-in",
+      "permanent": true
     }
   ],
   "rewrites": [
