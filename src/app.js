@@ -891,6 +891,7 @@ function route(keepScroll){
     if (tgt) tgt.scrollIntoView({behavior: "smooth"}); else if (back) restoreScroll(back); else window.scrollTo(0, 0);
     var pg = $("#pg"); if (pg && !tgt) pg.focus({preventScroll:true});
   }
+  popups(name);
 }
 function setStream(v){
   ST.stream = v; ST.ws = v; ST.streamSet = true;
@@ -902,12 +903,80 @@ function setClass(v){
   applyClass();
 }
 
+/* ---------- pop-up card and first-visit tour ---------- */
+var TOUR = [
+  {t:"This is your class page", p:"The cards at the top show what CBSE is doing right now, with the date we last checked. Everything below is for your class only."},
+  {t:"Your study shelf", p:"Books, syllabus, sample papers, past papers and question banks sit in one place. Tick off chapters as you finish them."},
+  {t:"Notices in plain words", p:"New CBSE notices appear under Updates, tagged by type. Tap one to read it. You can change your class any time from the top menu."}
+];
+var PU = {open:false, tour:0, last:null};
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function popSeen(){ try { var a = JSON.parse(lsGet("gp-pop", "[]")); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function popPick(){
+  if (!ST.cls || !ST.loaded) return null;
+  var seen = popSeen(), best = null, bt = 0;
+  if (lsGet("gp-popd", "") === new Date().toDateString()) return null;
+  ST.items.forEach(function(x){
+    if (seen.indexOf(String(x.id)) > -1) return;
+    var t = new Date(x.date + "T00:00:00").getTime(), age = (Date.now() - t) / 864e5;
+    if (isNaN(age) || age < -1) return;
+    var named = noticeClasses(x), mine = named.indexOf(+ST.cls) > -1, big = x.tag === "Date Sheet" || x.tag === "Result" || x.tag === "Syllabus Change";
+    var ok = big && (mine || !named.length) && age <= 45;
+    if (ok && t > bt){ best = x; bt = t; }
+  });
+  return best;
+}
+function popClose(){
+  var m = $("#pop"); if (!m) return;
+  m.parentNode.removeChild(m); PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
+  if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
+}
+function popShow(inner){
+  popClose();
+  PU.last = D.activeElement;
+  var m = D.createElement("div"); m.id = "pop"; m.className = "pop"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pop-t");
+  m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="pop-c">' + inner + '</div>';
+  $("#app").appendChild(m); PU.open = true; rewriteLinks();
+  var f = m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
+}
+function tourShow(i){
+  var s = TOUR[i], dots = "";
+  for (var k = 0; k < TOUR.length; k++) dots += '<span class="pop-dot" ' + (k === i ? 'data-on="1"' : '') + '></span>';
+  popShow('<div class="pop-k">Quick tour · ' + (i + 1) + ' of ' + TOUR.length + '</div><h2 id="pop-t">' + esc(s.t) + '</h2><p>' + esc(s.p) + '</p>' +
+    '<div class="pop-dots" aria-hidden="true">' + dots + '</div>' +
+    '<div class="pop-row"><button class="pop-skip" data-act="tourx">' + (i < TOUR.length - 1 ? 'Skip tour' : '') + '</button>' +
+    '<button class="btn dark" data-first data-act="' + (i < TOUR.length - 1 ? "tourn" : "tourx") + '">' + (i < TOUR.length - 1 ? "Next" : "Got it") + '</button></div>');
+  PU.tour = i + 1;
+}
+function popNotice(x){
+  lsSet("gp-popd", new Date().toDateString());
+  var seen = popSeen(); seen.push(String(x.id)); lsSet("gp-pop", JSON.stringify(seen.slice(-60)));
+  var t = typeOf(x);
+  popShow('<div class="pop-k"><span class="pill" style="background:var(' + t.c + ')">' + esc(t.label) + '</span> ' + esc(fmt(x.date)) + '</div>' +
+    '<h2 id="pop-t">' + esc(x.title) + '</h2>' + (x.summary ? '<p>' + esc(x.summary.length > 170 ? x.summary.slice(0, 167).replace(/\s+\S*$/, "") + "…" : x.summary) + '</p>' : '') +
+    '<div class="pop-row"><button class="pop-skip" data-act="popx">Not now</button>' +
+    '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read notice</a></div>');
+}
+function popups(name){
+  if (name === "welcome" || !ST.cls || !ST.loaded) { if (name === "welcome") popClose(); return; }
+  if (PU.open) return;
+  if (ST.tour && lsGet("gp-tour", "") !== "1"){ ST.tour = false; setTimeout(function(){ if (!PU.open) tourShow(0); }, 500); return; }
+  if (ST.popDone || name === "status" || name === "notice") return;
+  var x = popPick(); if (!x) return;
+  ST.popDone = true;
+  setTimeout(function(){ if (!PU.open && ST.cls) popNotice(x); }, 1200);
+}
+
 /* ---------- events ---------- */
 ["click", "input", "change", "submit", "keydown"].forEach(function(ev){ document.addEventListener(ev, function(){ HYD = false; }, true); });
 D.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]"); if (!el) return;
   var a = el.dataset.act, v = el.dataset.v;
   if (a === "setcls"){ setClass(v); route(true); var d = $("#clsmenu"); if (d) d.open = false; }
+  else if (a === "popx"){ popClose(); }
+  else if (a === "tourn"){ tourShow(PU.tour); }
+  else if (a === "tourx"){ lsSet("gp-tour", "1"); popClose(); }
   else if (a === "print"){ window.print(); }
   else if (a === "tick"){
     var tk = el.dataset.k; if (DONE[tk]) delete DONE[tk]; else DONE[tk] = 1; saveDone();
@@ -937,7 +1006,7 @@ D.addEventListener("click", function(e){
   else if (a === "wc"){ ST.wc = v; route(true); var wa = $("#app"); wa.dataset.c = v; if (+v >= 9) wa.dataset.s = "1"; else delete wa.dataset.s; }
   else if (a === "copyfeed"){ var fu = $("#feedurl").textContent, cm = $("#copymsg"); if (navigator.clipboard) navigator.clipboard.writeText(fu).then(function(){ cm.textContent = "Copied."; }, function(){ cm.textContent = "Press and hold the address to copy it."; }); else cm.textContent = "Press and hold the address to copy it."; }
   else if (a === "statrun"){ statRun(true); statPaint(); }
-  else if (a === "wgo"){ var we = $("#werr"); if (!ST.wc){ we.textContent = "Please pick your class first."; we.hidden = false; return; } if (hasStreams(ST.wc) && !ST.ws){ we.textContent = "Please pick your stream first."; we.hidden = false; return; } setClass(ST.wc); if (hasStreams(ST.wc)) setStream(ST.ws); go("/"); }
+  else if (a === "wgo"){ var we = $("#werr"); if (!ST.wc){ we.textContent = "Please pick your class first."; we.hidden = false; return; } if (hasStreams(ST.wc) && !ST.ws){ we.textContent = "Please pick your stream first."; we.hidden = false; return; } var firstPick = !ST.cls; setClass(ST.wc); if (hasStreams(ST.wc)) setStream(ST.ws); if (firstPick) ST.tour = true; go("/"); }
   else if (a === "sxchip"){ if (!$("#resources")){ ST.sxq = v; go(toPath("#/class")); return; } var qi = $("#sxq"); if (qi) qi.value = v; sxFilter(v); var rs = $("#resources"); if (rs) rs.scrollIntoView({behavior: "smooth"}); }
   else if (a === "ut"){ ST.type = v; route(true); }
   else if (a === "uf"){ var uk = el.dataset.k; ST[uk] = ST[uk] === v ? "" : v; route(true); }
@@ -983,6 +1052,11 @@ D.addEventListener("click", function(e){
 });
 window.addEventListener("popstate", function(){ clearTimeout(scrT); POP = true; route(); });
 window.addEventListener("hashchange", function(){ if (/^#\//.test(location.hash)) go(toPath(location.hash), true); });
+D.addEventListener("keydown", function(e){
+  if (!PU.open) return;
+  if (e.key === "Escape"){ e.preventDefault(); popClose(); }
+  else if (e.key === "Tab"){ var f = $("#pop").querySelectorAll("button,a[href]"); if (!f.length) return; var fi = f[0], la = f[f.length - 1]; if (e.shiftKey && D.activeElement === fi){ e.preventDefault(); la.focus(); } else if (!e.shiftKey && D.activeElement === la){ e.preventDefault(); fi.focus(); } }
+});
 D.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "sxq" && !$("#resources")){ e.preventDefault(); ST.sxq = e.target.value; go(toPath("#/class")); } });
 /* The moving strip holds for 2.5 seconds when touched or hovered, then moves on by itself. */
 (function(){
