@@ -879,7 +879,7 @@ function route(keepScroll){
   setBusy();
   $("#hdr").hidden = $("#foot").hidden = (name === "welcome");
   if (name !== "welcome") applyClass();
-  var tnav = $("#topnav nav"); if (tnav) tnav.hidden = (name === "home" && !ST.cls);
+  document.documentElement.classList.toggle("nocls", !ST.cls);
   $("#view").innerHTML = VIEWS[name](r);
   if (name === "status") statRun();
   markNav(name);
