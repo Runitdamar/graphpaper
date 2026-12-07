@@ -882,5 +882,25 @@
     "status": "approved",
     "auto": true,
     "slug": "online-portal-for-aviling-exemptions-facilities-by-cwsn-students-in"
+  },
+  {
+    "id": "cbse-9b61427f60",
+    "tag": "Circular",
+    "title": "Guidelines and Standard Operating Procedure (SOP) for Conduct of Practical Examinations/Project Work/Internal Assessment – 2027",
+    "date": "2026-12-07",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Guidelines_SOP_Conduct_Practical_Examinations_07122026.pdf",
+    "status": "approved",
+    "auto": true
+  },
+  {
+    "id": "cbse-b18df69610",
+    "tag": "Circular",
+    "title": "Prior Intimation and Preparatory Measures for Registration of Students in Classes IX and XI for the Academic Session 2026-27 - Reg.",
+    "date": "2026-12-07",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Prior_Intimation_Preparatory_Measures_Registration_07122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
