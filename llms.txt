@@ -1,6 +1,6 @@
 # GraphPaper
 
-> GraphPaper is a free study hub for CBSE Classes 9 to 12. It does not host files: it links to NCERT and CBSE official sources (4023 links, 2592 PDFs, 1430 whole-book ZIPs, all re-checked every week) and shows CBSE notices within about 20 minutes of publication. GraphPaper is not an official board website.
+> GraphPaper is a free study hub for CBSE Classes 9 to 12. It does not host files: it links to NCERT and CBSE official sources (4025 links, 2594 PDFs, 1430 whole-book ZIPs, all re-checked every week) and shows CBSE notices within about 20 minutes of publication. GraphPaper is not an official board website.
 
 ## Classes 9 to 12
 
@@ -24,6 +24,8 @@
 
 ## Latest CBSE notices
 
+- [Guidelines and Standard Operating Procedure (SOP) for Conduct of Practical Examinations/Project Work/Internal Assessment – 2027](https://graphpaper.co.in/notice/guidelines-and-standard-operating-procedure-sop-for-conduct-of-practical): published 2026-12-07
+- [Prior Intimation and Preparatory Measures for Registration of Students in Classes IX and XI for the Academic Session 2026-27 - Reg.](https://graphpaper.co.in/notice/prior-intimation-and-preparatory-measures-for-registration-of-students-in): published 2026-12-07
 - [Online portal for aviling exemptions/facilities by CWSN students in examinations - reg.](https://graphpaper.co.in/notice/online-portal-for-aviling-exemptions-facilities-by-cwsn-students-in): published 2026-12-04
 - [Display of NCB Awareness Poster 'Nasha Mukt Vidyalaya - Our School is a Drug-Free Campus' in CBSE-Affiliated Schools - Reg.](https://graphpaper.co.in/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drug-free): published 2026-12-02
 - [Mandatory Installation of CCTV Surveillance Systems in Schools for Eligibility as Examination Centres for CBSE Class X and Class XII Board Examination, 2027 - reg.](https://graphpaper.co.in/notice/mandatory-installation-of-cctv-surveillance-systems-in-schools-for-eligibility): published 2026-12-02
@@ -32,8 +34,6 @@
 - [Enrolment of Experienced Teachers as Mentors under the Mentoring Initiative for Teaching, Research and Assessment (MITRA)](https://graphpaper.co.in/notice/enrolment-of-experienced-teachers-as-mentors-under-the-mentoring-initiative-for): published 2026-11-17
 - [Providing OSM Evaluation Data on IPS Spot Evaluation Portal 2026 and Enabling CNSs to Complete and Freeze IPS Data for Processing of Release of Payments](https://graphpaper.co.in/notice/providing-osm-evaluation-data-on-ips-spot-evaluation-portal-2026-and-enabling): published 2026-11-13
 - [Circular regarding Subject-wise Marks Bifurcation of Class X/XII, Examination 2026-27](https://graphpaper.co.in/notice/circular-regarding-subject-wise-marks-bifurcation-of-class-x-xii-examination-2026-11-06): published 2026-11-06
-- [Date Sheet for Class X and Class XII Board Examinations, 2027](https://graphpaper.co.in/notice/date-sheet-for-class-x-and-class-xii-board-examinations-2027): published 2026-11-06
-- [Result of Class XII Special Examination – West Asia (2026) Available on DigiLocker](https://graphpaper.co.in/notice/result-of-class-xii-special-examination-west-asia-2026-available-on-digilocker): published 2026-11-06
 
 ## Optional
 

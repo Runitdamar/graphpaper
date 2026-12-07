@@ -506,6 +506,16 @@
       "source": "/notice/cbse-ddd81e5afb",
       "destination": "/notice/online-portal-for-aviling-exemptions-facilities-by-cwsn-students-in",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-9b61427f60",
+      "destination": "/notice/guidelines-and-standard-operating-procedure-sop-for-conduct-of-practical",
+      "permanent": true
+    },
+    {
+      "source": "/notice/cbse-b18df69610",
+      "destination": "/notice/prior-intimation-and-preparatory-measures-for-registration-of-students-in",
+      "permanent": true
     }
   ],
   "rewrites": [

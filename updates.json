@@ -891,7 +891,8 @@
     "summary": "",
     "url": "https://www.cbse.gov.in/cbsenew/documents/Guidelines_SOP_Conduct_Practical_Examinations_07122026.pdf",
     "status": "approved",
-    "auto": true
+    "auto": true,
+    "slug": "guidelines-and-standard-operating-procedure-sop-for-conduct-of-practical"
   },
   {
     "id": "cbse-b18df69610",
@@ -901,6 +902,7 @@
     "summary": "",
     "url": "https://www.cbse.gov.in/cbsenew/documents/Prior_Intimation_Preparatory_Measures_Registration_07122026.pdf",
     "status": "approved",
-    "auto": true
+    "auto": true,
+    "slug": "prior-intimation-and-preparatory-measures-for-registration-of-students-in"
   }
 ]
