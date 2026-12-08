@@ -516,6 +516,11 @@
       "source": "/notice/cbse-b18df69610",
       "destination": "/notice/prior-intimation-and-preparatory-measures-for-registration-of-students-in",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-012b0c0f41",
+      "destination": "/notice/introduction-of-open-house-affiliation-meeting-oham-for-single-window-redressal",
+      "permanent": true
     }
   ],
   "rewrites": [
