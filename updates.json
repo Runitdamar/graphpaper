@@ -915,5 +915,25 @@
     "status": "approved",
     "auto": true,
     "slug": "introduction-of-open-house-affiliation-meeting-oham-for-single-window-redressal"
+  },
+  {
+    "id": "cbse-a8543abf37",
+    "tag": "Circular",
+    "title": "Strict Compliance with Attendance requirements under the CBSE Examination Bye-Laws For Board Examinations 2026–2027 – Reg.",
+    "date": "2026-12-10",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Strict_Compliance_attendance_10122026.pdf",
+    "status": "approved",
+    "auto": true
+  },
+  {
+    "id": "cbse-767485a57f",
+    "tag": "Circular",
+    "title": "Provisions For Students Participating In National/International Sports Events And International Olympiads – Reg.",
+    "date": "2026-12-10",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Provisions_students_participating_10122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
