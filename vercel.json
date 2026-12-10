@@ -521,6 +521,16 @@
       "source": "/notice/cbse-012b0c0f41",
       "destination": "/notice/introduction-of-open-house-affiliation-meeting-oham-for-single-window-redressal",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-a8543abf37",
+      "destination": "/notice/strict-compliance-with-attendance-requirements-under-the-cbse-examination-bye",
+      "permanent": true
+    },
+    {
+      "source": "/notice/cbse-767485a57f",
+      "destination": "/notice/provisions-for-students-participating-in-national-international-sports-events",
+      "permanent": true
     }
   ],
   "rewrites": [

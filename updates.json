@@ -924,7 +924,8 @@
     "summary": "",
     "url": "https://www.cbse.gov.in/cbsenew/documents/Strict_Compliance_attendance_10122026.pdf",
     "status": "approved",
-    "auto": true
+    "auto": true,
+    "slug": "strict-compliance-with-attendance-requirements-under-the-cbse-examination-bye"
   },
   {
     "id": "cbse-767485a57f",
@@ -934,6 +935,7 @@
     "summary": "",
     "url": "https://www.cbse.gov.in/cbsenew/documents/Provisions_students_participating_10122026.pdf",
     "status": "approved",
-    "auto": true
+    "auto": true,
+    "slug": "provisions-for-students-participating-in-national-international-sports-events"
   }
 ]
