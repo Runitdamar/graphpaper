@@ -937,5 +937,15 @@
     "status": "approved",
     "auto": true,
     "slug": "provisions-for-students-participating-in-national-international-sports-events"
+  },
+  {
+    "id": "cbse-3ac23c7718",
+    "tag": "Circular",
+    "title": "Press Release : CBSE successfully conducts the 22nd Edition of Central Teacher Eligibility Test (CTET)",
+    "date": "2026-12-13",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/CTET_Press_Release_13122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
