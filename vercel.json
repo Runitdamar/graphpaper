@@ -531,6 +531,11 @@
       "source": "/notice/cbse-767485a57f",
       "destination": "/notice/provisions-for-students-participating-in-national-international-sports-events",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-3ac23c7718",
+      "destination": "/notice/press-release-cbse-successfully-conducts-the-22nd-edition-of-central-teacher",
+      "permanent": true
     }
   ],
   "rewrites": [
