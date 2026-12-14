@@ -502,3 +502,13 @@ a.sx-rc:not(.sm):hover::after{background:var(--deep);color:var(--paper)}
 @keyframes popfade{from{opacity:0}to{opacity:1}}
 @media (min-width:640px){.pop{align-items:center}}
 @media (prefers-reduced-motion:reduce){.pop-c,.pop-bd{animation:none}}
+
+/* coachmark mode: spotlight ring plus a small floating card near the feature */
+.pop.tour{display:block;padding:0}
+.pop.tour .pop-bd{background:transparent;animation:none}
+.tour-ring{position:fixed;z-index:1;border-radius:18px;border:3px solid #fff;box-shadow:0 0 0 100vmax rgba(14,20,28,.58);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s,opacity .2s}
+.pop.tour .pop-c{position:fixed;z-index:2;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:340px;padding:16px 18px 14px;border-radius:22px;animation:none}
+.pop.tour .pop-c h2{font-size:19px;margin:6px 0 6px}
+.pop.tour .pop-c p{font-size:15px;margin:0 0 12px}
+.pop.tour .pop-dots{margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){.tour-ring{transition:none}}

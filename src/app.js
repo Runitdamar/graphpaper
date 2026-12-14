@@ -905,9 +905,9 @@ function setClass(v){
 
 /* ---------- pop-up card and first-visit tour ---------- */
 var TOUR = [
-  {t:"This is your class page", p:"The cards at the top show what CBSE is doing right now, with the date we last checked. Everything below is for your class only."},
-  {t:"Your study shelf", p:"Books, syllabus, sample papers, past papers and question banks sit in one place. Tick off chapters as you finish them."},
-  {t:"Notices in plain words", p:"New CBSE notices appear under Updates, tagged by type. Tap one to read it. You can change your class any time from the top menu."}
+  {sel:"#nv-sh", t:"Your study shelf", p:"Books, syllabus, sample papers, past papers and question banks for your class sit here. Tick off chapters as you finish them."},
+  {sel:"#status .grid > *", t:"What CBSE is up to", p:"These cards answer the questions students ask most, like whether the date sheet is out, with the date we last checked."},
+  {sel:"#notices .sx-nl > li:first-child", t:"Notices in plain words", p:"New CBSE notices show up here, tagged by type. Tap one to read it. You can change your class any time from the pill at the top."}
 ];
 var PU = {open:false, tour:0, last:null};
 function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
@@ -941,13 +941,36 @@ function popShow(inner){
   var f = m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
 }
 function tourShow(i){
-  var s = TOUR[i], dots = "";
+  var s = TOUR[i], dots = "", tg = s.sel && $(s.sel);
   for (var k = 0; k < TOUR.length; k++) dots += '<span class="pop-dot" ' + (k === i ? 'data-on="1"' : '') + '></span>';
-  popShow('<div class="pop-k">Quick tour · ' + (i + 1) + ' of ' + TOUR.length + '</div><h2 id="pop-t">' + esc(s.t) + '</h2><p>' + esc(s.p) + '</p>' +
+  var last = i === TOUR.length - 1;
+  popShow('<div class="pop-k">Quick tour \u00b7 ' + (i + 1) + ' of ' + TOUR.length + '</div><h2 id="pop-t">' + esc(s.t) + '</h2><p>' + esc(s.p) + '</p>' +
     '<div class="pop-dots" aria-hidden="true">' + dots + '</div>' +
-    '<div class="pop-row"><button class="pop-skip" data-act="tourx">' + (i < TOUR.length - 1 ? 'Skip tour' : '') + '</button>' +
-    '<button class="btn dark" data-first data-act="' + (i < TOUR.length - 1 ? "tourn" : "tourx") + '">' + (i < TOUR.length - 1 ? "Next" : "Got it") + '</button></div>');
+    '<div class="pop-row"><button class="pop-skip" data-act="tourx">' + (last ? '' : 'Skip tour') + '</button>' +
+    '<button class="btn dark" data-first data-act="' + (last ? "tourx" : "tourn") + '">' + (last ? "Got it" : "Next") + '</button></div>');
   PU.tour = i + 1;
+  var m = $("#pop");
+  if (tg){
+    m.classList.add("tour");
+    var ring = D.createElement("div"); ring.className = "tour-ring"; ring.setAttribute("aria-hidden", "true"); m.insertBefore(ring, m.querySelector(".pop-c"));
+    var r0 = tg.getBoundingClientRect(), y = i === 0 ? 0 : Math.max(0, r0.top + window.pageYOffset - 84);
+    window.scrollTo({top: y, behavior: "instant"});
+    tourPlace();
+  }
+}
+function tourPlace(){
+  var m = $("#pop"), ring = m && m.querySelector(".tour-ring"); if (!ring) return;
+  var i = PU.tour - 1, tg = TOUR[i] && $(TOUR[i].sel), c = m.querySelector(".pop-c"); if (!tg) return;
+  var r = tg.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth, pad = 8;
+  var top = Math.max(pad, r.top - pad), bot = Math.min(vh - pad, r.bottom + pad), left = Math.max(pad, r.left - pad), right = Math.min(vw - pad, r.right + pad);
+  if (bot <= top || right <= left){ ring.style.opacity = "0"; return; }
+  ring.style.opacity = "1";
+  ring.style.cssText += ";top:" + top + "px;left:" + left + "px;width:" + (right - left) + "px;height:" + (bot - top) + "px";
+  var ch = c.offsetHeight, gap = 14, cy;
+  if (bot + gap + ch <= vh - 8) cy = bot + gap;
+  else if (top - gap - ch >= 8) cy = top - gap - ch;
+  else cy = vh - ch - 12;
+  c.style.top = cy + "px";
 }
 function popNotice(x){
   lsSet("gp-popd", new Date().toDateString());
@@ -958,6 +981,7 @@ function popNotice(x){
     '<div class="pop-row"><button class="pop-skip" data-act="popx">Not now</button>' +
     '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read notice</a></div>');
 }
+window.addEventListener("resize", tourPlace); window.addEventListener("scroll", tourPlace, {passive: true});
 function popups(name){
   if (name === "welcome" || !ST.cls || !ST.loaded) { if (name === "welcome") popClose(); return; }
   if (PU.open) return;
