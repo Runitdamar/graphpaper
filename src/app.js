@@ -932,11 +932,11 @@ function popClose(){
   m.parentNode.removeChild(m); PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
   if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
 }
-function popShow(inner){
+function popShow(inner, cls){
   popClose();
   PU.last = D.activeElement;
   var m = D.createElement("div"); m.id = "pop"; m.className = "pop"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pop-t");
-  m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="pop-c">' + inner + '</div>';
+  m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="pop-c' + (cls ? " " + cls : "") + '">' + inner + '</div>';
   $("#app").appendChild(m); PU.open = true; rewriteLinks();
   var f = m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
 }
@@ -972,14 +972,36 @@ function tourPlace(){
   else cy = vh - ch - 12;
   c.style.top = cy + "px";
 }
+var PN = {
+  "Date Sheet": {k:"Date sheet", h:"A new date sheet is available.", d:"Subject-wise dates and timings are in the official notice."},
+  "Result": {k:"Result", h:"A new result has been declared.", d:"The official notice says how to see it."},
+  "Syllabus Change": {k:"Syllabus", h:"The syllabus has changed.", d:"The official notice lists what is different."}
+};
+function pnArt(tag){
+  var a = '<svg viewBox="0 0 200 110" width="100%" height="110" aria-hidden="true" focusable="false"><rect x="-400" width="1000" height="110" fill="rgba(255,255,255,.08)"/>';
+  if (tag === "Date Sheet"){
+    a += '<rect x="58" y="18" width="84" height="80" rx="8" fill="#F7F8FA"/><rect x="58" y="18" width="84" height="22" rx="8" fill="var(--a2)"/><rect x="58" y="32" width="84" height="8" fill="var(--a2)"/>' +
+      '<g fill="#171D27"><rect x="74" y="10" width="5" height="16" rx="2.5"/><rect x="121" y="10" width="5" height="16" rx="2.5"/></g><g fill="var(--soft)">';
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) a += '<rect x="' + (68 + c * 14) + '" y="' + (50 + r * 16) + '" width="9" height="9" rx="2"' + (r === 1 && c === 2 ? ' fill="var(--a2)"' : '') + '/>';
+    a += '</g>';
+  } else if (tag === "Result"){
+    a += '<rect x="66" y="14" width="68" height="84" rx="8" fill="#F7F8FA"/><g stroke="var(--soft)" stroke-width="4" stroke-linecap="round"><path d="M78 34h44M78 48h44M78 62h26"/></g><circle cx="122" cy="78" r="15" fill="var(--a2)"/><path d="M114.5 78l5 5 9-10" fill="none" stroke="#171D27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  } else {
+    a += '<path d="M100 28c-14-8-30-8-44-4v62c14-4 30-4 44 4z" fill="#F7F8FA"/><path d="M100 28c14-8 30-8 44-4v62c-14-4-30-4-44 4z" fill="var(--soft)"/><path d="M100 28v62" stroke="#171D27" stroke-width="2"/>';
+  }
+  return a + '</svg>';
+}
 function popNotice(x){
   lsSet("gp-popd", new Date().toDateString());
   var seen = popSeen(); seen.push(String(x.id)); lsSet("gp-pop", JSON.stringify(seen.slice(-60)));
-  var t = typeOf(x);
-  popShow('<div class="pop-k"><span class="pill" style="background:var(' + t.c + ')">' + esc(t.label) + '</span> ' + esc(fmt(x.date)) + '</div>' +
-    '<h2 id="pop-t">' + esc(x.title) + '</h2>' + (x.summary ? '<p>' + esc(x.summary.length > 170 ? x.summary.slice(0, 167).replace(/\s+\S*$/, "") + "…" : x.summary) + '</p>' : '') +
-    '<div class="pop-row"><button class="pop-skip" data-act="popx">Not now</button>' +
-    '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read notice</a></div>');
+  var t = typeOf(x), n = PN[x.tag] || {k:t.label, h:"New CBSE notice.", d:"Open the official notice for the details."};
+  var sub = x.tag === "Date Sheet" ? x.title.replace(/^date\s*sheet\s*(for|of)?\s*/i, "") : x.title;
+  popShow('<div class="pn-top"><div class="pn-row"><span class="pn-tag">CBSE update</span><span>' + esc(fmt(x.date)) + '</span></div>' +
+    '<h2 id="pop-t">' + esc(n.h) + '</h2><p class="pn-sub">' + esc(sub) + '</p><div class="pn-art">' + pnArt(x.tag) + '</div></div>' +
+    '<div class="pn-bot"><p>' + esc(x.summary ? (x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, "") + "…" : x.summary) : n.d) + '</p>' +
+    '<div class="pn-meta"><span>' + esc(n.k) + ' · Official notice</span>' + (isNew(x.date) ? '<span class="pn-new">New</span>' : '') + '</div>' +
+    '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read full notice →</a>' +
+    '<button class="pop-skip pn-later" data-act="popx">Maybe later</button></div>', "pn");
 }
 window.addEventListener("resize", tourPlace); window.addEventListener("scroll", tourPlace, {passive: true});
 function popups(name){
