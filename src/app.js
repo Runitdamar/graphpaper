@@ -927,50 +927,116 @@ function popPick(){
   });
   return best;
 }
-function popClose(){
+function popClose(now){
   var m = $("#pop"); if (!m) return;
-  m.parentNode.removeChild(m); PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
+  if (m.classList.contains("closing")){ if (now && m.parentNode) m.parentNode.removeChild(m); return; }
+  PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
   if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
+  if (m.classList.contains("tour")){
+    clearTimeout(TR.tt); clearTimeout(TR.lt); TR.m = null;
+    if (!now && !tourReduced()){ m.classList.add("closing"); setTimeout(function(){ if (m.parentNode) m.parentNode.removeChild(m); }, 280); return; }
+  }
+  m.parentNode.removeChild(m);
 }
 function popShow(inner, cls){
-  popClose();
+  popClose(true);
   PU.last = D.activeElement;
   var m = D.createElement("div"); m.id = "pop"; m.className = "pop"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pop-t");
   m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="pop-c' + (cls ? " " + cls : "") + '">' + inner + '</div>';
   $("#app").appendChild(m); PU.open = true; rewriteLinks();
   var f = m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
 }
-function tourShow(i){
-  var s = TOUR[i], dots = "", tg = s.sel && $(s.sel);
-  for (var k = 0; k < TOUR.length; k++) dots += '<span class="pop-dot" ' + (k === i ? 'data-on="1"' : '') + '></span>';
-  var last = i === TOUR.length - 1;
-  popShow('<div class="pop-k">Quick tour \u00b7 ' + (i + 1) + ' of ' + TOUR.length + '</div><h2 id="pop-t">' + esc(s.t) + '</h2><p>' + esc(s.p) + '</p>' +
+/* Tour: one overlay stays mounted; the ring, card and text move between steps. */
+var TR = {m:null, ring:null, card:null, body:null, i:0, sig:"", busy:false, raf:0, tt:0, lt:0};
+var TP = typeof CSS !== "undefined" && CSS.supports && CSS.supports("translate", "0 0");
+function tourReduced(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+function tourPut(el, x, y){ if (TP) el.style.translate = x + "px " + y + "px"; else el.style.transform = "translate3d(" + x + "px," + y + "px,0)"; }
+function tourBuild(){
+  popClose(true);
+  PU.last = D.activeElement;
+  var dots = ""; for (var k = 0; k < TOUR.length; k++) dots += '<span class="pop-dot"></span>';
+  var m = D.createElement("div"); m.id = "pop"; m.className = "pop tour no-tx"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pop-t");
+  m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="tour-ring" aria-hidden="true"></div>' +
+    '<div class="pop-c"><div class="tc-body" aria-live="polite"><div class="pop-k"></div><h2 id="pop-t"></h2><p class="tc-p"></p></div>' +
     '<div class="pop-dots" aria-hidden="true">' + dots + '</div>' +
-    '<div class="pop-row"><button class="pop-skip" data-act="tourx">' + (last ? '' : 'Skip tour') + '</button>' +
-    '<button class="btn dark" data-first data-act="' + (last ? "tourx" : "tourn") + '">' + (last ? "Got it" : "Next") + '</button></div>');
-  PU.tour = i + 1;
-  var m = $("#pop");
-  if (tg){
-    m.classList.add("tour");
-    var ring = D.createElement("div"); ring.className = "tour-ring"; ring.setAttribute("aria-hidden", "true"); m.insertBefore(ring, m.querySelector(".pop-c"));
-    var r0 = tg.getBoundingClientRect(), y = i === 0 ? 0 : Math.max(0, r0.top + window.pageYOffset - 84);
-    window.scrollTo({top: y, behavior: "instant"});
-    tourPlace();
-  }
+    '<div class="pop-row"><button class="pop-skip" data-act="tourx">Skip tour</button><button class="btn dark tc-next" data-first data-act="tourn">Next</button></div></div>';
+  $("#app").appendChild(m); PU.open = true;
+  TR.m = m; TR.ring = m.querySelector(".tour-ring"); TR.card = m.querySelector(".pop-c"); TR.body = m.querySelector(".tc-body"); TR.sig = ""; TR.busy = false;
 }
-function tourPlace(){
-  var m = $("#pop"), ring = m && m.querySelector(".tour-ring"); if (!ring) return;
-  var i = PU.tour - 1, tg = TOUR[i] && $(TOUR[i].sel), c = m.querySelector(".pop-c"); if (!tg) return;
-  var r = tg.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth, pad = 8;
-  var top = Math.max(pad, r.top - pad), bot = Math.min(vh - pad, r.bottom + pad), left = Math.max(pad, r.left - pad), right = Math.min(vw - pad, r.right + pad);
-  if (bot <= top || right <= left){ ring.style.opacity = "0"; return; }
-  ring.style.opacity = "1";
-  ring.style.cssText += ";top:" + top + "px;left:" + left + "px;width:" + (right - left) + "px;height:" + (bot - top) + "px";
-  var ch = c.offsetHeight, gap = 14, cy;
-  if (bot + gap + ch <= vh - 8) cy = bot + gap;
-  else if (top - gap - ch >= 8) cy = top - gap - ch;
-  else cy = vh - ch - 12;
-  c.style.top = cy + "px";
+function tourFill(i){
+  var s = TOUR[i], c = TR.card, last = i === TOUR.length - 1;
+  c.querySelector(".pop-k").textContent = "Quick tour · " + (i + 1) + " of " + TOUR.length;
+  c.querySelector("#pop-t").textContent = s.t;
+  c.querySelector(".tc-p").textContent = s.p;
+  c.querySelector(".tc-next").textContent = last ? "Got it" : "Next";
+  var sk = c.querySelector(".pop-skip"); sk.classList.toggle("is-off", last); sk.tabIndex = last ? -1 : 0;
+}
+function tourDots(i){
+  var d = TR.card.querySelectorAll(".pop-dot");
+  for (var k = 0; k < d.length; k++){ if (k === i) d[k].setAttribute("data-on", "1"); else d[k].removeAttribute("data-on"); if (k < i) d[k].setAttribute("data-done", "1"); else d[k].removeAttribute("data-done"); }
+}
+function tourScroll(i){
+  var tg = $(TOUR[i].sel); if (!tg) return;
+  var y = i === 0 ? 0 : Math.max(0, tg.getBoundingClientRect().top + window.pageYOffset - 84);
+  window.scrollTo({top: y, behavior: "instant"});
+}
+/* mode 0 = animated move, 1 = entrance (ring starts a little wider), 2 = follow scroll/resize with no easing */
+function tourPlace(mode, ringOnly){
+  var m = TR.m; if (!m) return;
+  var tg = $(TOUR[TR.i].sel), c = TR.card, vh = window.innerHeight, vw = window.innerWidth;
+  var ok = false, top = 0, bot = 0, left = 0, right = 0, p = mode === 1 ? 26 : 8;
+  if (tg){
+    var r = tg.getBoundingClientRect();
+    top = Math.round(Math.max(8, r.top - p)); bot = Math.round(Math.min(vh - 8, r.bottom + p)); left = Math.round(Math.max(8, r.left - p)); right = Math.round(Math.min(vw - 8, r.right + p));
+    ok = r.bottom > 0 && r.top < vh && bot > top && right > left;
+  }
+  var cx = 0, cy = 0;
+  if (!ringOnly){
+    var ch = c.offsetHeight, cw = c.offsetWidth, gap = 14; cx = Math.round((vw - cw) / 2);
+    if (ok && vw >= 640) cx = Math.round(Math.min(vw - cw - 16, Math.max(16, (left + right) / 2 - cw / 2)));
+    if (!ok) cy = vh - ch - 12;
+    else if (bot + gap + ch <= vh - 8) cy = bot + gap;
+    else if (top - gap - ch >= 8) cy = top - gap - ch;
+    else cy = vh - ch - 12;
+    cy = Math.round(cy);
+  }
+  if (mode === 2){
+    var sig = [ok, left, top, right, bot, cx, cy].join();
+    if (sig === TR.sig) return;
+    TR.sig = sig; m.classList.add("live"); clearTimeout(TR.lt); TR.lt = setTimeout(function(){ if (TR.m) TR.m.classList.remove("live"); }, 160);
+  } else m.classList.remove("live");
+  m.classList.toggle("nt", !ok);
+  if (ok){ tourPut(TR.ring, left, top); TR.ring.style.width = (right - left) + "px"; TR.ring.style.height = (bot - top) + "px"; }
+  if (!ringOnly) tourPut(c, cx, cy);
+}
+function tourLive(){
+  if (!TR.m || TR.busy || TR.raf) return;
+  TR.raf = window.requestAnimationFrame(function(){ TR.raf = 0; if (TR.m && !TR.busy) tourPlace(2); });
+}
+function tourShow(i){
+  if (i >= TOUR.length){ lsSet("gp-tour", "1"); popClose(); return; }
+  var first = !TR.m || !$("#pop") || $("#pop").classList.contains("closing");
+  if (first) tourBuild();
+  PU.tour = i + 1; TR.i = i; clearTimeout(TR.tt);
+  var last = i === TOUR.length - 1, nx = TR.card.querySelector(".tc-next"); nx.dataset.act = last ? "tourx" : "tourn";
+  tourDots(i);
+  if (first){
+    tourFill(i); tourScroll(i); tourPlace(1);
+    void TR.m.offsetWidth;
+    var f = TR.m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
+    window.requestAnimationFrame(function(){ if (!TR.m) return; TR.m.classList.remove("no-tx"); TR.m.classList.add("is-in"); tourPlace(0); });
+    return;
+  }
+  var rm = tourReduced(); TR.busy = true;
+  TR.body.classList.add("is-out");
+  tourScroll(i); tourPlace(0, true);
+  var swap = function(){
+    if (!TR.m) return;
+    var b = TR.body; tourFill(i);
+    b.style.transition = "none"; b.classList.remove("is-out"); b.classList.add("is-pre"); void b.offsetWidth; b.style.transition = ""; b.classList.remove("is-pre");
+    tourPlace(0); TR.busy = false;
+  };
+  if (rm) swap(); else TR.tt = setTimeout(swap, 140);
 }
 var PN = {
   "Date Sheet": {k:"Date sheet", h:"A new date sheet is available.", d:"Subject-wise dates and timings are in the official notice."},
@@ -1003,7 +1069,7 @@ function popNotice(x){
     '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read full notice →</a>' +
     '<button class="pop-skip pn-later" data-act="popx">Maybe later</button></div>', "pn");
 }
-window.addEventListener("resize", tourPlace); window.addEventListener("scroll", tourPlace, {passive: true});
+window.addEventListener("resize", tourLive); window.addEventListener("scroll", tourLive, {passive: true});
 function popups(name){
   if (name === "welcome" || !ST.cls || !ST.loaded) { if (name === "welcome") popClose(); return; }
   if (PU.open) return;
