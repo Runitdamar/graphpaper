@@ -932,9 +932,11 @@ function popClose(now){
   if (m.classList.contains("closing")){ if (now && m.parentNode) m.parentNode.removeChild(m); return; }
   PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
   if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
-  if (m.classList.contains("tour")){
-    clearTimeout(TR.tt); clearTimeout(TR.lt); TR.m = null;
-    if (!now && !tourReduced()){ m.classList.add("closing"); setTimeout(function(){ if (m.parentNode) m.parentNode.removeChild(m); }, 280); return; }
+  var tour = m.classList.contains("tour");
+  if (tour){ clearTimeout(TR.tt); clearTimeout(TR.lt); TR.m = null; }
+  if ((tour || m.classList.contains("pn-pop")) && !now && !tourReduced()){
+    m.classList.add("closing"); m.setAttribute("aria-hidden", "true");
+    setTimeout(function(){ if (m.parentNode) m.parentNode.removeChild(m); }, 300); return;
   }
   m.parentNode.removeChild(m);
 }
@@ -943,8 +945,10 @@ function popShow(inner, cls){
   PU.last = D.activeElement;
   var m = D.createElement("div"); m.id = "pop"; m.className = "pop"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pop-t");
   m.innerHTML = '<div class="pop-bd" data-act="popx"></div><div class="pop-c' + (cls ? " " + cls : "") + '">' + inner + '</div>';
+  if (cls === "pn") m.classList.add("pn-pop");
   $("#app").appendChild(m); PU.open = true; rewriteLinks();
   var f = m.querySelector("[data-first]"); if (f) f.focus({preventScroll:true});
+  if (cls === "pn"){ void m.offsetWidth; m.classList.add("is-in"); }
 }
 /* Tour: one overlay stays mounted; the ring, card and text move between steps. */
 var TR = {m:null, ring:null, card:null, body:null, i:0, sig:"", busy:false, raf:0, tt:0, lt:0};
@@ -1044,16 +1048,25 @@ var PN = {
   "Syllabus Change": {k:"Syllabus", h:"The syllabus has changed.", d:"The official notice lists what is different."}
 };
 function pnArt(tag){
-  var a = '<svg viewBox="0 0 200 110" width="100%" height="110" aria-hidden="true" focusable="false"><rect x="-400" width="1000" height="110" fill="rgba(255,255,255,.08)"/>';
+  var a = '<svg viewBox="0 0 200 110" width="100%" height="110" aria-hidden="true" focusable="false"><rect x="-400" width="1000" height="110" fill="rgba(255,255,255,.08)"/>', r, c, n;
   if (tag === "Date Sheet"){
-    a += '<rect x="58" y="18" width="84" height="80" rx="8" fill="#F7F8FA"/><rect x="58" y="18" width="84" height="22" rx="8" fill="var(--a2)"/><rect x="58" y="32" width="84" height="8" fill="var(--a2)"/>' +
-      '<g fill="#171D27"><rect x="74" y="10" width="5" height="16" rx="2.5"/><rect x="121" y="10" width="5" height="16" rx="2.5"/></g><g fill="var(--soft)">';
-    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) a += '<rect x="' + (68 + c * 14) + '" y="' + (50 + r * 16) + '" width="9" height="9" rx="2"' + (r === 1 && c === 2 ? ' fill="var(--a2)"' : '') + '/>';
-    a += '</g>';
+    a += '<g class="pa pa-cal"><rect x="58" y="18" width="84" height="80" rx="8" fill="#F7F8FA"/><rect x="58" y="18" width="84" height="22" rx="8" fill="var(--a2)"/><rect x="58" y="32" width="84" height="8" fill="var(--a2)"/></g>' +
+      '<rect class="pa pa-ring" style="--r:0" x="74" y="10" width="5" height="16" rx="2.5" fill="#171D27"/><rect class="pa pa-ring" style="--r:1" x="121" y="10" width="5" height="16" rx="2.5" fill="#171D27"/>' +
+      '<rect class="pa-hl" x="96" y="66" width="9" height="9" rx="2" fill="var(--a2)"/>';
+    for (r = 0; r < 3; r++) for (c = 0; c < 5; c++){
+      n = r * 5 + c;
+      a += '<rect class="' + (n === 7 ? "pa-cell pa-sel" : "pa-cell") + '" style="--c:' + n + '" x="' + (68 + c * 14) + '" y="' + (50 + r * 16) + '" width="9" height="9" rx="2" fill="' + (n === 7 ? "var(--a2)" : "var(--soft)") + '"/>';
+    }
   } else if (tag === "Result"){
-    a += '<rect x="66" y="14" width="68" height="84" rx="8" fill="#F7F8FA"/><g stroke="var(--soft)" stroke-width="4" stroke-linecap="round"><path d="M78 34h44M78 48h44M78 62h26"/></g><circle cx="122" cy="78" r="15" fill="var(--a2)"/><path d="M114.5 78l5 5 9-10" fill="none" stroke="#171D27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    a += '<g class="pa pa-doc"><rect x="66" y="14" width="68" height="84" rx="8" fill="#F7F8FA"/></g><g stroke="var(--soft)" stroke-width="4" stroke-linecap="round" fill="none">' +
+      '<path class="pa-ln" style="--l:0" pathLength="1" d="M78 34h44"/><path class="pa-ln" style="--l:1" pathLength="1" d="M78 48h44"/><path class="pa-ln" style="--l:2" pathLength="1" d="M78 62h26"/></g>' +
+      '<circle class="pa pa-circ" cx="122" cy="78" r="15" fill="var(--a2)"/><path class="pa-chk" pathLength="1" d="M114.5 78l5 5 9-10" fill="none" stroke="#171D27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   } else {
-    a += '<path d="M100 28c-14-8-30-8-44-4v62c14-4 30-4 44 4z" fill="#F7F8FA"/><path d="M100 28c14-8 30-8 44-4v62c-14-4-30-4-44 4z" fill="var(--soft)"/><path d="M100 28v62" stroke="#171D27" stroke-width="2"/>';
+    a += '<path class="pa pa-pl" d="M100 28c-14-8-30-8-44-4v62c14-4 30-4 44 4z" fill="#F7F8FA"/><path class="pa pa-pr" d="M100 28c14-8 30-8 44-4v62c-14-4-30-4-44 4z" fill="var(--soft)"/>' +
+      '<rect class="pa-mk" style="--m:0" x="106" y="44" width="32" height="11" rx="3" fill="var(--a2)"/><rect class="pa-mk" style="--m:1" x="106" y="68" width="32" height="11" rx="3" fill="var(--a2)"/>' +
+      '<g style="--b:.85s" stroke-width="3" stroke-linecap="round" fill="none"><g stroke="rgba(23,29,39,.2)"><path class="pa-ln" style="--l:0" pathLength="1" d="M64 40h28"/><path class="pa-ln" style="--l:1" pathLength="1" d="M64 52h28"/><path class="pa-ln" style="--l:2" pathLength="1" d="M64 64h20"/></g>' +
+      '<g stroke="rgba(23,29,39,.4)"><path class="pa-ln" style="--l:3" pathLength="1" d="M108 38h26"/><path class="pa-ln" style="--l:4" pathLength="1" d="M108 50h28"/><path class="pa-ln" style="--l:5" pathLength="1" d="M108 62h22"/><path class="pa-ln" style="--l:6" pathLength="1" d="M108 74h26"/></g></g>' +
+      '<path class="pa pa-sp" d="M100 28v62" stroke="#171D27" stroke-width="2" fill="none"/>';
   }
   return a + '</svg>';
 }
@@ -1062,12 +1075,12 @@ function popNotice(x){
   var seen = popSeen(); seen.push(String(x.id)); lsSet("gp-pop", JSON.stringify(seen.slice(-60)));
   var t = typeOf(x), n = PN[x.tag] || {k:t.label, h:"New CBSE notice.", d:"Open the official notice for the details."};
   var sub = x.tag === "Date Sheet" ? x.title.replace(/^date\s*sheet\s*(for|of)?\s*/i, "") : x.title;
-  popShow('<div class="pn-top"><div class="pn-row"><span class="pn-tag">CBSE update</span><span>' + esc(fmt(x.date)) + '</span></div>' +
-    '<h2 id="pop-t">' + esc(n.h) + '</h2><p class="pn-sub">' + esc(sub) + '</p><div class="pn-art">' + pnArt(x.tag) + '</div></div>' +
-    '<div class="pn-bot"><p>' + esc(x.summary ? (x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, "") + "…" : x.summary) : n.d) + '</p>' +
-    '<div class="pn-meta"><span>' + esc(n.k) + ' · Official notice</span>' + (isNew(x.date) ? '<span class="pn-new">New</span>' : '') + '</div>' +
-    '<a class="btn dark" data-first data-act="popx" href="' + nurl(x) + '">Read full notice →</a>' +
-    '<button class="pop-skip pn-later" data-act="popx">Maybe later</button></div>', "pn");
+  popShow('<div class="pn-top"><div class="pn-row pn-s" style="--i:0"><span class="pn-tag">CBSE update</span><span>' + esc(fmt(x.date)) + '</span></div>' +
+    '<h2 id="pop-t" class="pn-s" style="--i:1">' + esc(n.h) + '</h2><p class="pn-sub pn-s" style="--i:2">' + esc(sub) + '</p><div class="pn-art pn-s" style="--i:3">' + pnArt(x.tag) + '</div></div>' +
+    '<div class="pn-bot"><p class="pn-s" style="--i:4">' + esc(x.summary ? (x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, "") + "…" : x.summary) : n.d) + '</p>' +
+    '<div class="pn-meta pn-s" style="--i:5"><span>' + esc(n.k) + ' · Official notice</span>' + (isNew(x.date) ? '<span class="pn-new">New</span>' : '') + '</div>' +
+    '<a class="btn dark pn-s" style="--i:6" data-first data-act="popx" href="' + nurl(x) + '">Read full notice →</a>' +
+    '<button class="pop-skip pn-later pn-s" style="--i:7" data-act="popx">Maybe later</button></div>', "pn");
 }
 window.addEventListener("resize", tourLive); window.addEventListener("scroll", tourLive, {passive: true});
 function popups(name){

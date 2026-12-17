@@ -547,3 +547,48 @@ a.sx-rc:not(.sm):hover::after{background:var(--deep);color:var(--paper)}
 .pn-new{background:var(--a2);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:700}
 .pn-bot .btn{text-decoration:none;width:100%;box-sizing:border-box}
 .pn-later{align-self:center}
+
+/* notice spotlight motion: entrance, staggered content, artwork, exit. Every animation runs once. */
+.pop.pn-pop .pop-bd{opacity:0;animation:none;transition:opacity .35s ease}
+.pop.pn-pop .pop-c{animation:none;opacity:0;transform:translateY(28px) scale(.97);transform-origin:50% 100%;transition:opacity .35s ease .06s,transform .55s cubic-bezier(.22,.8,.2,1) .06s}
+.pop.pn-pop.is-in .pop-bd{opacity:1}
+.pop.pn-pop.is-in .pop-c{opacity:1;transform:none}
+.pop.pn-pop.closing{pointer-events:none}
+.pop.pn-pop.closing .pop-bd{opacity:0;transition:opacity .26s ease}
+.pop.pn-pop.closing .pop-c{opacity:0;transform:translateY(14px) scale(.98);transition:opacity .2s ease,transform .26s ease}
+.pn-pop.is-in .pn-s{animation:pn-rise .5s cubic-bezier(.22,.8,.2,1) calc(.18s + var(--i,0) * .055s) backwards}
+.pn-pop.is-in .pn-new{animation:pn-badge .45s cubic-bezier(.22,.8,.2,1) .7s backwards}
+.pn-pop .pn-bot .btn{transition:scale .12s ease}
+.pn-pop .pn-bot .btn:active{scale:.97}
+.pn-pop .pn-later{transition:scale .12s ease,opacity .12s ease}
+.pn-pop .pn-later:active{scale:.95;opacity:.7}
+.pn-art svg *{transform-box:fill-box;transform-origin:center}
+.pn-art .pa-hl{opacity:0}
+.pn-art .pa-ln,.pn-art .pa-chk{stroke-dasharray:1}
+.pn-pop.is-in .pa-cal,.pn-pop.is-in .pa-doc{animation:pa-in .55s cubic-bezier(.22,.8,.2,1) .24s backwards}
+.pn-pop.is-in .pa-ring{animation:pa-ring .45s cubic-bezier(.22,.8,.2,1) calc(.5s + var(--r) * .08s) backwards}
+.pn-pop.is-in .pa-cell{animation:pa-cell .32s ease-out calc(.62s + var(--c) * .028s) backwards}
+.pn-pop.is-in .pa-sel{animation:pa-cell .32s ease-out calc(.62s + var(--c) * .028s) backwards,pa-sel .7s ease 1.2s backwards}
+.pn-pop.is-in .pa-hl{animation:pa-hl 1s ease 1.2s both}
+.pn-pop.is-in .pa-ln{animation:pa-draw .4s ease calc(var(--b,.55s) + var(--l) * .14s) backwards}
+.pn-pop.is-in .pa-circ{animation:pa-circ .4s cubic-bezier(.22,.8,.2,1) 1.05s backwards}
+.pn-pop.is-in .pa-chk{animation:pa-draw .38s ease 1.3s backwards}
+.pn-art .pa-pl{transform-origin:100% 50%}
+.pn-art .pa-pr{transform-origin:0 50%}
+.pn-art .pa-mk{transform-origin:0 50%}
+.pn-pop.is-in .pa-pl,.pn-pop.is-in .pa-pr{animation:pa-unf .6s cubic-bezier(.22,.8,.2,1) .24s backwards}
+.pn-pop.is-in .pa-sp{animation:pa-fade .4s ease .5s backwards}
+.pn-pop.is-in .pa-mk{animation:pa-mk .5s cubic-bezier(.22,.8,.2,1) calc(1.45s + var(--m) * .2s) backwards}
+@keyframes pn-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pn-badge{from{opacity:0;transform:scale(.8)}}
+@keyframes pa-in{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes pa-ring{from{opacity:0;transform:translateY(-12px)}}
+@keyframes pa-cell{from{opacity:0;transform:scale(.5)}}
+@keyframes pa-sel{from{fill:var(--soft)}}
+@keyframes pa-hl{0%{opacity:0;transform:scale(.7)}45%{opacity:.5;transform:scale(1.9)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes pa-draw{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes pa-circ{from{opacity:0;transform:scale(.4)}}
+@keyframes pa-unf{from{opacity:0;transform:scaleX(.15)}}
+@keyframes pa-fade{from{opacity:0}}
+@keyframes pa-mk{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.pn-pop,.pn-pop *{animation:none!important;transition:none!important}.pop.pn-pop .pop-c{transform:none}}
