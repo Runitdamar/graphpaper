@@ -114,7 +114,7 @@ function noticeCard(x, small){
     '<h3><a href="' + nurl(x) + '">' + esc(x.title) + '</a></h3>' +
     '<div class="meta">' + esc(fmt(x.date)) + ' \u00b7 ' + esc(noticeClass(x)) + '</div>' +
     (x.deadline ? '<div class="meta" style="color:var(--ink);font-weight:700">Deadline: ' + esc(x.deadline) + '</div>' : '') +
-    '<a class="more" href="' + nurl(x) + '">Read notice →</a></article>';
+    '<a class="more" href="' + nurl(x) + '">Read notice <span class="arr" aria-hidden="true">→</span></a></article>';
 }
 function loadingOrEmpty(msg){ return '<div class="card" style="grid-column:1/-1;text-align:center;box-shadow:0 6px 0 var(--a1)">' + (ST.loaded ? esc(msg) : 'Loading notices...') + '</div>'; }
 function classOf(x, c){ return noticeClasses(x).indexOf(+(c || ST.cls)) > -1; }
@@ -262,7 +262,7 @@ VIEWS.streams = function(r){
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Class ' + c + '</b></div>' +
    '<div class="head"><div class="tile" style="background:var(--a1)">' + c + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">CBSE Class ' + c + ': choose your stream</h1><p>Class ' + c + ' splits into Science, Commerce and Humanities, and each stream has its own subjects, NCERT books' + (+c === 12 ? ', sample papers' : '') + ' and question banks. Pick yours and GraphPaper keeps the page for that stream, so you only see what applies to you. English and Hindi are common to every stream, and the syllabus for Classes 11 and 12 is published by CBSE as one document.</p></div></div>' +
    '<div class="grid g3" style="margin-bottom:48px">' + ["Science", "Commerce", "Humanities"].map(function(st){
-     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open \u2192</span></a>';
+     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
    }).join("") + '</div></div>';
 };
 VIEWS["class"] = function(){
@@ -270,7 +270,7 @@ VIEWS["class"] = function(){
   if (n >= 9) return studentShelf(c);
   var subs, cols = ["--a1","--a2","--a3","--a4","--a5"], s2b = {Physics:"Physics", Chemistry:"Chemistry", Mathematics:"Maths", Biology:"Biology"};
   function card(label, href, icon, col, note){
-    var inner = '<span class="ic" style="background:var(' + col + ')">' + icon + '</span><b>' + esc(label) + '</b><span style="color:var(--mut);font-size:15px">' + note + '</span>' + (href ? '<span style="font-weight:700">Open →</span>' : '');
+    var inner = '<span class="ic" style="background:var(' + col + ')">' + icon + '</span><b>' + esc(label) + '</b><span style="color:var(--mut);font-size:15px">' + note + '</span>' + (href ? '<span style="font-weight:700">Open <span class="arr" aria-hidden="true">→</span></span>' : '');
     return href ? '<a class="bq" href="' + href + '" style="--sh:var(' + col + ')">' + inner + '</a>' : '<div class="bq" style="--sh:var(' + col + ')">' + inner + '</div>';
   }
   var nb = classBooks(c).filter(streamOk).length;
@@ -278,7 +278,7 @@ VIEWS["class"] = function(){
   subs = card("NCERT books", !nb && ST.booksLoaded ? "" : '#/books', ico("book"), "--a3", desc);
   var streams = hi ? '<a href="#/welcome" class="pill" style="background:var(--a3);padding:6px 16px;font-size:15px">' + ST.stream + ' \u00b7 Change</a>' : '';
   var more0 = card("Book list", nb ? '#/booklist' : "", ico("doc"), "--a1", 'A printable list of every NCERT book for Class ' + c + (hi ? ' ' + ST.stream : '') + ', with its chapter titles.');
-  function lk(t, h, col, d){ return '<a class="card" href="' + h + '" style="--sh:var(' + col + ')"><h3 style="font-size:22px">' + t + '</h3><div class="meta">' + d + '</div><span class="more">Open \u2192</span></a>'; }
+  function lk(t, h, col, d){ return '<a class="card" href="' + h + '" style="--sh:var(' + col + ')"><h3 style="font-size:22px">' + t + '</h3><div class="meta">' + d + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>'; }
   var more = "";
   if (n >= 9) more += lk("Syllabus", "#/syllabus", "--a3", 'Official 2026-27 CBSE syllabus for every subject of Class ' + c + (hi ? ' (one PDF covers Class 11 and 12)' : '') + '.');
   if (n === 10 || n === 12) more += lk("Sample papers 2026-27", "#/sqp", "--a4", "Official CBSE sample papers with marking schemes for Class " + c + ", subject by subject.") + lk("Previous year papers", "#/pyq", "--a5", "Past board exam question papers for Class " + c + ", year by year, with the second exam where CBSE held one.");
@@ -287,7 +287,7 @@ VIEWS["class"] = function(){
   var subj = n >= 9 ? subjectFolds(c, true) : [];
   var bySub = subj.length ? '<h2>By subject</h2><div class="grid g4" style="margin-bottom:48px">' + subj.map(function(f){
     var cnt = 0; classBooks(c).forEach(function(b){ if (foldOf(b) === f && streamOk(b)) cnt += b.ch.length; });
-    return '<a class="card sm" href="#/subject/' + slug(f) + '" style="--sh:var(' + subCol(f) + ')"><h3>' + esc(f) + '</h3><div class="meta">' + cnt + ' chapters' + (subProg(c, f, true).d ? ', ' + subProg(c, f, true).d + ' done' : ', syllabus and practice') + '</div><span class="more">Open \u2192</span></a>';
+    return '<a class="card sm" href="#/subject/' + slug(f) + '" style="--sh:var(' + subCol(f) + ')"><h3>' + esc(f) + '</h3><div class="meta">' + cnt + ' chapters' + (subProg(c, f, true).d ? ', ' + subProg(c, f, true).d + ' done' : ', syllabus and practice') + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
   }).join("") + '</div>' : "";
   var mine = ST.items.filter(function(x){ return classOf(x, c); }).slice(0, 3);
   var latest = '<h2>Latest for Class ' + c + '</h2><div class="grid g3">' + (mine.length ? mine.map(function(x){ return noticeCard(x, true); }).join("") : '<div class="card" style="grid-column:1/-1;box-shadow:0 6px 0 var(--a1)">' + (ST.loaded ? 'No notices that mention Class ' + c + ' yet. <a href="#/updates" style="font-weight:700;text-decoration:underline">See all CBSE updates</a>.' : 'Loading notices...') + '</div>') + '</div>';
@@ -1079,7 +1079,7 @@ function popNotice(x){
     '<h2 id="pop-t" class="pn-s" style="--i:1">' + esc(n.h) + '</h2><p class="pn-sub pn-s" style="--i:2">' + esc(sub) + '</p><div class="pn-art pn-s" style="--i:3">' + pnArt(x.tag) + '</div></div>' +
     '<div class="pn-bot"><p class="pn-s" style="--i:4">' + esc(x.summary ? (x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, "") + "…" : x.summary) : n.d) + '</p>' +
     '<div class="pn-meta pn-s" style="--i:5"><span>' + esc(n.k) + ' · Official notice</span>' + (isNew(x.date) ? '<span class="pn-new">New</span>' : '') + '</div>' +
-    '<a class="btn dark pn-s" style="--i:6" data-first data-act="popx" href="' + nurl(x) + '">Read full notice →</a>' +
+    '<a class="btn dark pn-s" style="--i:6" data-first data-act="popx" href="' + nurl(x) + '">Read full notice <span class="arr" aria-hidden="true">→</span></a>' +
     '<button class="pop-skip pn-later pn-s" style="--i:7" data-act="popx">Maybe later</button></div>', "pn");
 }
 window.addEventListener("resize", tourLive); window.addEventListener("scroll", tourLive, {passive: true});
@@ -1183,6 +1183,15 @@ D.addEventListener("keydown", function(e){
   else if (e.key === "Tab"){ var f = $("#pop").querySelectorAll("button,a[href]"); if (!f.length) return; var fi = f[0], la = f[f.length - 1]; if (e.shiftKey && D.activeElement === fi){ e.preventDefault(); la.focus(); } else if (!e.shiftKey && D.activeElement === la){ e.preventDefault(); fi.focus(); } }
 });
 D.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "sxq" && !$("#resources")){ e.preventDefault(); ST.sxq = e.target.value; go(toPath("#/class")); } });
+/* A chip that was just chosen gives one small acknowledgement. The list is redrawn on every choice, so the new chip is found again after the redraw. */
+D.addEventListener("click", function(e){
+  var el = e.target.closest && e.target.closest(".f[aria-pressed], a.f[data-h]"); if (!el || tourReduced()) return;
+  var q = function(v){ return String(v).replace(/["\\]/g, "\\$&"); }, sel;
+  if (el.tagName === "A") sel = 'a.f[data-h="' + q(el.dataset.h) + '"][aria-current="page"]';
+  else { sel = '.f[aria-pressed="true"]'; ["act", "v", "k"].forEach(function(k){ if (el.dataset[k] != null) sel += "[data-" + k + '="' + q(el.dataset[k]) + '"]'; }); }
+  var n = $("#view") && $("#view").querySelector(sel);
+  if (n){ n.classList.remove("f-pop"); void n.offsetWidth; n.classList.add("f-pop"); }
+});
 /* The moving strip holds for 2.5 seconds when touched or hovered, then moves on by itself. */
 (function(){
   var tm = 0;

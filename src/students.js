@@ -603,7 +603,7 @@ VIEWS.chapter = function(r){
   var d = 0; b.ch.forEach(function(x){ if (DONE[dk(b, x)]) d++; });
   function nav(x, kind){
     if (!x) return "";
-    return '<a class="card sm" href="#/chapter/' + b.code + '-' + x[0] + '" style="--sh:var(' + col + ')"><div class="meta">' + kind + ' · ' + b.label + ' ' + x[0] + '</div><h3>' + esc(x[1] || (b.label + " " + x[0])) + '</h3><span class="more">Open →</span></a>';
+    return '<a class="card sm" href="#/chapter/' + b.code + '-' + x[0] + '" style="--sh:var(' + col + ')"><div class="meta">' + kind + ' · ' + b.label + ' ' + x[0] + '</div><h3>' + esc(x[1] || (b.label + " " + x[0])) + '</h3><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>';
   }
   var pdf = h[2] ? '<a class="btn dark" href="' + pdfUrl(b, h[2]) + '" target="_blank" rel="noopener" style="align-self:flex-start">Open chapter PDF ↗</a>' : '<div class="meta">NCERT\'s chapter PDF could not be matched for this chapter.</div><a class="btn" href="' + BPORTAL + '" target="_blank" rel="noopener" style="align-self:flex-start">Open NCERT textbook page ↗</a>';
   var nb = bks_label(b);
@@ -613,7 +613,7 @@ VIEWS.chapter = function(r){
    '<section class="card" style="--sh:var(' + col + ');gap:12px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Official NCERT chapter</h2>' + pdf + (b.zip ? zipBtn(b).replace('margin-top:12px', 'margin-top:0;align-self:flex-start') : '') + '<div class="meta">Opens on ncert.nic.in. GraphPaper does not host NCERT files.</div></section>' +
    '<section class="card" style="--sh:var(--a3);gap:12px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Your progress</h2><button class="btn' + (on ? '' : ' dark') + '" type="button" data-act="tick" data-k="' + esc(k) + '" data-big="1" aria-pressed="' + (on ? 'true' : 'false') + '" style="align-self:flex-start">' + (on ? 'Done ✓ (tap to undo)' : 'Mark as done') + '</button><div class="meta" data-prog="book" data-code="' + b.code + '">' + d + ' of ' + b.ch.length + ' chapters of this book done</div><div class="meta">Saved only on this device.</div></section>' +
    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">' + nav(b.ch[ch.i - 1], "Previous") + nav(b.ch[ch.i + 1], "Next") + '</div>' +
-   '<a class="card" href="#/subject/' + slug(f) + '" style="--sh:var(--a4)"><h3 style="font-size:22px">Class ' + c + ' ' + esc(f) + '</h3><div class="meta">All chapters, the 2026-27 syllabus, papers and practice questions for this subject.</div><span class="more">Open →</span></a>' +
+   '<a class="card" href="#/subject/' + slug(f) + '" style="--sh:var(--a4)"><h3 style="font-size:22px">Class ' + c + ' ' + esc(f) + '</h3><div class="meta">All chapters, the 2026-27 syllabus, papers and practice questions for this subject.</div><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>' +
    '</div></div>';
 };
 function bks_label(b){ return b.short || b.title; }
@@ -630,7 +630,7 @@ VIEWS.board = function(r){
     body = '<div class="card" style="--sh:var(--a4)"><h3 style="font-size:22px">Coming soon</h3><div class="meta">For now GraphPaper covers CBSE notices and NCERT books for Class 9 to 12.</div></div>';
   } else {
     btns = '<a class="btn dark" href="' + b.url + '" target="_blank" rel="noopener" style="display:inline-flex">Open official site ↗</a>';
-    var counts = TYPE_KEYS.map(function(k){ var n = ST.items.filter(function(x){ return x.tag === k; }).length; return '<a class="card sm" href="#/updates?type=' + encodeURIComponent(k) + '" style="--sh:var(' + TYPES[k].c + ')"><h3>' + TYPES[k].plural + '</h3><div class="meta">' + n + ' notice' + (n === 1 ? '' : 's') + '</div><span class="more">See all →</span></a>'; }).join("");
+    var counts = TYPE_KEYS.map(function(k){ var n = ST.items.filter(function(x){ return x.tag === k; }).length; return '<a class="card sm" href="#/updates?type=' + encodeURIComponent(k) + '" style="--sh:var(' + TYPES[k].c + ')"><h3>' + TYPES[k].plural + '</h3><div class="meta">' + n + ' notice' + (n === 1 ? '' : 's') + '</div><span class="more">See all <span class="arr" aria-hidden="true">→</span></span></a>'; }).join("");
     body = '<h2>Browse CBSE by type</h2><div class="grid g4" style="margin-bottom:48px">' + counts + '</div><h2>Latest from CBSE</h2><div class="grid g3">' + (ST.items.length ? ST.items.slice(0, 3).map(function(x){ return noticeCard(x, true); }).join("") : loadingOrEmpty("No notices yet.")) + '</div>';
   }
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/home?s=boards">Boards</a> / <b>' + esc(name) + '</b></div>' +
