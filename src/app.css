@@ -79,7 +79,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 #view:focus{outline:none}
 .menu{left:0}
 .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.f[disabled]{opacity:.55;cursor:default}
 .bcard{display:block;border-radius:24px;padding:28px 12px;text-align:center;font-family:Fredoka,'Fredoka Fallback',sans-serif;font-weight:500;font-size:22px}
 @media (min-width:760px){.menu{left:auto;right:0}}
 .ic,.bi{display:flex;align-items:center;justify-content:center;color:var(--ink)}
@@ -163,11 +162,11 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .sx-fine{margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.28);font-size:15px}
 /* buttons, chips, cards */
 .r[data-s] .btn{display:inline-flex;min-height:48px;border-radius:999px;padding:12px 26px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-weight:700;font-size:17px}
-@media (hover:hover){.r[data-s] .btn:hover{background:var(--deep);color:var(--paper)}}
+@media (hover:hover){.r[data-s] .btn:where(:not([disabled],[aria-disabled="true"])):hover{background:var(--deep);color:var(--paper)}}
 .r[data-s] .btn.dark{background:var(--deep);color:var(--paper)}
-@media (hover:hover){.r[data-s] .btn.dark:hover{background:var(--ink);border-color:var(--ink)}}
+@media (hover:hover){.r[data-s] .btn.dark:where(:not([disabled],[aria-disabled="true"])):hover{background:var(--ink);border-color:var(--ink)}}
 .r[data-s] .f,.r[data-s] .sel{border:1.5px solid var(--deep);background:transparent;color:var(--deep);font-weight:500}
-@media (hover:hover){.r[data-s] .f:hover{background:var(--deep);color:var(--paper)}}
+@media (hover:hover){.r[data-s] .f:where(:not([disabled],[aria-disabled="true"])):hover{background:var(--deep);color:var(--paper)}}
 .r[data-s] .f[aria-pressed=true],.r[data-s] a.f[aria-current=page]{background:var(--deep);color:var(--paper)}
 .r[data-s] .pill{color:var(--ink)}
 .r[data-s] .card,.r[data-s] .bq,.r[data-s] .book,.r[data-s] .info,.r[data-s] .search,.r[data-s] [style*="box-shadow"]{box-shadow:none!important}
@@ -203,7 +202,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .r[data-s] .sx-hero .sx-tag{background:#fff;color:var(--mat)}
 .r[data-s] .sx-hero .sx-tag svg{color:var(--mat)}
 .r[data-s] .sx-hero .btn,.r[data-s] .sx-hero .btn.dark{background:#fff;border-color:#fff;color:var(--mat)}
-@media (hover:hover){.r[data-s] .sx-hero .btn:hover,.r[data-s] .sx-hero .btn.dark:hover{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.86);color:var(--mat)}}
+@media (hover:hover){.r[data-s] .sx-hero .btn:where(:not([disabled],[aria-disabled="true"])):hover,.r[data-s] .sx-hero .btn.dark:where(:not([disabled],[aria-disabled="true"])):hover{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.86);color:var(--mat)}}
 .sx-hero .sx-art{filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
 .sx-hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;align-items:center;padding-top:40px;padding-bottom:48px}
 .sx-tag{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);padding:5px 14px;border-radius:999px;font-weight:700;font-size:15px;margin-bottom:18px}
@@ -242,7 +241,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .sx-feat h2{color:var(--paper);font-size:clamp(28px,4vw,40px)!important;margin:0 0 12px!important}
 .sx-feat p{color:var(--ftx);max-width:52ch;margin:0 0 22px}
 .r[data-s] .sx-feat .btn{background:var(--paper);color:var(--deep);border-color:var(--paper)}
-@media (hover:hover){.r[data-s] .sx-feat .btn:hover{background:var(--soft);border-color:var(--soft);color:var(--ink)}}
+@media (hover:hover){.r[data-s] .sx-feat .btn:where(:not([disabled],[aria-disabled="true"])):hover{background:var(--soft);border-color:var(--soft);color:var(--ink)}}
 .sx-lv{justify-self:center;width:min(100%,240px);height:auto;color:var(--mid);opacity:.9;transform-origin:50% 100%}
 .sx-nl{list-style:none;margin:0;padding:0;border-top:1px solid var(--stone)}
 .sx-nl li{display:grid;grid-template-columns:minmax(120px,160px) 1fr auto;gap:8px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--stone)}
@@ -599,8 +598,10 @@ a.sx-rc:not(.sm)::after{content:"\2192";grid-area:go;display:grid;place-items:ce
 .arr{display:inline-block}
 a[href],button,summary,select,.f,.btn,.sx-rc,.bq,.tick{touch-action:manipulation}
 .btn,.f,.sx-chips button,.sx-tag,.fpill,.tick,.sx-rc,.bq,#topnav nav a,.search .go,.r[data-s] #ulist .more{-webkit-tap-highlight-color:transparent}
-.btn,.f,.sel,.sx-chips button,.sx-tag,.fpill,.tick,.stp,.more,.go,.gp-stat,#topnav nav a,#foot a,.chr>span[aria-hidden],.frow .go,a.sx-rc::after,.sx-chev,.arr{transition:background-color var(--mo-ui) ease,color var(--mo-ui) ease,border-color var(--mo-ui) ease,box-shadow var(--mo-ui) ease,scale var(--mo-fast) ease,translate var(--mo-ui) var(--mo-ease),transform var(--mo-ui) var(--mo-ease)}
-.card,.bq,.book,.sx-rc,.info{transition:transform var(--mo-card) var(--mo-ease),box-shadow var(--mo-card) ease,border-color var(--mo-card) ease,background-color var(--mo-card) ease}
+.btn,.f,.sel,.sx-chips button,.sx-tag,.fpill,.tick,.stp,.more,.go,.gp-stat,#topnav nav a,#foot a,.chr>span[aria-hidden],.frow .go,a.sx-rc::after,.sx-chev,.arr{transition:background-color var(--mo-ui) ease,color var(--mo-ui) ease,border-color var(--mo-ui) ease,box-shadow var(--mo-ui) ease,opacity var(--mo-ui) ease,filter var(--mo-ui) ease,scale var(--mo-fast) ease,translate var(--mo-ui) var(--mo-ease),transform var(--mo-ui) var(--mo-ease)}
+/* class theme change: only the chrome that stays on screen fades to the new colours (page content is redrawn, so it needs nothing) */
+#hdr,#topnav .brand,#foot,#foot h2,#foot p,.gp-fn,.gp-fb p{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.card,.bq,.book,.sx-rc,.info{transition:transform var(--mo-card) var(--mo-ease),scale var(--mo-fast) ease,box-shadow var(--mo-card) ease,border-color var(--mo-card) ease,background-color var(--mo-card) ease}
 .book>summary{transition:background-color var(--mo-fast) ease}
 /* press: a small compression for buttons, chips, tags, links and tappable cards */
 .btn:active,.f:active,.sx-chips button:active,.sx-tag:active,.fpill:active,.search .go:active,.r[data-s] #ulist .more:active,#topnav nav a:active{scale:.97}
@@ -608,8 +609,11 @@ a[href],button,summary,select,.f,.btn,.sx-rc,.bq,.tick{touch-action:manipulation
 .pop.tour .btn:active{scale:none}
 a.sx-rc:active,a.card:active,.bq:active{scale:.985}
 .r[data-s] .book>summary:active{background:rgba(var(--dot),.06)}
-/* disabled controls read as disabled and ignore hover and press */
-.btn[disabled],.btn[aria-disabled="true"],.f[disabled],.search .go[disabled]{opacity:.5;filter:saturate(.45);cursor:not-allowed;pointer-events:none}
+/* disabled controls read as disabled, show the not-allowed cursor, and ignore hover and press.
+   A real disabled button never fires click, so it needs no pointer-events:none (which would hide the cursor). A link has no disabled state, so a link marked aria-disabled keeps pointer-events:none. */
+.btn[disabled],.btn[aria-disabled="true"],.f[disabled],.f[aria-disabled="true"],.search .go[disabled]{opacity:.5;filter:saturate(.45);cursor:not-allowed}
+a.btn[aria-disabled="true"],a.f[aria-disabled="true"]{pointer-events:none}
+.btn[disabled]:active,.btn[aria-disabled="true"]:active,.f[disabled]:active,.f[aria-disabled="true"]:active,.search .go[disabled]:active{scale:none}
 /* hover (mouse and trackpad only, so nothing sticks after a tap) */
 @media (hover:hover){
   .r[data-s] .card:hover{box-shadow:0 12px 26px -20px rgba(var(--dot),.55)!important}
@@ -638,6 +642,7 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 @media (prefers-reduced-motion:reduce){
   .btn,.f,.sx-chips button,.sx-tag,.fpill,.tick,.search .go,.r[data-s] #ulist .more,#topnav nav a,a.sx-rc,a.card,.bq{scale:none!important}
   .f.f-pop{animation:none}
+  #hdr,#topnav .brand,#foot,#foot h2,#foot p,.gp-fn,.gp-fb p{transition:none}
   .arr,a.sx-rc::after,.frow .go,.chr>span[aria-hidden],.sx-chev{translate:none!important}
   .r[data-s] .bq:hover,.r[data-s] .book:hover,.r[data-s] #ulist .card:hover,a.sx-rc:hover{transform:none!important}
   .book::details-content,details.arch::details-content,details.qo::details-content{transition:none!important}
