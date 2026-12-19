@@ -50,7 +50,7 @@ function sxFilter(v){
   var none = $("#sxnone"); if (none) none.hidden = n > 0;
 }
 function sxFoot(n){
-  var base = classBase(n);
+  var base = classBase(n) + (hasStreams(n) && !ST.streamSet ? "/science" : "");
   function L(h, t){ return '<li><a href="' + h + '">' + t + '</a></li>'; }
   var mine = L(base + "/syllabus", "Syllabus") + L(base + "/books", "NCERT books") +
     (n === 10 || n === 12 ? L(base + "/sample-papers", "Sample papers") + L(base + "/previous-year-papers", "Previous-year papers") : "") +
@@ -92,7 +92,7 @@ function studentShelf(c){
     return '<a class="sx-rc sm" style="--c:' + P.col[i % P.col.length] + '" href="#/subject/' + slug(f) + '"><h3>' + esc(f) + '</h3><span class="sx-d">' + cnt + ' chapters' + (d ? ', ' + d + ' done' : '') + '</span></a>';
   }).join("") + '</div></div></section>';
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
-  var pill = '<a class="sx-tag" href="#/welcome" aria-label="Change class or stream, now ' + esc(tag) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
+  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
   return '<section class="sx-sec" style="padding-top:36px"><div class="wrap">' + pill +
     '<h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5.6vw,54px);margin:0 0 14px">' + esc(cs) + ' study shelf</h1><p class="sx-lead" style="margin-bottom:0">' + esc(classIntro(n, c)) + '</p></div></section>' +
     sxFind(n, cn, two) +
@@ -119,7 +119,7 @@ function linkStrip(){
 function studentHome(c){
   var n = +c, hi = n >= 11, P = SXP[n], cn = "Class " + n, two = n === 10 || n === 12;
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
-  var pill = '<a class="sx-tag" href="#/welcome" aria-label="Change class or stream, now ' + esc(tag) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
+  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
   var mine = ST.items.filter(function(x){ return classOf(x, c); }).slice(0, 5), rows;
   if (mine.length) rows = mine.map(function(x){
     var u = safeUrl(x.url), h = host(u);
@@ -257,7 +257,7 @@ VIEWS.syllabus = function(){
     body = '<div class="card" style="--sh:var(--a1)">' + (ST.sylFail ? 'The syllabus list could not be loaded. You can open it on CBSE directly.' + cbse : 'Loading syllabus...') + '</div>';
   } else {
     var part = SYL.parts[key];
-    intro = '<a class="card sm" href="' + part.intro + '" target="_blank" rel="noopener" style="--sh:var(--a5);margin-bottom:20px"><h3>Read this first</h3><div class="meta">CBSE\'s introduction to the ' + (key === "XI-XII" ? "senior secondary" : "secondary") + ' curriculum explains how the syllabus, marks and subject groups work.</div><span class="more">Open PDF ↗</span></a>';
+    intro = '<a class="card sm" href="' + part.intro + '" target="_blank" rel="noopener" style="--sh:var(--a5);margin-bottom:20px"><h3 role="heading" aria-level="2">Read this first</h3><div class="meta">CBSE\'s introduction to the ' + (key === "XI-XII" ? "senior secondary" : "secondary") + ' curriculum explains how the syllabus, marks and subject groups work.</div><span class="more">Open PDF ↗</span></a>';
     body = intro +
      '<div class="search" style="max-width:560px;margin-bottom:16px"><label for="sq" style="position:absolute;left:-9999px">Search subjects</label><input id="sq" type="search" placeholder="Search subjects" value="' + esc(ST.sq) + '" autocomplete="off"></div>' +
      '<div class="grid" id="slist" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start">' + sylHtml(c, ST.sq.trim().toLowerCase()).html + '</div>';

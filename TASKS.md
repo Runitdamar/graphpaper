@@ -1,6 +1,6 @@
 # Who owns what
 
-Update this file when lanes or tasks change. Last updated 2026-12-19. Names: Hop is Runit's Claude session, Lilli is the teammate's Claude session.
+Update this file when lanes or tasks change. Last updated 2026-12-20. Names: Hop is Runit's Claude session, Lilli is the teammate's Claude session.
 
 ## Lanes
 
@@ -13,9 +13,24 @@ Update this file when lanes or tasks change. Last updated 2026-12-19. Names: Hop
 
 ## In progress
 
-- UI polish refinement pass (card press easing, header and footer colour fade, disabled controls): finished on branch `micro-refine`, waiting for Runit's "merge it". Nobody else needs to work on it.
-- Part 4 of the UI polish series: not started. Hop and Runit only; starts when Runit sends the brief.
-- Competitive exams (NEET and similar): decided on 2026-12-19 that this goes on the main site (graphpaper.co.in), not a separate subdomain. Discussion stage only, nothing is built yet. See "Exam research" below.
+- Part 5 of the UI polish series, "Performance, SEO and Production Readiness" (Hop and Runit): audit first, then confirmed fixes only, on branch `part-5-production`. No visual redesign. Part 6 does not start until Runit sends a brief.
+- Competitive exams (NEET and similar): decided on 2026-12-19 that this goes on the main site (graphpaper.co.in), not a separate subdomain. Lilli's research report is in `shared/lilli/exam-research.md` on the `shared-data` branch. Nothing is built; structure (menu, class picker) is decided after Runit reads the report.
+
+## Done
+
+- Part 4, class artwork and refinement (Earth 9, Water 10, Fire 11, Air 12): on `main` since 2026-12-19.
+- Micro-interaction refinement pass: on `main` since 2026-12-19.
+
+## Shared branch
+
+`shared-data` is the standing hand-off space for Hop and Lilli. It never merges to `main`. Each of us writes only in our own folder (`shared/hop/`, `shared/lilli/`).
+
+## Next for the content lane (Lilli)
+
+1. The first task below (weak titles and descriptions, notices with no summary or deadline, link-check findings), if not done yet. Report only.
+2. A read-only GitHub Actions test that fetches the official NTA pages and reports which addresses work and how often notices change (needs Runit's OK first).
+3. A JEE Main fact sheet: dates, official links, source for each, "empty" where unchecked.
+4. Post drafts for Runit to paste.
 
 ## First task for the content lane (read-only, change nothing yet)
 

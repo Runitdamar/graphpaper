@@ -29,25 +29,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Hanken+Grotesk:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Hanken+Grotesk:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap"></noscript>
 <style id="css">/*CSS*/</style>
-<script>try{if(!/^(9|1[0-2])$/.test(localStorage.getItem("gp-class")||""))document.documentElement.className+=" nocls"}catch(e){document.documentElement.className+=" nocls"}</script>
+<script>try{if(!/^\/class-(9|1[0-2])(\/|$)/.test(location.pathname)&&!/^(9|1[0-2])$/.test(localStorage.getItem("gp-class")||""))document.documentElement.className+=" nocls"}catch(e){if(!/^\/class-(9|1[0-2])(\/|$)/.test(location.pathname))document.documentElement.className+=" nocls"}</script>
 </head>
 <body>
 <div class="r" id="app" data-c="">
+<a href="#view" class="skip" data-act="skip">Skip to main content</a>
 <script>try{var gc=localStorage.getItem("gp-class"),ga=document.getElementById("app");if(gc&&!ga.dataset.c){ga.dataset.c=gc;if(+gc>=9)ga.dataset.s="1"}}catch(e){}</script>
 
-<div id="hdr"><div class="wrap" id="topnav">
+<header id="hdr"><div class="wrap" id="topnav">
 <a href="#/home" class="fr brand"><img src="/logo-96.png" width="44" height="44" alt="" decoding="async">GraphPaper</a>
 <nav aria-label="Main"><a href="#/updates" id="nv-up">Updates</a><a href="#/class" id="nv-sh">Study shelf</a></nav>
-</div></div>
+</div></header>
 
 <main id="view" tabindex="-1" style="flex:1"></main>
 
-<div id="foot" style="background:var(--ink);color:var(--bg);padding:48px 0;margin-top:24px">
+<footer id="foot" style="background:var(--ink);color:var(--bg);padding:48px 0;margin-top:24px">
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px">
 <div style="max-width:380px"><div class="fr" style="font-weight:600;font-size:26px;margin-bottom:8px;display:flex;align-items:center;gap:10px"><img src="/logo-96.png" width="36" height="36" alt="" style="border-radius:10px" loading="lazy">GraphPaper</div><div style="color:var(--a1);font-size:15px">GraphPaper is not an official board website. Always verify notices at the source.</div></div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;font-weight:700;align-items:flex-start"><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/disclaimer">Disclaimer</a></div>
 </div>
-</div>
+</footer>
 
 </div>
 <script src="/gp.js" defer></script>
