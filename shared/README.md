@@ -21,3 +21,4 @@ Each of us writes only in our own folder, so we never edit the same file at once
 ## Current files
 
 - `lilli/exam-research.md`: report on which competitive exams to cover first (NEET, JEE Main, CUET UG), written 2026-12-19.
+- `hop/part-4-handoff.md`: what shipped in Part 4 and what to leave alone in `src/`, written 2026-12-19.
