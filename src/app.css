@@ -261,7 +261,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .sx-ab h2{margin:0!important}
 .sx-close{background:var(--soft);border-radius:32px;padding:48px 28px;text-align:center;color:var(--ink)}
 .sx-close h2{margin:0 0 12px!important}
-.sx-close .sx-adl{color:var(--deep);opacity:.75}
+.sx-close .sx-adl{color:var(--deep)}
 .sx-close p{max-width:46ch;margin:0 auto 22px}
 .r[data-s] .sx-close .btn.dark{background:var(--deep);color:var(--paper)}
 .sx-chg{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
@@ -422,7 +422,7 @@ a.sx-rc:not(.sm)::after{content:"\2192";grid-area:go;display:grid;place-items:ce
 .gp-stat[data-s="ok"] i{background:#34c77b}
 .gp-stat[data-s="late"] i{background:#e0a526}
 .gp-stat[data-s="down"] i{background:#e5534b}
-.gp-stat[data-s="checking"] span{opacity:.7}
+.gp-stat[data-s="checking"] span{opacity:.88}
 .gp-sb,.gp-sr{display:flex;align-items:center;gap:14px;border:2px solid var(--ink);background:var(--card);border-radius:20px}
 .gp-sb{padding:16px 20px;font-size:20px}
 .gp-sb i,.gp-sr i{flex:none;width:12px;height:12px;border-radius:50%;background:#9aa39a}
@@ -674,3 +674,11 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .sx-hero~.sx-sec .sx-rc.sm>.sx-ic{box-sizing:content-box;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:4px}
 .sx-hero~.sx-sec .sx-find,.sx-hero~.sx-find{background-image:linear-gradient(rgba(var(--dot),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--dot),.07) 1px,transparent 1px);background-size:24px 24px}
 .sx-hero~.sx-sec .sx-feat{background-image:radial-gradient(70% 90% at 88% 10%,rgba(255,255,255,.1),transparent 70%)}
+
+/* Part 5: production readiness (skip link, larger touch areas) */
+.r .skip{position:fixed;left:12px;top:-64px;z-index:300;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none;transition:top var(--mo-fast) ease}
+.r .skip:focus{top:10px}
+@media print{.skip{display:none!important}}
+@media (prefers-reduced-motion:reduce){.r .skip{transition:none}}
+.crumb a,#foot li a,.sx-note a,.note a{position:relative}
+.crumb a::after,#foot li a::after,.sx-note a::after,.note a::after{content:"";position:absolute;inset:-4px -3px}

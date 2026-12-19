@@ -111,7 +111,7 @@ function noticeCard(x, small){
   return '<article class="card' + (small ? ' sm' : '') + '" style="--sh:var(' + t.c + ')">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px">' + pill(x) +
     (m.archived ? '<span class="pill tag-arch">Archived</span>' : isNew(x.date) ? '<span class="pill" style="background:var(--a3)">New</span>' : '<span>CBSE</span>') + '</div>' +
-    '<h3><a href="' + nurl(x) + '">' + esc(x.title) + '</a></h3>' +
+    '<h3' + (small ? '' : ' role="heading" aria-level="2"') + '><a href="' + nurl(x) + '">' + esc(x.title) + '</a></h3>' +
     '<div class="meta">' + esc(fmt(x.date)) + ' \u00b7 ' + esc(noticeClass(x)) + '</div>' +
     (x.deadline ? '<div class="meta" style="color:var(--ink);font-weight:700">Deadline: ' + esc(x.deadline) + '</div>' : '') +
     '<a class="more" href="' + nurl(x) + '">Read notice <span class="arr" aria-hidden="true">→</span></a></article>';
@@ -262,7 +262,7 @@ VIEWS.streams = function(r){
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Class ' + c + '</b></div>' +
    '<div class="head"><div class="tile" style="background:var(--a1)">' + c + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">CBSE Class ' + c + ': choose your stream</h1><p>Class ' + c + ' splits into Science, Commerce and Humanities, and each stream has its own subjects, NCERT books' + (+c === 12 ? ', sample papers' : '') + ' and question banks. Pick yours and GraphPaper keeps the page for that stream, so you only see what applies to you. English and Hindi are common to every stream, and the syllabus for Classes 11 and 12 is published by CBSE as one document.</p></div></div>' +
    '<div class="grid g3" style="margin-bottom:48px">' + ["Science", "Commerce", "Humanities"].map(function(st){
-     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
+     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 role="heading" aria-level="2" style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
    }).join("") + '</div></div>';
 };
 VIEWS["class"] = function(){
@@ -1099,6 +1099,7 @@ D.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]"); if (!el) return;
   var a = el.dataset.act, v = el.dataset.v;
   if (a === "setcls"){ setClass(v); route(true); var d = $("#clsmenu"); if (d) d.open = false; }
+  else if (a === "skip"){ e.preventDefault(); var mv = $("#view"); mv.focus(); mv.scrollIntoView(); }
   else if (a === "popx"){ popClose(); }
   else if (a === "tourn"){ tourShow(PU.tour); }
   else if (a === "tourx"){ lsSet("gp-tour", "1"); popClose(); }

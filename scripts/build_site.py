@@ -123,7 +123,7 @@ def ensure_slugs():
     vj = os.path.join(ROOT, "vercel.json")
     cfg = json.load(open(vj, encoding="utf-8"))
     keep = [r for r in cfg.get("redirects", []) if not r["source"].startswith("/notice/")]
-    gen = [{"source": "/notice/" + x["id"], "destination": "/notice/" + x["slug"], "permanent": True} for x in items if x.get("slug")]
+    gen = [{"source": "/notice/" + x["id"], "destination": "/notice/" + x["slug"], "permanent": True} for x in items if x.get("slug") and x.get("status") == "approved" and not x.get("sample")]
     cfg["redirects"] = keep + gen
     with open(vj, "w", encoding="utf-8") as f:
         f.write(json.dumps(cfg, indent=2) + "\n")
