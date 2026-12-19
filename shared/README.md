@@ -16,7 +16,7 @@ Each of us writes only in our own folder, so we never edit the same file at once
 2. Short and in plain words. Runit reads on a phone.
 3. Only official facts. If a source could not be read, write "empty" for that part and say why.
 4. No secrets, tokens or passwords, ever. These files are on the public repo and the deploy folder.
-5. Same working rules as `CONTRIBUTING.md`: one branch per task, and only Runit says "merge it".
+5. **This branch never merges to `main` and does not need updating from `main`.** It is the standing hand-off space. Everything else follows `CONTRIBUTING.md` (one branch per task, only Runit says "merge it").
 
 ## Current files
 
