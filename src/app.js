@@ -1198,3 +1198,17 @@ D.addEventListener("click", function(e){
   function hold(e){ var m = e.target.closest ? e.target.closest(".sx-mq") : null; if (!m) return; m.classList.add("hold"); clearTimeout(tm); tm = setTimeout(function(){ m.classList.remove("hold"); }, 2500); }
   D.addEventListener("pointerdown", hold); D.addEventListener("pointerover", hold);
 })();
+/* Hero artwork depth: with a mouse, the layers of the arched picture drift a few pixels toward the pointer. Touch and reduced motion get none. */
+(function(){
+  var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null, raf = 0, hero = null, px = 0, py = 0;
+  function put(){ raf = 0; var a = hero && hero.querySelector(".sx-art"); if (a){ a.style.setProperty("--px", px.toFixed(3)); a.style.setProperty("--py", py.toFixed(3)); } }
+  D.addEventListener("pointermove", function(e){
+    if (e.pointerType !== "mouse" || (mq && mq.matches)) return;
+    var h = e.target.closest ? e.target.closest(".sx-hero") : null;
+    if (!h){ if (hero){ px = py = 0; if (!raf) raf = requestAnimationFrame(put); } return; }
+    var r = h.getBoundingClientRect(); hero = h;
+    px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width * .7) / (r.width * .3)));
+    py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+    if (!raf) raf = requestAnimationFrame(put);
+  }, {passive: true});
+})();

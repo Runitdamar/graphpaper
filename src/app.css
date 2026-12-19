@@ -285,42 +285,6 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 @media (prefers-reduced-motion:reduce){.sx-mt{animation:none;overflow-x:auto}}
 .wst{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:560px){.wst{grid-template-columns:repeat(3,1fr)}}
-/* artwork motion */
-@keyframes sxpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.9}}
-@keyframes sxsway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-@keyframes sxdrift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-12px) rotate(14deg)}}
-@keyframes sxwv{to{transform:translateX(-240px)}}
-@keyframes sxwv2{from{transform:translateX(-240px)}to{transform:translateX(0)}}
-@keyframes sxrise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-140px);opacity:0}}
-@keyframes sxflick{0%,100%{opacity:1;transform:scale(1)}40%{opacity:.8;transform:scale(.95)}70%{opacity:.95;transform:scale(1.03)}}
-@keyframes sxcloud{0%,100%{transform:translateX(-16px)}50%{transform:translateX(20px)}}
-@keyframes sxfly{0%,100%{transform:translate(-20px,5px)}50%{transform:translate(16px,-9px)}}
-@keyframes sxswim{0%{transform:translate(-80px,0)}25%{transform:translate(110px,-6px)}50%{transform:translate(260px,3px)}75%{transform:translate(400px,-5px)}100%{transform:translate(560px,0)}}
-@keyframes sxwag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes sxspin{to{transform:rotate(360deg)}}
-@keyframes sxflap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
-@keyframes sxflut1{0%,100%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(46px,-26px) rotate(10deg)}50%{transform:translate(88px,8px) rotate(-6deg)}75%{transform:translate(40px,30px) rotate(12deg)}}
-@keyframes sxflut2{0%,100%{transform:translate(0,0) rotate(8deg)}30%{transform:translate(-50px,-30px) rotate(-10deg)}60%{transform:translate(-90px,4px) rotate(6deg)}80%{transform:translate(-40px,26px) rotate(-8deg)}}
-@keyframes sxbuzz{0%,100%{transform:translate(0,0)}20%{transform:translate(7px,-5px)}40%{transform:translate(-4px,4px)}60%{transform:translate(6px,6px)}80%{transform:translate(-6px,-3px)}}
-@keyframes sxlf{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
-@keyframes sxdp{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-10px) scale(.96,1.04)}}
-@keyframes sxfm{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.96,1.05) rotate(-1.5deg)}60%{transform:scale(1.03,.97) rotate(1.5deg)}}
-@keyframes sxwd{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
-.sx-art .pulse,.sx-art .flick,.sx-art .fl1,.sx-art .fl2,.sx-art .fl3,.sx-art .tail,.sx-art .rays,.sx-art .wing{transform-box:fill-box;transform-origin:center}
-.sx-art .pulse{animation:sxpulse 5s ease-in-out infinite}
-.sx-art .flick{animation:sxflick 2.4s ease-in-out infinite}
-.sx-art .sway{transform-box:view-box;transform-origin:218px 436px;animation:sxsway 6s ease-in-out infinite}
-.sx-art .fl1{animation:sxdrift 7s ease-in-out infinite}.sx-art .fl2{animation:sxdrift 9s ease-in-out -3s infinite}.sx-art .fl3{animation:sxdrift 8s ease-in-out -5s infinite}
-.sx-art .w1{animation:sxwv 9s linear infinite}.sx-art .w2{animation:sxwv2 7s linear infinite}.sx-art .w3{animation:sxwv 6s linear infinite}.sx-art .w4{animation:sxwv2 5s linear infinite}
-.sx-art .sp{animation:sxrise 4.5s ease-in infinite}.sx-art .s2{animation-delay:-1.2s}.sx-art .s3{animation-delay:-2.4s}.sx-art .s4{animation-delay:-3.4s}
-.sx-art .cl1{animation:sxcloud 14s ease-in-out infinite}.sx-art .cl2{animation:sxcloud 18s ease-in-out -6s infinite}.sx-art .cl3{animation:sxcloud 16s ease-in-out -3s infinite}
-.sx-art .bd1{animation:sxfly 10s ease-in-out infinite}.sx-art .bd2{animation:sxfly 12s ease-in-out -4s infinite}.sx-art .bd3{animation:sxfly 11s ease-in-out -7s infinite}
-.sx-art .fish{animation:sxswim 20s linear infinite}.sx-art .fa{animation-duration:19s}.sx-art .fb{animation-duration:24s;animation-delay:-10s}.sx-art .fc{animation-duration:27s;animation-delay:-15s}
-.sx-art .tail{transform-origin:100% 50%;animation:sxwag .5s ease-in-out infinite alternate}
-.sx-art .rays{animation:sxspin 40s linear infinite}
-.sx-art .wing{animation:sxflap .45s ease-in-out infinite alternate}
-.sx-art .bf1{animation:sxflut1 15s ease-in-out infinite}.sx-art .bf2{animation:sxflut2 18s ease-in-out -6s infinite}
-.sx-art .fy{animation:sxbuzz 2.8s ease-in-out infinite}.sx-art .fy2{animation-delay:-1s;animation-duration:3.3s}.sx-art .fy3{animation-delay:-2s;animation-duration:2.4s}
 .sx-lv9{animation:sxlf 7s ease-in-out infinite}.sx-lv10{animation:sxdp 4.5s ease-in-out infinite}.sx-lv11{animation:sxfm 2.6s ease-in-out infinite}.sx-lv12{animation:sxwd 6s ease-in-out infinite}
 @media (max-width:350px){.r[data-s] #topnav nav{flex-wrap:wrap;gap:2px 4px}}
 @media (max-width:640px){.sx-nl li{grid-template-columns:1fr}}
@@ -475,14 +439,6 @@ a.sx-rc:not(.sm)::after{content:"\2192";grid-area:go;display:grid;place-items:ce
 @media (max-width:480px){.sx-hero:before{inset:20px 6px 6px 20px}.r[data-s] .sx-hero .sx-hg{padding:52px 22px 56px 38px}}
 .sx-hero h1{color:#fff}
 .sx-hero p.sx-s{color:rgba(255,255,255,.9)}
-/* Class 12 storm scene: falling rain, gusts, a lightning flash every few seconds (all stop with reduced motion) */
-@keyframes sxflash{0%,91%,100%{opacity:0}92%{opacity:1}93%{opacity:.15}94%{opacity:.95}96%{opacity:0}}
-@keyframes sxflash2{0%,91%,100%{opacity:0}92%{opacity:.22}93%{opacity:.05}94%{opacity:.2}96%{opacity:0}}
-@keyframes sxrain{to{transform:translate(-36px,92px)}}
-@keyframes sxgust{0%{transform:translateX(-160px);opacity:0}25%,75%{opacity:.6}100%{transform:translateX(260px);opacity:0}}
-.sx-art .flash{animation:sxflash 9s linear infinite}.sx-art .flash2{animation:sxflash2 9s linear infinite}
-.sx-art .rain{animation:sxrain 1.2s linear infinite}
-.sx-art .g1{animation:sxgust 6s linear infinite}.sx-art .g2{animation:sxgust 8s linear -3s infinite}.sx-art .g3{animation:sxgust 7s linear -5s infinite}
 
 /* pop-up card and tour */
 .pop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:16px}
@@ -647,3 +603,70 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
   .r[data-s] .bq:hover,.r[data-s] .book:hover,.r[data-s] #ulist .card:hover,a.sx-rc:hover{transform:none!important}
   .book::details-content,details.arch::details-content,details.qo::details-content{transition:none!important}
 }
+
+/* ===== Part 4: class artwork and refinement =====
+   Artwork motion: each layer fades up once, the layers drift a few pixels with a mouse, and a few slow loops run.
+   Every loop starts from var(--age), so a redraw carries on where it was instead of restarting. All of it stops with reduced motion. */
+.sx-art .lay{animation:sxin .9s var(--mo-ease) both}
+.sx-art .lay0{animation-name:sxfade}
+@keyframes sxin{from{opacity:0;transform:translateY(16px)}}
+@keyframes sxfade{from{opacity:0}}
+.sx-art .dp{translate:calc(var(--px,0)*var(--k,0)*1px) calc(var(--py,0)*var(--k,0)*.6px);transition:translate .6s var(--mo-ease)}
+.sx-art .dp1{--k:-3}.sx-art .dp2{--k:5}.sx-art .dp3{--k:11}
+.sx-art [class*="a-"]{transform-box:fill-box;transform-origin:center}
+@keyframes sxbreath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.86}}
+@keyframes sxsway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes sxdrift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-10px) rotate(16deg)}}
+@keyframes sxwv{to{transform:translateX(-240px)}}
+@keyframes sxwv2{from{transform:translateX(-240px)}to{transform:none}}
+@keyframes sxshim{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes sxrip{0%{transform:scale(.4);opacity:0}18%{opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes sxcloud{0%,100%{transform:translateX(-14px)}50%{transform:translateX(18px)}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxglow{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes sxrise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(8px,-130px);opacity:0}}
+@keyframes sxgust{0%{transform:translateX(-120px);opacity:0}25%,75%{opacity:1}100%{transform:translateX(220px);opacity:0}}
+@keyframes sxrain{to{transform:translate(-36px,92px)}}
+@keyframes sxflash{0%,91%,100%{opacity:0}92%{opacity:.16}93%{opacity:.03}94%{opacity:.14}96%{opacity:0}}
+@keyframes sxbolt{0%,91%,100%{opacity:0}92%{opacity:.85}93%{opacity:.1}94%{opacity:.7}96%{opacity:0}}
+.sx-art .a-halo{animation:sxbreath 9s ease-in-out infinite}
+.sx-art .a-core{animation:sxbreath 5s ease-in-out infinite;--ad:-2s}
+.sx-art .a-tree{transform-origin:50% 100%;animation:sxsway 8s ease-in-out infinite}
+.sx-art .a-leaf1{animation:sxdrift 11s ease-in-out infinite}.sx-art .a-leaf2{animation:sxdrift 14s ease-in-out infinite;--ad:-5s}
+.sx-art .a-wv1{animation:sxwv 24s linear infinite}.sx-art .a-wv2{animation:sxwv2 20s linear infinite}.sx-art .a-wv3{animation:sxwv 17s linear infinite}.sx-art .a-wv4{animation:sxwv2 15s linear infinite}.sx-art .a-wv5{animation:sxwv 26s linear infinite}
+.sx-art .a-shim{animation:sxshim 4.5s ease-in-out infinite}
+.sx-art .a-rip{animation:sxrip 7s ease-out infinite}.sx-art .a-rip2{--ad:-3.5s}
+.sx-art .a-wisp1{animation:sxcloud 26s ease-in-out infinite}.sx-art .a-wisp2{animation:sxcloud 32s ease-in-out infinite;--ad:-9s}
+.sx-art .a-rays{transform-box:view-box;transform-origin:220px 292px;animation:sxspin 90s linear infinite}
+.sx-art .a-seam{animation:sxglow 5s ease-in-out infinite}
+.sx-art .a-em{animation:sxrise 6.5s ease-in infinite;opacity:0}
+.sx-art .a-em.e2{--ad:-1.4s}.sx-art .a-em.e3{--ad:-2.8s}.sx-art .a-em.e4{--ad:-4.2s}.sx-art .a-em.e5{--ad:-5.4s}
+.sx-art .a-cl1{animation:sxcloud 30s ease-in-out infinite}.sx-art .a-cl2{animation:sxcloud 36s ease-in-out infinite;--ad:-12s}.sx-art .a-cl3{animation:sxcloud 28s ease-in-out infinite;--ad:-6s}
+.sx-art .a-wd1{animation:sxgust 9s linear infinite}.sx-art .a-wd2{animation:sxgust 11s linear infinite;--ad:-4s}
+.sx-art .a-rain{animation:sxrain 1.4s linear infinite}
+.sx-art .a-flash2{opacity:0;animation:sxflash 11s linear infinite}.sx-art .a-bolt{opacity:0;animation:sxbolt 11s linear infinite}
+.sx-art .lay,.sx-art [class*="a-"]{animation-delay:calc(var(--ad,0s) - var(--age,0s))}
+.sx-art .lay{animation-delay:calc(var(--i)*.09s - var(--age,0s))}
+@media (prefers-reduced-motion:reduce){.sx-art .dp{translate:none;transition:none}.sx-art .a-em{opacity:0}}
+@media (max-width:480px){.sx-art{max-width:300px}}
+
+/* Hero depth: a soft light over the mat and a bottom edge shaped like each element (hills, waves, ridges, cloud) */
+.r[data-c="9"]{--glow:radial-gradient(48% 70% at 80% 40%,rgba(255,228,150,.30),transparent 72%),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%);--ew:160px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V14C20 2 52 4 80 14C108 24 140 22 160 14V24Z'/%3E%3C/svg%3E")}
+.r[data-c="10"]{--glow:radial-gradient(48% 70% at 74% 28%,rgba(200,238,255,.30),transparent 72%),linear-gradient(0deg,rgba(0,20,40,.22),transparent 45%);--ew:120px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V12C20 2 40 2 60 12S100 22 120 12V24Z'/%3E%3C/svg%3E")}
+.r[data-c="11"]{--glow:radial-gradient(50% 70% at 76% 78%,rgba(255,196,100,.36),transparent 72%),linear-gradient(0deg,rgba(60,10,0,.22),transparent 40%);--ew:96px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V14L16 3L32 14L48 6L64 15L80 4L96 14V24Z'/%3E%3C/svg%3E")}
+.r[data-c="12"]{--glow:radial-gradient(48% 70% at 78% 26%,rgba(196,210,232,.24),transparent 72%),linear-gradient(0deg,rgba(0,0,0,.24),transparent 40%);--ew:96px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V8A12 12 0 0 0 24 8A14 14 0 0 0 52 8A11 11 0 0 0 74 8A11 11 0 0 0 96 8V24Z'/%3E%3C/svg%3E")}
+.r[data-s] .sx-hero{--eh:24px;background-image:var(--glow),repeating-linear-gradient(90deg,rgba(var(--ml),.8) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(var(--ml),.55) 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,rgba(var(--ml),.8) 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,rgba(var(--ml),.55) 0 1px,transparent 1px 12px);background-size:100% 100%,100% 100%,100% 16px,100% 9px,16px 100%,9px 100%;background-position:0 0,0 0,0 0,0 0,0 0,0 0}
+/* the edge is a small still strip in the page colour over the hero's bottom, so the moving artwork never has to be masked */
+.r[data-s] .sx-hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:calc(var(--eh) + 1px);z-index:2;pointer-events:none;background:var(--bg);-webkit-mask:var(--edge) 0 100%/var(--ew,120px) var(--eh) repeat-x;mask:var(--edge) 0 100%/var(--ew,120px) var(--eh) repeat-x}
+.r[data-s] .sx-hero:before{inset:24px 10px calc(var(--eh) + 10px) 24px}
+.r[data-s] .sx-hero .sx-hg{padding:60px 30px 74px 46px}
+@media (max-width:480px){.r[data-s] .sx-hero:before{inset:20px 6px calc(var(--eh) + 6px) 20px}.r[data-s] .sx-hero .sx-hg{padding:52px 22px 66px 38px}}
+
+/* Home sections: a small ruler mark over each heading, tinted cards and icon tiles, a grid in the search panel and a soft light on the Campus card */
+.sx-hero~.sx-sec>.wrap>h2::before{content:"";display:block;width:56px;height:9px;margin:0 0 14px;background:linear-gradient(rgba(var(--dot),.6),rgba(var(--dot),.6)) 0 100%/100% 2px no-repeat,repeating-linear-gradient(90deg,rgba(var(--dot),.6) 0 1.5px,transparent 1.5px 8px) 0 0/100% 7px no-repeat}
+.sx-hero~.sx-sec .sx-feat h2::before,.sx-hero~.sx-sec .sx-close h2::before{display:none}
+.sx-hero~.sx-sec>.wrap>h2[style*="margin-bottom"]::before{margin-bottom:12px}
+.sx-hero~.sx-sec .sx-rc.sm{background-image:linear-gradient(180deg,rgba(var(--dot),.07),transparent 60%)}
+.sx-hero~.sx-sec .sx-rc.sm>.sx-ic{box-sizing:content-box;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:4px}
+.sx-hero~.sx-sec .sx-find,.sx-hero~.sx-find{background-image:linear-gradient(rgba(var(--dot),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--dot),.07) 1px,transparent 1px);background-size:24px 24px}
+.sx-hero~.sx-sec .sx-feat{background-image:radial-gradient(70% 90% at 88% 10%,rgba(255,255,255,.1),transparent 70%)}

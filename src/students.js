@@ -135,7 +135,7 @@ function studentHome(c){
   return '<section class="sx-hero"><div class="wrap sx-hg"><div>' + pill +
     '<h1 id="pg" tabindex="-1">' + esc(P.h) + '</h1><p class="sx-s">' + esc(P.s) + '</p>' +
     '<a class="btn dark" href="#/class">Open the study shelf</a></div>' +
-    '<div class="sx-art">' + SXART[n] + '</div></div></section>' +
+    '<div class="sx-art" style="--age:' + artAge() + 's">' + SXART[n] + '</div></div></section>' +
     linkStrip() + sxFind(n, cn, two) + trackerSection(c) +
     '<section class="sx-sec" id="notices"><div class="wrap"><h2>Latest notices</h2><p class="sx-lead">Each notice shows its date and links to the original document.</p><ul class="sx-nl">' + rows + '</ul><p class="sx-note"><a class="sx-chg" href="#/updates/class-' + n + '">See every notice that mentions ' + cn + '</a></p></div></section>' +
     '<section class="sx-sec"><div class="wrap"><h2>From the study shelf</h2><p class="sx-lead">A few of the things waiting for you.</p><div class="sx-rg">' + jump + '</div><p class="sx-note"><a class="sx-chg" href="#/class">See the whole study shelf</a></p></div></section>' +
