@@ -285,6 +285,10 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 @media (prefers-reduced-motion:reduce){.sx-mt{animation:none;overflow-x:auto}}
 .wst{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:560px){.wst{grid-template-columns:repeat(3,1fr)}}
+@keyframes sxlf{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
+@keyframes sxdp{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-10px) scale(.96,1.04)}}
+@keyframes sxfm{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.96,1.05) rotate(-1.5deg)}60%{transform:scale(1.03,.97) rotate(1.5deg)}}
+@keyframes sxwd{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
 .sx-lv9{animation:sxlf 7s ease-in-out infinite}.sx-lv10{animation:sxdp 4.5s ease-in-out infinite}.sx-lv11{animation:sxfm 2.6s ease-in-out infinite}.sx-lv12{animation:sxwd 6s ease-in-out infinite}
 @media (max-width:350px){.r[data-s] #topnav nav{flex-wrap:wrap;gap:2px 4px}}
 @media (max-width:640px){.sx-nl li{grid-template-columns:1fr}}
