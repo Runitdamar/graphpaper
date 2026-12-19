@@ -18,7 +18,7 @@ The CBSE check adds new notices to `updates.json` on `main` every 15 minutes, so
 
 - Change only the fields you mean to (`summary`, `affects`, `deadline`), never reorder or reformat the file.
 - Keep the branch short-lived and pull the latest `main` right before you ask for a merge, or you will hit a conflict.
-- To keep a notice hidden, set `"hold": true` on it.
+- To hide a notice that went live, set `"status": "pending"` and `"hold": true` on it (hold stops it being published again).
 
 ## How a change reaches the live site
 
