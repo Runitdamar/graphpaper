@@ -13,11 +13,12 @@ Update this file when lanes or tasks change. Last updated 2026-12-20. Names: Hop
 
 ## In progress
 
-- Part 5 of the UI polish series, "Performance, SEO and Production Readiness" (Hop and Runit): audit first, then confirmed fixes only, on branch `part-5-production`. No visual redesign. Part 6 does not start until Runit sends a brief.
+- Part 6 of the UI polish series, "Site-wide Icon Consistency and Refinement" (Hop and Runit): one outline icon system with one shared `ico()` helper, on branch `part-6-icons`. Waiting for Runit's "merge it". No other phase starts after it.
 - Competitive exams (NEET and similar): decided on 2026-12-19 that this goes on the main site (graphpaper.co.in), not a separate subdomain. Lilli's research report is in `shared/lilli/exam-research.md` on the `shared-data` branch. Nothing is built; structure (menu, class picker) is decided after Runit reads the report.
 
 ## Done
 
+- Part 5, performance, SEO and production readiness: on `main` since 2026-12-20.
 - Part 4, class artwork and refinement (Earth 9, Water 10, Fire 11, Air 12): on `main` since 2026-12-19.
 - Micro-interaction refinement pass: on `main` since 2026-12-19.
 
