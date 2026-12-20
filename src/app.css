@@ -230,7 +230,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .sx-rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
 .sx-rc{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--stone);border-top:5px solid var(--c);border-radius:14px;padding:20px 22px 22px;color:var(--ink)}
 @media (hover:hover){.sx-rc:hover{background:#fff;border-color:var(--c);text-decoration:none}}
-.sx-ic{width:26px;height:26px;color:var(--c,var(--deep))}
+.sx-ic{width:28px;height:28px;color:var(--c,var(--deep))}
 .sx-rc h3{font-size:22px;margin:0}
 .sx-rc .sx-d{color:var(--mut);font-size:16px}
 .sx-rc.sm{padding:16px 20px 18px;gap:4px}
@@ -297,9 +297,9 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 
 /* ===== Redesign: study shelf pages (books, syllabus, papers, question bank, updates, calculator) ===== */
 .r{--deep:var(--ink);--stone:var(--gl);--soft:var(--a1);--mid:var(--ink);--paper:var(--bg);--dot:var(--gr);
---pdf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z'/%3E%3Cpath d='M14 3v4h4M10 13h5M10 17h5'/%3E%3C/svg%3E");
---dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
---cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M8 3v4M16 3v4M4 10h16'/%3E%3C/svg%3E");
+--pdf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.62' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6z'/%3E%3Cpath d='M14 3v4h4M9 12h6M9 16h6'/%3E%3C/svg%3E");
+--dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.62' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E");
+--cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2.5'/%3E%3Cpath d='M4 10h16M8 3v4M16 3v4'/%3E%3C/svg%3E");
 --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z'/%3E%3C/svg%3E")}
 .r[data-c="9"]{--motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20C4 11 10 4 21 4c0 10-6 16-17 16z'/%3E%3C/svg%3E")}
 .r[data-c="10"]{--motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5z'/%3E%3C/svg%3E")}
@@ -312,7 +312,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .r[data-s] .head::after{content:"";position:absolute;z-index:-1;right:-12px;bottom:-24px;width:150px;height:150px;background:var(--deep);opacity:.1;-webkit-mask:var(--motif) center/contain no-repeat;mask:var(--motif) center/contain no-repeat;animation:rdfloat 8s ease-in-out infinite}
 .r[data-s] .head .tile{display:flex;align-items:center;justify-content:center;flex:none;width:64px;height:64px;border:0;border-radius:20px;box-shadow:none;font-size:28px;background:var(--deep)!important;color:var(--paper)}
 .r[data-s] .head h1{margin:0}
-.r[data-s] .search input,.r[data-s] input.search{padding-left:46px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%237a8a90' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='M14 14l4 4'/%3E%3C/svg%3E") no-repeat 16px center}
+.r[data-s] .search input,.r[data-s] input.search{padding-left:46px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237a8a90' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 16px center}
 
 /* folders as shelf cards */
 .r[data-s] .book{border:1px solid var(--stone);border-left:6px solid var(--sh,var(--soft));border-radius:18px;background:var(--card)}
@@ -339,7 +339,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .fpill.alt{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
 @media (hover:hover){.fpill.alt:hover{background:var(--deep);color:var(--paper)}}
 .frow.ex{grid-template-columns:minmax(0,1fr) auto;align-items:center;font-weight:700;text-decoration:none;color:inherit}
-.frow.ex .go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone);font-size:15px}
+.frow.ex .go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone)}
 @media (hover:hover){.frow.ex:hover .go{background:var(--deep);color:var(--paper)}}
 
 /* chapter rows */
@@ -349,7 +349,7 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .r[data-s] .chr .no{grid-area:no;justify-self:start;min-width:0;padding:2px 10px;border-radius:999px;background:var(--stone);color:var(--ink);font-size:13px;text-decoration:none}
 .r[data-s] .chr .tt{grid-area:tt;font-weight:700;line-height:1.35}
 .r[data-s] .chr small{grid-column:1/-1;margin:0}
-.r[data-s] .chr>span[aria-hidden]{grid-area:go;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone);font-size:15px}
+.r[data-s] .chr>span[aria-hidden]{grid-area:go;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone)}
 @media (hover:hover){.r[data-s] .chr:hover>span[aria-hidden]{background:var(--deep);color:var(--paper)}}
 
 /* updates */
@@ -383,12 +383,13 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 
 /* study shelf tiles */
 .sx-rc:not(.sm){display:grid;grid-template-columns:52px minmax(0,1fr) 30px;grid-template-areas:"ic h go" "ic d go";column-gap:14px;row-gap:3px;align-items:center;padding:16px 16px 16px 14px;border-top-width:1px;border-left:6px solid var(--c);border-radius:18px}
-.sx-rc:not(.sm)>svg{grid-area:ic;align-self:center;box-sizing:border-box;width:52px;height:52px;padding:13px;border-radius:16px;background:var(--soft);background:color-mix(in srgb,var(--c) 38%,var(--card));color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.sx-rc:not(.sm)>svg{grid-area:ic;align-self:center;box-sizing:border-box;width:52px;height:52px;padding:12px;border-radius:16px;background:var(--soft);background:color-mix(in srgb,var(--c) 38%,var(--card));color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
 .sx-rc:not(.sm) h3{grid-area:h;font-size:20px;line-height:1.2}
 .sx-rc:not(.sm) .sx-d{grid-area:d;font-size:15px;line-height:1.4}
-a.sx-rc:not(.sm)::after{content:"\2192";grid-area:go;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone);font-size:16px}
+.sx-rc .sx-go{grid-area:go;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stone)}
+.sx-rc.sm .sx-go{display:none}
 @media (hover:hover){a.sx-rc:not(.sm):hover{transform:translateY(-2px);box-shadow:0 14px 28px -20px rgba(var(--dot),.6)}}
-@media (hover:hover){a.sx-rc:not(.sm):hover::after{background:var(--deep);color:var(--paper)}}
+@media (hover:hover){a.sx-rc:not(.sm):hover .sx-go{background:var(--deep);color:var(--paper)}}
 @media (prefers-reduced-motion:reduce){.sx-rc{transition:none}}
 
 /* book list */
@@ -558,7 +559,7 @@ a.sx-rc:not(.sm)::after{content:"\2192";grid-area:go;display:grid;place-items:ce
 .arr{display:inline-block}
 a[href],button,summary,select,.f,.btn,.sx-rc,.bq,.tick{touch-action:manipulation}
 .btn,.f,.sx-chips button,.sx-tag,.fpill,.tick,.sx-rc,.bq,#topnav nav a,.search .go,.r[data-s] #ulist .more{-webkit-tap-highlight-color:transparent}
-.btn,.f,.sel,.sx-chips button,.sx-tag,.fpill,.tick,.stp,.more,.go,.gp-stat,#topnav nav a,#foot a,.chr>span[aria-hidden],.frow .go,a.sx-rc::after,.sx-chev,.arr{transition:background-color var(--mo-ui) ease,color var(--mo-ui) ease,border-color var(--mo-ui) ease,box-shadow var(--mo-ui) ease,opacity var(--mo-ui) ease,filter var(--mo-ui) ease,scale var(--mo-fast) ease,translate var(--mo-ui) var(--mo-ease),transform var(--mo-ui) var(--mo-ease)}
+.btn,.f,.sel,.sx-chips button,.sx-tag,.fpill,.tick,.stp,.more,.go,.gp-stat,#topnav nav a,#foot a,.chr>span[aria-hidden],.frow .go,.sx-rc .sx-go,.sx-chev,.arr{transition:background-color var(--mo-ui) ease,color var(--mo-ui) ease,border-color var(--mo-ui) ease,box-shadow var(--mo-ui) ease,opacity var(--mo-ui) ease,filter var(--mo-ui) ease,scale var(--mo-fast) ease,translate var(--mo-ui) var(--mo-ease),transform var(--mo-ui) var(--mo-ease)}
 /* class theme change: only the chrome that stays on screen fades to the new colours (page content is redrawn, so it needs nothing) */
 #hdr,#topnav .brand,#foot,#foot h2,#foot p,.gp-fn,.gp-fb p{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
 .card,.bq,.book,.sx-rc,.info{transition:transform var(--mo-card) var(--mo-ease),scale var(--mo-fast) ease,box-shadow var(--mo-card) ease,border-color var(--mo-card) ease,background-color var(--mo-card) ease}
@@ -581,7 +582,7 @@ a.btn[aria-disabled="true"],a.f[aria-disabled="true"]{pointer-events:none}
   .r[data-s] .book:hover,.r[data-s] #ulist .card:hover{box-shadow:0 14px 28px -20px rgba(var(--dot),.6)!important}
   .r[data-s] .book>summary:hover{background:rgba(var(--dot),.04)}
   a:hover .arr,.btn:hover .arr{translate:3px 0}
-  a.sx-rc:not(.sm):hover::after,.frow.ex:hover .go,.r[data-s] .chr:hover>span[aria-hidden]{translate:2px 0}
+  a.sx-rc:not(.sm):hover .sx-go,.frow.ex:hover .go,.r[data-s] .chr:hover>span[aria-hidden]{translate:2px 0}
   a.sx-tag:hover .sx-chev{translate:0 2px}
 }
 a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
@@ -603,7 +604,7 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
   .btn,.f,.sx-chips button,.sx-tag,.fpill,.tick,.search .go,.r[data-s] #ulist .more,#topnav nav a,a.sx-rc,a.card,.bq{scale:none!important}
   .f.f-pop{animation:none}
   #hdr,#topnav .brand,#foot,#foot h2,#foot p,.gp-fn,.gp-fb p{transition:none}
-  .arr,a.sx-rc::after,.frow .go,.chr>span[aria-hidden],.sx-chev{translate:none!important}
+  .arr,.sx-rc .sx-go,.fpill .gi-i,.frow .go,.chr>span[aria-hidden],.sx-chev{translate:none!important}
   .r[data-s] .bq:hover,.r[data-s] .book:hover,.r[data-s] #ulist .card:hover,a.sx-rc:hover{transform:none!important}
   .book::details-content,details.arch::details-content,details.qo::details-content{transition:none!important}
 }
@@ -671,7 +672,7 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .sx-hero~.sx-sec .sx-feat h2::before,.sx-hero~.sx-sec .sx-close h2::before{display:none}
 .sx-hero~.sx-sec>.wrap>h2[style*="margin-bottom"]::before{margin-bottom:12px}
 .sx-hero~.sx-sec .sx-rc.sm{background-image:linear-gradient(180deg,rgba(var(--dot),.07),transparent 60%)}
-.sx-hero~.sx-sec .sx-rc.sm>.sx-ic{box-sizing:content-box;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:4px}
+.sx-hero~.sx-sec .sx-rc.sm>.sx-ic{box-sizing:content-box;width:24px;height:24px;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:4px}
 .sx-hero~.sx-sec .sx-find,.sx-hero~.sx-find{background-image:linear-gradient(rgba(var(--dot),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--dot),.07) 1px,transparent 1px);background-size:24px 24px}
 .sx-hero~.sx-sec .sx-feat{background-image:radial-gradient(70% 90% at 88% 10%,rgba(255,255,255,.1),transparent 70%)}
 
@@ -682,3 +683,17 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 @media (prefers-reduced-motion:reduce){.r .skip{transition:none}}
 .crumb a,#foot li a,.sx-note a,.note a{position:relative}
 .crumb a::after,#foot li a::after,.sx-note a::after,.note a::after{content:"";position:absolute;inset:-4px -3px}
+
+/* Part 6: one icon system. Outline glyphs on a 24px grid, round caps, a constant 1.75px line at every size.
+   Sizes by role: 14 and 16 inline, 20 controls, 24 cards and folders, 28 feature tiles. Class marks, brand logos and artwork are separate on purpose. */
+.r{--ic-sw:1.75px}
+.gi{flex:none;stroke-width:var(--ic-sw)}
+.gi *{vector-effect:non-scaling-stroke}
+.gi-i{width:1.05em;height:1.05em;margin-inline-start:.28em;vertical-align:-.17em}
+.btn .gi-i,.fpill .gi-i,.more .gi-i,.arr .gi-i,.go .gi-i,.chr>span .gi-i{margin:0;vertical-align:middle}
+.fpill .gi-i{width:16px;height:16px}
+.arr{display:inline-flex;align-items:center}
+.go .gi,.chr>span .gi,.sx-go .gi{width:16px;height:16px}
+.tick .gi{stroke-width:2.2px}
+@media (hover:hover){.fpill:hover .gi-i{translate:1px -1px}}
+.fpill .gi-i{transition:translate var(--mo-ui) var(--mo-ease)}

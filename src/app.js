@@ -10,16 +10,29 @@ var P = {
  list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
- book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
- doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
- notes:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ book:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13v-4"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ notes:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+ bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ ext:'<path d="M7 17L17 7M8 7h9v9"/>',
+ dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ chevd:'<path d="M6 9l6 6 6-6"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+ verified:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+ pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  news:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
  Physics:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/>',
  Chemistry:'<path d="M9 3h6M10 3v6l-5 10a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/><path d="M8 15h8"/>',
  Maths:'<path d="M17 5H7l6 7-6 7h10"/>',
  Biology:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19l8-8"/>'
 };
-function ico(n, sz){ return '<svg width="' + (sz || 26) + '" height="' + (sz || 26) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>'; }
+/* One icon system: 24px outline glyphs, round caps and joins, constant 1.75px stroke (see .ic in app.css).
+   Sizes by role: 14 and 16 inline, 20 controls, 24 cards and folders, 28 feature tiles. */
+function ico(n, sz, cls){ sz = sz || 24; return '<svg class="gi' + (cls ? ' ' + cls : '') + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + P[n] + '</svg>'; }
+var IC_ARR = ico("arrow", 16, "gi-i"), IC_EXT = ico("ext", 16, "gi-i"), IC_DL = ico("dl", 16, "gi-i"), IC_OK = ico("check", 16, "gi-i");
 var D = document;
 function $(s, r){ return (r || D).querySelector(s); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -114,7 +127,7 @@ function noticeCard(x, small){
     '<h3' + (small ? '' : ' role="heading" aria-level="2"') + '><a href="' + nurl(x) + '">' + esc(x.title) + '</a></h3>' +
     '<div class="meta">' + esc(fmt(x.date)) + ' \u00b7 ' + esc(noticeClass(x)) + '</div>' +
     (x.deadline ? '<div class="meta" style="color:var(--ink);font-weight:700">Deadline: ' + esc(x.deadline) + '</div>' : '') +
-    '<a class="more" href="' + nurl(x) + '">Read notice <span class="arr" aria-hidden="true">→</span></a></article>';
+    '<a class="more" href="' + nurl(x) + '">Read notice <span class="arr" aria-hidden="true">' + IC_ARR + '</span></a></article>';
 }
 function loadingOrEmpty(msg){ return '<div class="card" style="grid-column:1/-1;text-align:center;box-shadow:0 6px 0 var(--a1)">' + (ST.loaded ? esc(msg) : 'Loading notices...') + '</div>'; }
 function classOf(x, c){ return noticeClasses(x).indexOf(+(c || ST.cls)) > -1; }
@@ -197,7 +210,7 @@ VIEWS.booklist = function(){
     }).join("");
     body = '<div class="meta" style="margin-bottom:16px">' + nb + ' books \u00b7 ' + nc + ' chapters.</div><div style="display:flex;flex-direction:column;gap:22px">' + body + '</div>';
   }
-  return '<div class="wrap sec" style="max-width:860px">' + crumb + '<div class="head"><div class="tile" style="background:var(--a1)">' + ico("list", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Book list</h1><p>Every NCERT textbook for ' + cn + ', in one list. English-medium books plus the Hindi and Sanskrit language books.</p></div></div>' +
+  return '<div class="wrap sec" style="max-width:860px">' + crumb + '<div class="head"><div class="tile" style="background:var(--a1)">' + ico("list", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Book list</h1><p>Every NCERT textbook for ' + cn + ', in one list. English-medium books plus the Hindi and Sanskrit language books.</p></div></div>' +
    '<div class="noprint" style="margin-bottom:20px"><button class="btn dark" type="button" data-act="print">Print this list</button></div>' + body +
    '<p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">Your school may use other books as well, so check its list.</p></div>';
 };
@@ -262,7 +275,7 @@ VIEWS.streams = function(r){
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Class ' + c + '</b></div>' +
    '<div class="head"><div class="tile" style="background:var(--a1)">' + c + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">CBSE Class ' + c + ': choose your stream</h1><p>Class ' + c + ' splits into Science, Commerce and Humanities, and each stream has its own subjects, NCERT books' + (+c === 12 ? ', sample papers' : '') + ' and question banks. Pick yours and GraphPaper keeps the page for that stream, so you only see what applies to you. English and Hindi are common to every stream, and the syllabus for Classes 11 and 12 is published by CBSE as one document.</p></div></div>' +
    '<div class="grid g3" style="margin-bottom:48px">' + ["Science", "Commerce", "Humanities"].map(function(st){
-     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 role="heading" aria-level="2" style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
+     return '<a class="card" href="/class-' + c + '/' + st.toLowerCase() + '" style="--sh:var(' + cols[st] + ')"><h3 role="heading" aria-level="2" style="font-size:24px">Class ' + c + ' ' + st + '</h3><div class="meta">' + info[st] + '</div><div class="meta">' + sbk(c, st) + '</div><span class="more">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>';
    }).join("") + '</div></div>';
 };
 VIEWS["class"] = function(){
@@ -270,7 +283,7 @@ VIEWS["class"] = function(){
   if (n >= 9) return studentShelf(c);
   var subs, cols = ["--a1","--a2","--a3","--a4","--a5"], s2b = {Physics:"Physics", Chemistry:"Chemistry", Mathematics:"Maths", Biology:"Biology"};
   function card(label, href, icon, col, note){
-    var inner = '<span class="ic" style="background:var(' + col + ')">' + icon + '</span><b>' + esc(label) + '</b><span style="color:var(--mut);font-size:15px">' + note + '</span>' + (href ? '<span style="font-weight:700">Open <span class="arr" aria-hidden="true">→</span></span>' : '');
+    var inner = '<span class="ic" style="background:var(' + col + ')">' + icon + '</span><b>' + esc(label) + '</b><span style="color:var(--mut);font-size:15px">' + note + '</span>' + (href ? '<span style="font-weight:700">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span>' : '');
     return href ? '<a class="bq" href="' + href + '" style="--sh:var(' + col + ')">' + inner + '</a>' : '<div class="bq" style="--sh:var(' + col + ')">' + inner + '</div>';
   }
   var nb = classBooks(c).filter(streamOk).length;
@@ -278,7 +291,7 @@ VIEWS["class"] = function(){
   subs = card("NCERT books", !nb && ST.booksLoaded ? "" : '#/books', ico("book"), "--a3", desc);
   var streams = hi ? '<a href="#/welcome" class="pill" style="background:var(--a3);padding:6px 16px;font-size:15px">' + ST.stream + ' \u00b7 Change</a>' : '';
   var more0 = card("Book list", nb ? '#/booklist' : "", ico("doc"), "--a1", 'A printable list of every NCERT book for Class ' + c + (hi ? ' ' + ST.stream : '') + ', with its chapter titles.');
-  function lk(t, h, col, d){ return '<a class="card" href="' + h + '" style="--sh:var(' + col + ')"><h3 style="font-size:22px">' + t + '</h3><div class="meta">' + d + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>'; }
+  function lk(t, h, col, d){ return '<a class="card" href="' + h + '" style="--sh:var(' + col + ')"><h3 style="font-size:22px">' + t + '</h3><div class="meta">' + d + '</div><span class="more">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>'; }
   var more = "";
   if (n >= 9) more += lk("Syllabus", "#/syllabus", "--a3", 'Official 2026-27 CBSE syllabus for every subject of Class ' + c + (hi ? ' (one PDF covers Class 11 and 12)' : '') + '.');
   if (n === 10 || n === 12) more += lk("Sample papers 2026-27", "#/sqp", "--a4", "Official CBSE sample papers with marking schemes for Class " + c + ", subject by subject.") + lk("Previous year papers", "#/pyq", "--a5", "Past board exam question papers for Class " + c + ", year by year, with the second exam where CBSE held one.");
@@ -287,7 +300,7 @@ VIEWS["class"] = function(){
   var subj = n >= 9 ? subjectFolds(c, true) : [];
   var bySub = subj.length ? '<h2>By subject</h2><div class="grid g4" style="margin-bottom:48px">' + subj.map(function(f){
     var cnt = 0; classBooks(c).forEach(function(b){ if (foldOf(b) === f && streamOk(b)) cnt += b.ch.length; });
-    return '<a class="card sm" href="#/subject/' + slug(f) + '" style="--sh:var(' + subCol(f) + ')"><h3>' + esc(f) + '</h3><div class="meta">' + cnt + ' chapters' + (subProg(c, f, true).d ? ', ' + subProg(c, f, true).d + ' done' : ', syllabus and practice') + '</div><span class="more">Open <span class="arr" aria-hidden="true">\u2192</span></span></a>';
+    return '<a class="card sm" href="#/subject/' + slug(f) + '" style="--sh:var(' + subCol(f) + ')"><h3>' + esc(f) + '</h3><div class="meta">' + cnt + ' chapters' + (subProg(c, f, true).d ? ', ' + subProg(c, f, true).d + ' done' : ', syllabus and practice') + '</div><span class="more">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>';
   }).join("") + '</div>' : "";
   var mine = ST.items.filter(function(x){ return classOf(x, c); }).slice(0, 3);
   var latest = '<h2>Latest for Class ' + c + '</h2><div class="grid g3">' + (mine.length ? mine.map(function(x){ return noticeCard(x, true); }).join("") : '<div class="card" style="grid-column:1/-1;box-shadow:0 6px 0 var(--a1)">' + (ST.loaded ? 'No notices that mention Class ' + c + ' yet. <a href="#/updates" style="font-weight:700;text-decoration:underline">See all CBSE updates</a>.' : 'Loading notices...') + '</div>') + '</div>';
@@ -356,7 +369,7 @@ function dk(b, h){ return b.code + ":" + h[0]; }
 function saveDone(){ try { localStorage.setItem("gp-done", JSON.stringify(DONE)); } catch(e){} }
 function bookByCode(code){ var r = null; BOOKS.forEach(function(b){ if (b.code === code) r = b; }); return r; }
 function tickBtn(k, lbl){
-  return '<button class="tick" type="button" data-act="tick" data-k="' + esc(k) + '" aria-pressed="' + (DONE[k] ? "true" : "false") + '" aria-label="' + esc(lbl) + '"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  return '<button class="tick" type="button" data-act="tick" data-k="' + esc(k) + '" aria-pressed="' + (DONE[k] ? "true" : "false") + '" aria-label="' + esc(lbl) + '">' + ico("check", 16) + '</button>';
 }
 function subProg(c, f, byStream){
   var t = 0, d = 0;
@@ -384,22 +397,22 @@ function chRows(b, chs){
   return chs.map(function(h){
     var file = h[2], lbl = tk ? '<a class="no" href="#/chapter/' + b.code + '-' + h[0] + '">' + b.label + ' ' + h[0] + '</a>' : '<span class="no">' + b.label + ' ' + h[0] + '</span>';
     var tb = tk ? tickBtn(dk(b, h), "Mark " + b.label + " " + h[0] + " as done") : "";
-    if (file) return '<div class="chr' + (tk ? ' tk' : '') + '">' + tb + lbl + '<a class="tt" style="font-weight:700" href="' + pdfUrl(b, file) + '" target="_blank" rel="noopener">' + esc(h[1] || "Open chapter PDF") + '</a><span aria-hidden="true">↗</span></div>';
+    if (file) return '<div class="chr' + (tk ? ' tk' : '') + '">' + tb + lbl + '<a class="tt" style="font-weight:700" href="' + pdfUrl(b, file) + '" target="_blank" rel="noopener">' + esc(h[1] || "Open chapter PDF") + '</a><span aria-hidden="true">' + IC_EXT + '</span></div>';
     return '<div class="chr na' + (tk ? ' tk' : '') + '">' + tb + lbl + '<span class="tt">' + esc(h[1] || "") + '</span><span></span><small>PDF not found. Open the book on the NCERT site.</small></div>';
   }).join("");
 }
 function extraRows(b){
   return (b.extra || []).map(function(x){
-    return '<div class="chr"><span class="no">Extra</span><a class="tt" style="font-weight:700" href="' + BBASE + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a><span aria-hidden="true">↗</span></div>';
+    return '<div class="chr"><span class="no">Extra</span><a class="tt" style="font-weight:700" href="' + BBASE + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a><span aria-hidden="true">' + IC_EXT + '</span></div>';
   }).join("");
 }
 function zipBtn(b){
-  return b.zip ? '<a class="btn dark" href="' + BBASE + b.zip + '" target="_blank" rel="noopener" style="margin-top:12px">Whole book (ZIP' + (b.mb ? ', ' + b.mb + ' MB' : '') + ') ↓</a>' : '';
+  return b.zip ? '<a class="btn dark" href="' + BBASE + b.zip + '" target="_blank" rel="noopener" style="margin-top:12px">Whole book (ZIP' + (b.mb ? ', ' + b.mb + ' MB' : '') + ') ' + IC_DL + '</a>' : '';
 }
 function bookBlock(b, chs, q, label, op){
   var col = subCol(b.sub), nm = label || (b.sub === b.title ? b.sub : b.sub + ": " + b.title);
-  return '<details class="book" style="--sh:var(' + col + ')"' + (q || op || ST.bopen[b.code] ? ' open' : '') + ' data-code="' + b.code + '"><summary><span class="bi" style="background:var(' + col + ')">' + subIcon(b.sub) + '</span><span class="bt"><b>' + (b.cls <= 10 || b.fold ? esc(nm) : 'Class ' + b.cls + ' ' + esc(b.title)) + '</b><span>' + chs.length + ' chapter' + (chs.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span><svg class="car" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="chs">' + chRows(b, chs) + (q ? '' : extraRows(b)) +
-    (b.zip ? zipBtn(b) : '<a class="btn" href="' + BPORTAL + '" target="_blank" rel="noopener" style="margin-top:12px">Open NCERT textbook page ↗</a>') + '</div></details>';
+  return '<details class="book" style="--sh:var(' + col + ')"' + (q || op || ST.bopen[b.code] ? ' open' : '') + ' data-code="' + b.code + '"><summary><span class="bi" style="background:var(' + col + ')">' + subIcon(b.sub) + '</span><span class="bt"><b>' + (b.cls <= 10 || b.fold ? esc(nm) : 'Class ' + b.cls + ' ' + esc(b.title)) + '</b><span>' + chs.length + ' chapter' + (chs.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span>' + ico("chev", 16, "car") + '</summary><div class="chs">' + chRows(b, chs) + (q ? '' : extraRows(b)) +
+    (b.zip ? zipBtn(b) : '<a class="btn" href="' + BPORTAL + '" target="_blank" rel="noopener" style="margin-top:12px">Open NCERT textbook page ' + IC_EXT + '</a>') + '</div></details>';
 }
 function matchCh(b, q){
   return b.ch.filter(function(h){ return !q || ((h[1] || "") + " " + b.label + " " + h[0] + " " + b.title + " " + (b.short || "") + " " + b.sub + " " + foldOf(b)).toLowerCase().indexOf(q) !== -1; });
@@ -422,7 +435,7 @@ function foldersHtml(q, c){
     } else {
       inner = '<div class="fin">' + shown.map(function(x){ return bookBlock(x[0], x[1], q, x[0].short || x[0].title); }).join("") + '</div>';
     }
-    out += '<details class="book folder" style="--sh:var(' + col + ')"' + (open ? ' open' : '') + ' data-fold="' + esc(f) + '"><summary><span class="bi" style="background:var(' + col + ')">' + subIcon(f) + '</span><span class="bt"><b>' + esc(f) + '</b><span>' + (bks.length > 1 ? bks.length + ' books · ' : '') + total + ' chapter' + (total === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span><svg class="car" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>' + inner + '</details>';
+    out += '<details class="book folder" style="--sh:var(' + col + ')"' + (open ? ' open' : '') + ' data-fold="' + esc(f) + '"><summary><span class="bi" style="background:var(' + col + ')">' + subIcon(f) + '</span><span class="bt"><b>' + esc(f) + '</b><span>' + (bks.length > 1 ? bks.length + ' books · ' : '') + total + ' chapter' + (total === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span>' + ico("chev", 16, "car") + '</summary>' + inner + '</details>';
   });
   return {n:n, html: out};
 }
@@ -452,7 +465,7 @@ VIEWS.books = function(r){
     'Chapter-wise PDFs for Class ' + c + ', linked from the official NCERT site. Chapter titles show where they could be read from the PDF.';
   var note = f10 ? 'NCERT offers each whole book as a ZIP of chapter PDFs, not as one single PDF.' + (hasStreams(c) ? ' Showing ' + ST.stream + ' books. Tap Change above to pick another stream. English-medium books only for now.' : '') : 'English-medium books only for now.';
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/class">Study shelf</a> / <b>NCERT books</b></div>' +
-   '<div class="head"><div class="tile" style="background:var(--a3)">' + ico("book", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">NCERT books</h1><p>' + lead + '</p></div></div>' +
+   '<div class="head"><div class="tile" style="background:var(--a3)">' + ico("book", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">NCERT books</h1><p>' + lead + '</p></div></div>' +
    '<div class="search" style="max-width:560px;margin-bottom:16px"><label for="bq" style="position:absolute;left:-9999px">Search chapters</label><input id="bq" type="search" placeholder="Search chapters" value="' + esc(ST.bq) + '" autocomplete="off"></div>' + chips +
    '<div class="grid" id="blist" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start">' + booksHtml().html + '</div>' +
    '<p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">' + note + '</p></div>';
@@ -474,7 +487,7 @@ VIEWS.contact = function(){
     : '<section class="card" style="--sh:var(--a4)"><h2 style="font-size:24px;margin:0">Message us on GitHub</h2><div>Questions, ideas and wrong notices all go through GitHub. Use the link on the right (a free GitHub account is needed).</div></section>';
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Contact</b></div><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px);margin-bottom:10px">Contact us</h1>' +
    '<p style="margin:0 0 28px;color:var(--mut);max-width:560px">Found a wrong notice or have an idea? Tell us.</p><div class="grid g3" style="align-items:start">' + form +
-   '<section class="card" style="--sh:var(--a3)"><h2 style="font-size:24px;margin:0">Report a wrong or missing notice</h2><div>Open a report on GitHub (a free GitHub account is needed). Please include the notice title and what looks wrong.</div><a class="btn dark" href="' + ISSUES + '?title=' + encodeURIComponent("Notice problem: ") + '" target="_blank" rel="noopener">Open a report ↗</a></section></div></div>';
+   '<section class="card" style="--sh:var(--a3)"><h2 style="font-size:24px;margin:0">Report a wrong or missing notice</h2><div>Open a report on GitHub (a free GitHub account is needed). Please include the notice title and what looks wrong.</div><a class="btn dark" href="' + ISSUES + '?title=' + encodeURIComponent("Notice problem: ") + '" target="_blank" rel="noopener">Open a report ' + IC_EXT + '</a></section></div></div>';
 };
 VIEWS.terms = function(){
   return legal("Terms", "The simple rules for using GraphPaper.", [
@@ -712,7 +725,7 @@ var FOOT_DEFAULT = '<div class="wrap gp-fd"><div class="gp-fb"><div class="fr gp
    is recent and at least one CBSE page answered. */
 var GPSTAT = {s: "checking", at: 0};
 var GPSTAT_TXT = {checking: "Checking status", ok: "Site operational", late: "Notice check delayed", down: "Status unavailable"};
-var ACT_ICON = '<svg class="gp-act" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>';
+var ACT_ICON = ico("pulse", 16, "gp-act");
 function checkedState(d){
   var age = (Date.now() - Date.parse(((d && d.date) || "") + "T00:00:00Z")) / 86400000;
   return d && d.sources_ok > 0 && age < 3 ? "ok" : "late";
@@ -1079,7 +1092,7 @@ function popNotice(x){
     '<h2 id="pop-t" class="pn-s" style="--i:1">' + esc(n.h) + '</h2><p class="pn-sub pn-s" style="--i:2">' + esc(sub) + '</p><div class="pn-art pn-s" style="--i:3">' + pnArt(x.tag) + '</div></div>' +
     '<div class="pn-bot"><p class="pn-s" style="--i:4">' + esc(x.summary ? (x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, "") + "…" : x.summary) : n.d) + '</p>' +
     '<div class="pn-meta pn-s" style="--i:5"><span>' + esc(n.k) + ' · Official notice</span>' + (isNew(x.date) ? '<span class="pn-new">New</span>' : '') + '</div>' +
-    '<a class="btn dark pn-s" style="--i:6" data-first data-act="popx" href="' + nurl(x) + '">Read full notice <span class="arr" aria-hidden="true">→</span></a>' +
+    '<a class="btn dark pn-s" style="--i:6" data-first data-act="popx" href="' + nurl(x) + '">Read full notice <span class="arr" aria-hidden="true">' + IC_ARR + '</span></a>' +
     '<button class="pop-skip pn-later pn-s" style="--i:7" data-act="popx">Maybe later</button></div>', "pn");
 }
 window.addEventListener("resize", tourLive); window.addEventListener("scroll", tourLive, {passive: true});
@@ -1109,7 +1122,7 @@ D.addEventListener("click", function(e){
     var on = !!DONE[tk];
     D.querySelectorAll('[data-k="' + tk + '"]').forEach(function(x){
       x.setAttribute("aria-pressed", on ? "true" : "false");
-      if (x.hasAttribute("data-big")){ x.textContent = on ? "Done \u2713 (tap to undo)" : "Mark as done"; x.classList.toggle("dark", !on); }
+      if (x.hasAttribute("data-big")){ x.innerHTML = on ? "Done " + IC_OK + " (tap to undo)" : "Mark as done"; x.classList.toggle("dark", !on); }
     });
     refreshProg();
   }

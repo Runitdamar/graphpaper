@@ -17,17 +17,7 @@ function trackerSection(c){
 }
 
 /* ---------- Class 9 to 12 class page (the home page for students) ---------- */
-var SXI = {
-  qb: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
-  list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
-  book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13v-4"/>',
-  paper: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  pencil: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
-  bell: '<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'
-};
-function sxIco(n){ return '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SXI[n] + '</svg>'; }
+function sxIco(n){ return ico(n === "paper" ? "doc" : n, 28, "sx-ic"); }
 var SXMARK = {
   9: '<path d="M4 20C4 11 10 4 21 4c0 10-6 16-17 16z" fill="currentColor"/><path d="M4 20L14 10" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
   10: '<path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5z" fill="currentColor"/><path d="M9 15.5a3 3 0 0 0 2.5 2.8" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
@@ -81,7 +71,7 @@ function studentShelf(c){
     ["calc", "Calculator", "#/calculator", "Marks to percentage, and CGPA to percentage by CBSE’s own rule."],
     ["bell", "Latest notices", "#/updates/class-" + n, "CBSE circulars, date sheets and results that mention " + cn + ", each with its date and a link to the original."]);
   var cards = res.map(function(r, i){
-    var t = r[1] + " " + r[3], inner = sxIco(r[0]) + '<h3>' + esc(r[1]) + '</h3><span class="sx-d">' + esc(r[3]) + '</span>', st = '--c:' + P.col[i % P.col.length], hid = sxHit(t, q) ? "" : " hidden";
+    var t = r[1] + " " + r[3], inner = sxIco(r[0]) + '<h3>' + esc(r[1]) + '</h3><span class="sx-d">' + esc(r[3]) + '</span><span class="sx-go" aria-hidden="true">' + IC_ARR + '</span>', st = '--c:' + P.col[i % P.col.length], hid = sxHit(t, q) ? "" : " hidden";
     return r[2] ? '<a class="sx-rc" data-t="' + esc(t) + '" href="' + r[2] + '" style="' + st + '"' + hid + '>' + inner + '</a>' : '<div class="sx-rc" data-t="' + esc(t) + '" style="' + st + '"' + hid + '>' + inner + '</div>';
   }).join("");
   var chips = ["Syllabus", "NCERT books"].concat(two ? ["Sample papers"] : [], ["Question bank", "Notices"]).map(function(t){ return '<button type="button" data-act="sxchip" data-v="' + t + '">' + t + '</button>'; }).join("");
@@ -92,7 +82,7 @@ function studentShelf(c){
     return '<a class="sx-rc sm" style="--c:' + P.col[i % P.col.length] + '" href="#/subject/' + slug(f) + '"><h3>' + esc(f) + '</h3><span class="sx-d">' + cnt + ' chapters' + (d ? ', ' + d + ' done' : '') + '</span></a>';
   }).join("") + '</div></div></section>';
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
-  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
+  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '' + ico("chevd", 16, "sx-chev") + '</a>';
   return '<section class="sx-sec" style="padding-top:36px"><div class="wrap">' + pill +
     '<h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5.6vw,54px);margin:0 0 14px">' + esc(cs) + ' study shelf</h1><p class="sx-lead" style="margin-bottom:0">' + esc(classIntro(n, c)) + '</p></div></section>' +
     sxFind(n, cn, two) +
@@ -119,7 +109,7 @@ function linkStrip(){
 function studentHome(c){
   var n = +c, hi = n >= 11, P = SXP[n], cn = "Class " + n, two = n === 10 || n === 12;
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
-  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '<svg class="sx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';
+  var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '' + ico("chevd", 16, "sx-chev") + '</a>';
   var mine = ST.items.filter(function(x){ return classOf(x, c); }).slice(0, 5), rows;
   if (mine.length) rows = mine.map(function(x){
     var u = safeUrl(x.url), h = host(u);
@@ -178,7 +168,7 @@ VIEWS.updates = function(r){
   ST.items.forEach(function(x){ var m = nmeta(x); m.subjects.forEach(function(s){ subs[s] = 1; }); if (m.year) yrs[m.year] = 1; });
   var l = listHtml();
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / ' + (r.arg && (info || P.cls) ? '<a href="#/updates">Updates</a> / <b>' + esc(h1) + '</b>' : '<b>Updates</b>') + '</div>' +
-    '<div class="head"><div class="tile" style="background:var(--a1)">' + ico("news", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">' + esc(h1) + '</h1><p style="margin:6px 0 0;color:var(--mut);max-width:680px">' + esc(lead) + '</p></div></div>' +
+    '<div class="head"><div class="tile" style="background:var(--a1)">' + ico("news", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">' + esc(h1) + '</h1><p style="margin:6px 0 0;color:var(--mut);max-width:680px">' + esc(lead) + '</p></div></div>' +
     '<p class="meta" style="margin:0 0 24px">' + (CHECKED ? 'CBSE’s notice lists last checked on ' + esc(fmt(CHECKED)) + '. ' : '') + 'CBSE’s sites are checked every 15 minutes, so a new notice usually appears here within about 20 minutes. Also look at cbse.gov.in for anything urgent.</p>' +
     '<div class="search" style="max-width:560px;margin-bottom:20px"><label for="uq" style="position:absolute;left:-9999px">Search updates</label><input id="uq" type="search" placeholder="Search updates" value="' + esc(ST.q) + '" autocomplete="off"></div>' +
     '<div class="flab">Type</div><div class="chips" role="group" aria-label="Type" style="margin-bottom:16px">' + types + '</div>' +
@@ -203,14 +193,14 @@ VIEWS.notice = function(r){
    '<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">' +
    '<div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px">' + pill(x, (m.archived ? '<span class="pill tag-arch">Archived</span>' : isNew(x.date) ? '<span class="pill" style="background:var(--a3)">New</span>' : '') + '<span style="font-weight:700;font-size:15px">CBSE</span>') + '</div>' +
    '<h1 id="pg" tabindex="-1" style="font-size:clamp(28px,4.6vw,46px);line-height:1.15;overflow-wrap:anywhere">' + esc(x.title) + '</h1></div>' +
-   '<a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice on ' + esc(host(url)) + ' ↗</a>' +
+   '<a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice on ' + esc(host(url)) + ' ' + IC_EXT + '</a>' +
    (m.archived ? '<div class="card" style="--sh:var(--a4)"><b>This notice is archived.</b> It was published ' + esc(ageText(m)) + ' and may be out of date. Check CBSE for newer notices on the same topic.</div>' : '') +
    '<div class="info">' + facts + '</div>' +
    (x.summary ? '<div style="background:var(--a4);border:2px solid var(--ink);border-radius:28px;padding:24px;box-shadow:0 6px 0 var(--ink)"><h2 style="font-size:24px;margin:0 0 12px">In short</h2><div>' + esc(x.summary) + '</div></div>' : '') +
    '<div class="meta">The official file is the only authority for dates and rules. ' + typeLink + (clsLinks.length ? ' · ' + clsLinks.join(' · ') : '') + '</div></div>' +
    '<aside style="flex:1 1 280px;max-width:360px;display:flex;flex-direction:column;gap:16px;min-width:0">' +
    '<a class="btn" href="https://wa.me/?text=' + encodeURIComponent(x.title + " " + SITE + "/notice/" + (x.slug || x.id)) + '" target="_blank" rel="noopener" style="text-align:center">Share on WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><div id="shmsg" class="meta" role="status" style="text-align:center"></div><a class="btn" href="' + TGURL + '" target="_blank" rel="noopener" style="text-align:center">Get new notices on Telegram</a>' +
-   '<div class="badge"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" style="fill:var(--card);stroke:var(--ink)" stroke-width="2"/><path d="M6 10.5l3 3 5-6" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Official source: ' + esc(host(url)) + '</div>' + relatedBox(x) + '</aside></div>' +
+   '<div class="badge">' + ico("verified", 20) + 'Official source: ' + esc(host(url)) + '</div>' + relatedBox(x) + '</aside></div>' +
    '<div style="margin-top:56px"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div></div>';
 };
 
@@ -240,9 +230,9 @@ function sylHtml(c, q){
     var open = q || g.open || gi === 0 && (g.name === "Main subjects" || g.name === "Academic subjects") || ST.bfold["syl:" + g.name];
     var col = ["--a3", "--a1", "--a4", "--a2"][gi % 4];
     var rows = items.map(function(it){
-      return '<div class="chr"><span class="no">PDF</span><a class="tt" style="font-weight:700" href="' + it[1] + '" target="_blank" rel="noopener">' + esc(it[0]) + '</a><span aria-hidden="true">↗</span>' + sylBookLink(it[0], c) + '</div>';
+      return '<div class="chr"><span class="no">PDF</span><a class="tt" style="font-weight:700" href="' + it[1] + '" target="_blank" rel="noopener">' + esc(it[0]) + '</a><span aria-hidden="true">' + IC_EXT + '</span>' + sylBookLink(it[0], c) + '</div>';
     }).join("");
-    out += '<details class="book folder" style="--sh:var(' + col + ')"' + (open ? ' open' : '') + ' data-fold="syl:' + esc(g.name) + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico("list", 24) + '</span><span class="bt"><b>' + esc(g.name) + '</b><span>' + items.length + ' subject file' + (items.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span><svg class="car" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="chs" style="border-top:2px solid var(--gl)">' + rows + '</div></details>';
+    out += '<details class="book folder" style="--sh:var(' + col + ')"' + (open ? ' open' : '') + ' data-fold="syl:' + esc(g.name) + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico("list", 24) + '</span><span class="bt"><b>' + esc(g.name) + '</b><span>' + items.length + ' subject file' + (items.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span>' + ico("chev", 16, "car") + '</summary><div class="chs" style="border-top:2px solid var(--gl)">' + rows + '</div></details>';
   });
   return {n:n, html: out || '<div class="card" style="box-shadow:0 6px 0 var(--a1)">No subject found. Try another name.</div>'};
 }
@@ -250,21 +240,21 @@ ST.sq = "";
 VIEWS.syllabus = function(){
   var c = ST.cls || "10", key = SYLKEY[c], body, intro = "";
   var crumb = '<div class="crumb"><a href="#/home">Home</a> / <a href="#/class">Study shelf</a> / <b>Syllabus</b></div>';
-  var cbse = '<a class="btn" href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE curriculum page ↗</a>';
+  var cbse = '<a class="btn" href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE curriculum page ' + IC_EXT + '</a>';
   if (!key) {
     body = '<div class="card" style="--sh:var(--a3)"><h3 style="font-size:22px">No CBSE syllabus PDFs for Class ' + c + '</h3><div class="meta">CBSE publishes syllabus PDFs for Classes 9 to 12 only. For Class ' + c + ', the NCERT textbooks are the best guide to what is taught.</div><a class="btn dark" href="#/books" style="margin-top:12px">Open NCERT books</a></div>';
   } else if (!SYL) {
     body = '<div class="card" style="--sh:var(--a1)">' + (ST.sylFail ? 'The syllabus list could not be loaded. You can open it on CBSE directly.' + cbse : 'Loading syllabus...') + '</div>';
   } else {
     var part = SYL.parts[key];
-    intro = '<a class="card sm" href="' + part.intro + '" target="_blank" rel="noopener" style="--sh:var(--a5);margin-bottom:20px"><h3 role="heading" aria-level="2">Read this first</h3><div class="meta">CBSE\'s introduction to the ' + (key === "XI-XII" ? "senior secondary" : "secondary") + ' curriculum explains how the syllabus, marks and subject groups work.</div><span class="more">Open PDF ↗</span></a>';
+    intro = '<a class="card sm" href="' + part.intro + '" target="_blank" rel="noopener" style="--sh:var(--a5);margin-bottom:20px"><h3 role="heading" aria-level="2">Read this first</h3><div class="meta">CBSE\'s introduction to the ' + (key === "XI-XII" ? "senior secondary" : "secondary") + ' curriculum explains how the syllabus, marks and subject groups work.</div><span class="more">Open PDF ' + IC_EXT + '</span></a>';
     body = intro +
      '<div class="search" style="max-width:560px;margin-bottom:16px"><label for="sq" style="position:absolute;left:-9999px">Search subjects</label><input id="sq" type="search" placeholder="Search subjects" value="' + esc(ST.sq) + '" autocomplete="off"></div>' +
      '<div class="grid" id="slist" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start">' + sylHtml(c, ST.sq.trim().toLowerCase()).html + '</div>';
   }
   var lead = !key ? 'CBSE publishes syllabus PDFs for Classes 9 to 12.' : 'Official CBSE syllabus for Class ' + c + ', session 2026-27' + (+c >= 11 ? '. One PDF per subject covers both Class 11 and 12. ' + ST.stream + ' subjects are listed first.' : '. Pick a subject to open its PDF.');
   return '<div class="wrap sec">' + crumb +
-   '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("list", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Syllabus</h1><p>' + lead + '</p></div></div>' + body +
+   '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("list", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Syllabus</h1><p>' + lead + '</p></div></div>' + body +
    '<p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">CBSE can change the syllabus during the year. <a href="#/updates?type=Syllabus%20Change" style="font-weight:700;text-decoration:underline">See syllabus change notices</a>.</p></div>';
 };
 
@@ -276,7 +266,7 @@ ST.pt = "sample"; ST.py = ""; ST.pe = "main"; ST.pq = "";
 function chipRow(label, act, opts, cur){
   return '<div class="chips" role="group" aria-label="' + label + '" style="margin-bottom:14px">' + opts.map(function(o){ return '<button class="f" data-act="' + act + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>';
 }
-function pillA(href, text){ return '<a class="fpill' + (/marking|solution|answer|scheme/i.test(text) ? ' alt' : '') + (/^download/i.test(text) ? ' dl' : '') + '" href="' + href + '" target="_blank" rel="noopener">' + text + '</a>'; }
+function pillA(href, text){ var dl = /^download/i.test(text); return '<a class="fpill' + (/marking|solution|answer|scheme/i.test(text) ? ' alt' : '') + (dl ? ' dl' : '') + '" href="' + href + '" target="_blank" rel="noopener">' + text + (dl ? '' : IC_EXT) + '</a>'; }
 function papRows(items, mk, q, cls, open1){
   var main = [], other = [];
   items.forEach(function(it){
@@ -285,7 +275,7 @@ function papRows(items, mk, q, cls, open1){
   });
   function grp(name, list, col, open){
     if (!list.length) return "";
-    return '<details class="book folder" style="--sh:var(' + col + ')"' + (open || q || ST.bfold["pap:" + name] ? ' open' : '') + ' data-fold="pap:' + name + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico("doc", 24) + '</span><span class="bt"><b>' + name + '</b><span>' + list.length + ' subject' + (list.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span><svg class="car" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="chs" style="border-top:2px solid var(--gl)">' +
+    return '<details class="book folder" style="--sh:var(' + col + ')"' + (open || q || ST.bfold["pap:" + name] ? ' open' : '') + ' data-fold="pap:' + name + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico("doc", 24) + '</span><span class="bt"><b>' + name + '</b><span>' + list.length + ' subject' + (list.length === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span>' + ico("chev", 16, "car") + '</summary><div class="chs" style="border-top:2px solid var(--gl)">' +
       list.map(function(it){ return '<div class="frow"><div class="fn">' + esc(it[0]) + '</div><div class="fps">' + mk(it) + '</div></div>'; }).join("") + '</div></details>';
   }
   var html = q ? grp("Matching subjects", other, "--a3", true) : grp(cls === "XII" && hasStreams(ST.cls) ? ST.stream + " subjects" : "Main subjects", main, "--a3", true) + grp("Other subjects", other, "--a1", false);
@@ -296,7 +286,7 @@ function papBody(c){
   if (ST.pt === "sample") {
     var sq = PAP.sqp[key];
     out = papRows(sq.items, function(it){
-      return (it[1] ? pillA(sq.base + it[1], "Sample paper ↗") : "") + (it[2] ? pillA(sq.base + it[2], "Marking scheme ↗") : "");
+      return (it[1] ? pillA(sq.base + it[1], "Sample paper") : "") + (it[2] ? pillA(sq.base + it[2], "Marking scheme") : "");
     }, q, key);
   } else {
     var years = Object.keys(PAP.pyq[key]).sort().reverse();
@@ -306,7 +296,7 @@ function papBody(c){
     var slot = yd[ST.pe];
     out = papRows(slot.items, function(it){
       var kind = /\.pdf$/i.test(it[1]) ? "PDF" : "ZIP";
-      return pillA(slot.base + it[1], "Download " + kind + (it[2] ? " · " + (it[2] < 1 ? "under 1" : Math.round(it[2])) + " MB" : "") + " ↓");
+      return pillA(slot.base + it[1], "Download " + kind + (it[2] ? " · " + (it[2] < 1 ? "under 1" : Math.round(it[2])) + " MB" : "") + "");
     }, q, key);
   }
   return out;
@@ -328,7 +318,7 @@ VIEWS.papers = function(){
   if (!ok) {
     body = '<div class="card" style="--sh:var(--a3)"><h3 style="font-size:22px">Board papers are for Class 10 and 12</h3><div class="meta">CBSE sets board exam papers for Class 10 and Class 12 only. <a href="#/welcome" style="font-weight:700;text-decoration:underline">Change class</a> to see them.</div></div>';
   } else if (!PAP) {
-    body = '<div class="card" style="--sh:var(--a1)">' + (ST.papFail ? 'The papers list could not be loaded. You can open CBSE directly.<a class="btn" href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE question papers ↗</a>' : 'Loading papers...') + '</div>';
+    body = '<div class="card" style="--sh:var(--a1)">' + (ST.papFail ? 'The papers list could not be loaded. You can open CBSE directly.<a class="btn" href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE question papers ' + IC_EXT + '</a>' : 'Loading papers...') + '</div>';
   } else {
     body = '<div id="pctl">' + papCtl(c) + '</div>' +
       '<div class="search" style="max-width:560px;margin-bottom:16px"><label for="pq" style="position:absolute;left:-9999px">Search subjects</label><input id="pq" type="search" placeholder="Search subjects" value="' + esc(ST.pq) + '" autocomplete="off"></div>' +
@@ -336,7 +326,7 @@ VIEWS.papers = function(){
   }
   var lead = !ok ? 'Sample papers and previous years\' board papers, straight from CBSE.' : ST.pt === "sample" ? 'Official CBSE sample papers and marking schemes for the 2026-27 session, Class ' + c + '.' : 'Past board exam question papers for Class ' + c + ', from CBSE.';
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/class">Study shelf</a> / ' + (ST.pm ? '<a href="#/papers">Papers</a> / <b>' + (ST.pm === "sample" ? "Sample papers" : "Previous years") + '</b>' : '<b>Papers</b>') + '</div>' +
-   '<div class="head"><div class="tile" style="background:var(--a4)">' + ico("doc", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">' + (ST.pm === "sample" ? "Sample papers 2026-27" : ST.pm === "pyq" ? "Previous year papers" : "Papers") + '</h1><p>' + lead + (ok && hasStreams(c) ? ' ' + ST.stream + ' subjects are listed first.' : '') + '</p></div></div>' + body +
+   '<div class="head"><div class="tile" style="background:var(--a4)">' + ico("doc", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">' + (ST.pm === "sample" ? "Sample papers 2026-27" : ST.pm === "pyq" ? "Previous year papers" : "Papers") + '</h1><p>' + lead + (ok && hasStreams(c) ? ' ' + ST.stream + ' subjects are listed first.' : '') + '</p></div></div>' + body +
    '<p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">' + (ok && ST.pt === "pyq" ? 'Each previous-year file is a ZIP (or PDF) with that subject\'s papers, and may hold more than one set.' : '') + '</p></div>';
 };
 
@@ -346,7 +336,7 @@ ST.qq = "";
 function qbIcon(k){ k = String(k); return /ex/.test(k) && !/items/.test(k) ? "flask" : /apq/.test(k) ? "notes" : /cbse/.test(k) ? "qb" : /items/.test(k) ? "target" : /pyq/.test(k) ? "clock" : /syl/.test(k) ? "list" : "doc"; }
 function qbGrp(key, name, count, unit, col, inner, q, open){
   if (!inner) return "";
-  return '<details class="book folder" style="--sh:var(' + col + ')"' + (open || q || ST.bfold["qb:" + key] ? ' open' : '') + ' data-fold="qb:' + key + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico(qbIcon(key), 24) + '</span><span class="bt"><b>' + esc(name) + '</b><span>' + count + ' ' + unit + (count === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span><svg class="car" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="chs" style="border-top:2px solid var(--gl)">' + inner + '</div></details>';
+  return '<details class="book folder" style="--sh:var(' + col + ')"' + (open || q || ST.bfold["qb:" + key] ? ' open' : '') + ' data-fold="qb:' + key + '"><summary><span class="bi" style="background:var(' + col + ')">' + ico(qbIcon(key), 24) + '</span><span class="bt"><b>' + esc(name) + '</b><span>' + count + ' ' + unit + (count === 1 ? '' : 's') + (q ? ' match' : '') + '</span></span>' + ico("chev", 16, "car") + '</summary><div class="chs" style="border-top:2px solid var(--gl)">' + inner + '</div></details>';
 }
 function qbRow(name, pills){
   return '<div class="frow"><div class="fn">' + esc(name) + '</div><div class="fps">' + pills + '</div></div>';
@@ -361,24 +351,24 @@ function qbBody(c){
   var q = ST.qq.trim().toLowerCase(), n = +c, B = QB.base, html = "", cnt;
   if (QB.cbse[c]){
     var rows = QB.cbse[c].filter(function(r){ return qbHit(r[0], q); });
-    html += qbGrp("cbse", "CBSE question bank", rows.length, "subject", "--a2", qbSplit(rows, function(r){ return qbRow(r[0], pillA(B.cbse + r[1], "Open PDF" + qbMb(r[2]) + " \u2197")); }), q, true);
+    html += qbGrp("cbse", "CBSE question bank", rows.length, "subject", "--a2", qbSplit(rows, function(r){ return qbRow(r[0], pillA(B.cbse + r[1], "Open PDF" + qbMb(r[2]) + "")); }), q, true);
   }
   if (QB.apq[c]){
     var ys = Object.keys(QB.apq[c]);
     ys.forEach(function(y, i){
       var rs = QB.apq[c][y].filter(function(r){ return qbHit(r[0], q); });
-      html += qbGrp("apq" + y, "Practice questions " + y, rs.length, "subject", "--a4", qbSplit(rs, function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.apq + l[1], esc(l[0]) + " \u2197"); }).join("")); }), q, false);
+      html += qbGrp("apq" + y, "Practice questions " + y, rs.length, "subject", "--a4", qbSplit(rs, function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.apq + l[1], esc(l[0]) + ""); }).join("")); }), q, false);
     });
   }
   if (QB.items[c]){
     var it = QB.items[c].filter(function(r){ return qbHit(r[0], q); });
-    html += qbGrp("items", "Competency-based questions", it.length, "subject", "--a1", qbSplit(it, function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.items + l[1], esc(l[0]) + qbMb(l[2]) + " \u2197"); }).join("")); }), q, !QB.cbse[c]);
+    html += qbGrp("items", "Competency-based questions", it.length, "subject", "--a1", qbSplit(it, function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.items + l[1], esc(l[0]) + qbMb(l[2]) + ""); }).join("")); }), q, !QB.cbse[c]);
   }
   if (QB.ex[c]){
     var exOther = "", exN = 0;
     QB.ex[c].forEach(function(sj, i){
       var name = sj[0], hit = qbHit(name, q);
-      function list(a){ return a.filter(function(l){ return hit || qbHit(l[0], q); }).map(function(l){ return '<a href="' + B.ex + l[1] + '" target="_blank" rel="noopener" class="frow ex"><span>' + esc(l[0]) + '</span><span class="go">\u2197</span></a>'; }).join(""); }
+      function list(a){ return a.filter(function(l){ return hit || qbHit(l[0], q); }).map(function(l){ return '<a href="' + B.ex + l[1] + '" target="_blank" rel="noopener" class="frow ex"><span>' + esc(l[0]) + '</span><span class="go">' + IC_EXT + '</span></a>'; }).join(""); }
       var en = list(sj[1]), hi = list(sj[2]);
       if (!en && !hi) return;
       var inner = en + (hi ? '<div style="font-weight:700;margin:16px 0 0;padding-bottom:4px">\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi medium)</div>' + hi : "");
@@ -394,14 +384,14 @@ VIEWS.qbank = function(){
   if (!ok){
     body = '<div class="card" style="--sh:var(--a3)"><h3 style="font-size:22px">Question banks start from Class 6</h3><div class="meta">CBSE and NCERT publish question banks and exemplar problems from Class 6 onward. For Class ' + c + ', the NCERT books are the best practice. <a href="#/welcome" style="font-weight:700;text-decoration:underline">Change class</a> if you need.</div></div>';
   } else if (!QB){
-    body = '<div class="card" style="--sh:var(--a1)">' + (ST.qbFail ? 'The question bank list could not be loaded. You can open CBSE directly.<a class="btn" href="https://cbseacademic.nic.in/" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE Academic ↗</a>' : 'Loading question bank...') + '</div>';
+    body = '<div class="card" style="--sh:var(--a1)">' + (ST.qbFail ? 'The question bank list could not be loaded. You can open CBSE directly.<a class="btn" href="https://cbseacademic.nic.in/" target="_blank" rel="noopener" style="margin-top:12px">Open CBSE Academic ' + IC_EXT + '</a>' : 'Loading question bank...') + '</div>';
   } else {
     body = '<div class="search" style="max-width:560px;margin-bottom:16px"><label for="qq" style="position:absolute;left:-9999px">Search subjects</label><input id="qq" type="search" placeholder="Search subjects" value="' + esc(ST.qq) + '" autocomplete="off"></div>' +
       '<div class="grid" id="qlist" style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start">' + qbBody(c) + '</div>';
   }
   var lead = !ok ? 'Question banks and practice questions, straight from CBSE and NCERT.' : n === 10 || n === 12 ? 'CBSE\'s own question bank and practice questions with marking schemes, plus NCERT Exemplar problems for Class ' + c + '.' : n === 11 ? 'NCERT Exemplar problems for Class 11 Maths, Physics, Chemistry and Biology.' : 'CBSE competency-based questions and NCERT Exemplar problems for Class ' + c + '.';
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/class">Study shelf</a> / <b>Question bank</b></div>' +
-   '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("qb", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Question bank</h1><p>' + lead + (hasStreams(c) ? ' ' + ST.stream + ' subjects are listed first.' : '') + '</p></div></div>' + body +
+   '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("qb", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,54px)">Question bank</h1><p>' + lead + (hasStreams(c) ? ' ' + ST.stream + ' subjects are listed first.' : '') + '</p></div></div>' + body +
    '<p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">' + (ok && (n === 10 || n === 12) ? 'CBSE adds practice questions by session, so the newest ones may take a while to appear here.' : '') + '</p></div>';
 };
 
@@ -430,7 +420,7 @@ function subSyl(c, re){
 function subSample(c, re){
   var sq = PAP.sqp[c === "10" ? "X" : "XII"];
   return sq.items.filter(subHit(re)).map(function(it){
-    return qbRow(it[0], (it[1] ? pillA(sq.base + it[1], "Sample paper \u2197") : "") + (it[2] ? pillA(sq.base + it[2], "Marking scheme \u2197") : ""));
+    return qbRow(it[0], (it[1] ? pillA(sq.base + it[1], "Sample paper") : "") + (it[2] ? pillA(sq.base + it[2], "Marking scheme") : ""));
   });
 }
 function subPyq(c, re){
@@ -442,7 +432,7 @@ function subPyq(c, re){
       var hits = slot.items.filter(subHit(re));
       hits.forEach(function(it){
         var kind = /\.pdf$/i.test(it[1]) ? "PDF" : "ZIP", lab = e === "main" ? "Main exam" : (key === "X" && y === "2026" ? "Second board exam" : "Compartment");
-        pills += pillA(slot.base + it[1], lab + (hits.length > 1 ? " \u00b7 " + esc(it[0]) : "") + " \u00b7 " + kind + (it[2] ? " \u00b7 " + (it[2] < 1 ? "under 1" : Math.round(it[2])) + " MB" : "") + " \u2193");
+        pills += pillA(slot.base + it[1], lab + (hits.length > 1 ? " \u00b7 " + esc(it[0]) : "") + " \u00b7 " + kind + (it[2] ? " \u00b7 " + (it[2] < 1 ? "under 1" : Math.round(it[2])) + " MB" : "") + "");
         cnt++;
       });
     });
@@ -451,16 +441,16 @@ function subPyq(c, re){
   return {n: cnt, html: out};
 }
 function subExList(a){
-  return a.map(function(l){ return '<a href="' + QB.base.ex + l[1] + '" target="_blank" rel="noopener" class="frow ex"><span>' + esc(l[0]) + '</span><span class="go">\u2197</span></a>'; }).join("");
+  return a.map(function(l){ return '<a href="' + QB.base.ex + l[1] + '" target="_blank" rel="noopener" class="frow ex"><span>' + esc(l[0]) + '</span><span class="go">' + IC_EXT + '</span></a>'; }).join("");
 }
 function subQb(c, re, sg){
   var B = QB.base, out = [], hit = subHit(re), k = sg + ":";
-  if (QB.cbse[c]){ var rows = QB.cbse[c].filter(hit); out.push(qbGrp(k + "cbse", "CBSE question bank", rows.length, "file", "--a2", rows.map(function(r){ return qbRow(r[0], pillA(B.cbse + r[1], "Open PDF" + qbMb(r[2]) + " \u2197")); }).join(""), "", false)); }
+  if (QB.cbse[c]){ var rows = QB.cbse[c].filter(hit); out.push(qbGrp(k + "cbse", "CBSE question bank", rows.length, "file", "--a2", rows.map(function(r){ return qbRow(r[0], pillA(B.cbse + r[1], "Open PDF" + qbMb(r[2]) + "")); }).join(""), "", false)); }
   if (QB.apq[c]) Object.keys(QB.apq[c]).forEach(function(y){
     var rs = QB.apq[c][y].filter(hit);
-    out.push(qbGrp(k + "apq" + y, "Practice questions " + y, rs.length, "file", "--a4", rs.map(function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.apq + l[1], esc(l[0]) + " \u2197"); }).join("")); }).join(""), "", false));
+    out.push(qbGrp(k + "apq" + y, "Practice questions " + y, rs.length, "file", "--a4", rs.map(function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.apq + l[1], esc(l[0]) + ""); }).join("")); }).join(""), "", false));
   });
-  if (QB.items[c]){ var it = QB.items[c].filter(hit); out.push(qbGrp(k + "items", "Competency-based questions", it.length, "file", "--a1", it.map(function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.items + l[1], esc(l[0]) + qbMb(l[2]) + " \u2197"); }).join("")); }).join(""), "", false)); }
+  if (QB.items[c]){ var it = QB.items[c].filter(hit); out.push(qbGrp(k + "items", "Competency-based questions", it.length, "file", "--a1", it.map(function(r){ return qbRow(r[0], r[1].map(function(l){ return pillA(B.items + l[1], esc(l[0]) + qbMb(l[2]) + ""); }).join("")); }).join(""), "", false)); }
   if (QB.ex[c]) QB.ex[c].filter(hit).forEach(function(sj){
     var inner = subExList(sj[1]) + (sj[2].length ? '<div style="font-weight:700;margin:16px 0 0;padding-bottom:4px">\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi medium)</div>' + subExList(sj[2]) : "");
     out.push(qbGrp(k + "ex", "NCERT Exemplar: " + sj[0], sj[1].length + sj[2].length, "file", "--a3", inner, "", false));
@@ -482,7 +472,7 @@ VIEWS.subject = function(r){
   var loading = (!SYL && !ST.sylFail) || (!PAP && !ST.papFail && (n === 10 || n === 12)) || (!QB && !ST.qbFail);
   if (SYL){
     var sy = subSyl(c, re);
-    cards.push(qbGrp(sg + ":syl", "Syllabus 2026-27", sy.length, "file", "--a3", sy.map(function(it){ return '<div class="chr"><span class="no">PDF</span><a class="tt" style="font-weight:700" href="' + it[1] + '" target="_blank" rel="noopener">' + esc(it[0]) + '</a><span aria-hidden="true">\u2197</span></div>'; }).join(""), "", true));
+    cards.push(qbGrp(sg + ":syl", "Syllabus 2026-27", sy.length, "file", "--a3", sy.map(function(it){ return '<div class="chr"><span class="no">PDF</span><a class="tt" style="font-weight:700" href="' + it[1] + '" target="_blank" rel="noopener">' + esc(it[0]) + '</a><span aria-hidden="true">' + IC_EXT + '</span></div>'; }).join(""), "", true));
   }
   if (PAP && (n === 10 || n === 12)){
     var sm = subSample(c, re); cards.push(qbGrp(sg + ":sqp", "Sample papers 2026-27", sm.length, "paper", "--a4", sm.join(""), "", true));
@@ -562,7 +552,7 @@ VIEWS.calculator = function(){
   var rows = ""; for (var i = 1; i <= 5; i++) rows += calcRow(i);
   var lab = 'display:flex;flex-direction:column;gap:6px;font-weight:600';
   return '<div class="wrap sec" style="max-width:860px"><div class="crumb"><a href="#/home">Home</a> / <b>Calculator</b></div>' +
-   '<div class="head"><div class="tile" style="background:var(--a3)">' + ico("calc", 30) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">Percentage calculator</h1><p style="margin:6px 0 0;color:var(--mut)">Work out your percentage, convert CGPA, or plan the marks you still need. Nothing you type is saved or sent anywhere.</p></div></div>' +
+   '<div class="head"><div class="tile" style="background:var(--a3)">' + ico("calc", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">Percentage calculator</h1><p style="margin:6px 0 0;color:var(--mut)">Work out your percentage, convert CGPA, or plan the marks you still need. Nothing you type is saved or sent anywhere.</p></div></div>' +
    '<div style="display:flex;flex-direction:column;gap:22px">' +
    '<section class="card" style="--sh:var(--a2);gap:10px;padding:24px 26px"><h2 style="font-size:24px;margin:0">How to use these tools</h2><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px"><li><b>Marks to percentage:</b> enter your marks and the maximum for each subject. Use Add subject for more, and Count to use only your best subjects.</li><li><b>Marks you still need:</b> fill the first card, then set a target percentage and the marks still to come.</li><li><b>CGPA and percentage:</b> type in either box, or slide, and the other updates.</li></ol><div class="meta">Nothing you type is saved or sent anywhere.</div></section>' +
    '<section class="card" id="calc" style="--sh:var(--a3);gap:14px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Marks to percentage</h2><div class="meta">Enter the marks you got and the maximum marks for each subject.</div>' +
@@ -578,7 +568,7 @@ VIEWS.calculator = function(){
    '<input class="slide" type="range" min="0" max="10" step="0.1" value="0" data-calc="sl" aria-label="CGPA slider">' +
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px"><label style="' + lab + '">CGPA (out of 10)<input class="cin" inputmode="decimal" data-calc="cg" placeholder="e.g. 9.2"></label>' +
    '<label style="' + lab + '">Percentage<input class="cin" inputmode="decimal" data-calc="pc" placeholder="e.g. 87.4"></label></div>' +
-   '<div class="meta">Source: <a href="https://www.cbse.gov.in/helpline/FAQs.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">CBSE frequently asked questions (PDF) \u2197</a>. CBSE calls this figure indicative, so confirm with the school or college that asks for it.</div></section>' +
+   '<div class="meta">Source: <a href="https://www.cbse.gov.in/helpline/FAQs.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">CBSE frequently asked questions (PDF) ' + IC_EXT + '</a>. CBSE calls this figure indicative, so confirm with the school or college that asks for it.</div></section>' +
    '</div><p class="note" style="margin-top:24px;color:var(--mut);font-size:15px">GraphPaper is not run by CBSE. This tool is a helper, and your marksheet is the official record.</p></div>';
 };
 
@@ -603,17 +593,17 @@ VIEWS.chapter = function(r){
   var d = 0; b.ch.forEach(function(x){ if (DONE[dk(b, x)]) d++; });
   function nav(x, kind){
     if (!x) return "";
-    return '<a class="card sm" href="#/chapter/' + b.code + '-' + x[0] + '" style="--sh:var(' + col + ')"><div class="meta">' + kind + ' · ' + b.label + ' ' + x[0] + '</div><h3>' + esc(x[1] || (b.label + " " + x[0])) + '</h3><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>';
+    return '<a class="card sm" href="#/chapter/' + b.code + '-' + x[0] + '" style="--sh:var(' + col + ')"><div class="meta">' + kind + ' · ' + b.label + ' ' + x[0] + '</div><h3>' + esc(x[1] || (b.label + " " + x[0])) + '</h3><span class="more">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>';
   }
-  var pdf = h[2] ? '<a class="btn dark" href="' + pdfUrl(b, h[2]) + '" target="_blank" rel="noopener" style="align-self:flex-start">Open chapter PDF ↗</a>' : '<div class="meta">NCERT\'s chapter PDF could not be matched for this chapter.</div><a class="btn" href="' + BPORTAL + '" target="_blank" rel="noopener" style="align-self:flex-start">Open NCERT textbook page ↗</a>';
+  var pdf = h[2] ? '<a class="btn dark" href="' + pdfUrl(b, h[2]) + '" target="_blank" rel="noopener" style="align-self:flex-start">Open chapter PDF ' + IC_EXT + '</a>' : '<div class="meta">NCERT\'s chapter PDF could not be matched for this chapter.</div><a class="btn" href="' + BPORTAL + '" target="_blank" rel="noopener" style="align-self:flex-start">Open NCERT textbook page ' + IC_EXT + '</a>';
   var nb = bks_label(b);
   return '<div class="wrap sec" style="max-width:860px"><div class="crumb"><a href="#/home">Home</a> / <a href="#/class">Study shelf</a> / <a href="#/subject/' + slug(f) + '">' + esc(f) + '</a> / <b>' + b.label + ' ' + h[0] + '</b></div>' +
    '<div class="head"><div class="tile" style="background:var(' + col + ')">' + subIcon(f) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(30px,5vw,48px)">' + esc(title) + '</h1><p>Class ' + c + ' ' + esc(f) + ' · ' + esc(nb) + ' · ' + b.label + ' ' + h[0] + ' of ' + b.ch.length + '</p></div></div>' +
    '<div style="display:flex;flex-direction:column;gap:22px">' +
    '<section class="card" style="--sh:var(' + col + ');gap:12px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Official NCERT chapter</h2>' + pdf + (b.zip ? zipBtn(b).replace('margin-top:12px', 'margin-top:0;align-self:flex-start') : '') + '<div class="meta">Opens on ncert.nic.in. GraphPaper does not host NCERT files.</div></section>' +
-   '<section class="card" style="--sh:var(--a3);gap:12px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Your progress</h2><button class="btn' + (on ? '' : ' dark') + '" type="button" data-act="tick" data-k="' + esc(k) + '" data-big="1" aria-pressed="' + (on ? 'true' : 'false') + '" style="align-self:flex-start">' + (on ? 'Done ✓ (tap to undo)' : 'Mark as done') + '</button><div class="meta" data-prog="book" data-code="' + b.code + '">' + d + ' of ' + b.ch.length + ' chapters of this book done</div><div class="meta">Saved only on this device.</div></section>' +
+   '<section class="card" style="--sh:var(--a3);gap:12px;padding:24px 26px"><h2 style="font-size:24px;margin:0">Your progress</h2><button class="btn' + (on ? '' : ' dark') + '" type="button" data-act="tick" data-k="' + esc(k) + '" data-big="1" aria-pressed="' + (on ? 'true' : 'false') + '" style="align-self:flex-start">' + (on ? 'Done ' + IC_OK + ' (tap to undo)' : 'Mark as done') + '</button><div class="meta" data-prog="book" data-code="' + b.code + '">' + d + ' of ' + b.ch.length + ' chapters of this book done</div><div class="meta">Saved only on this device.</div></section>' +
    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">' + nav(b.ch[ch.i - 1], "Previous") + nav(b.ch[ch.i + 1], "Next") + '</div>' +
-   '<a class="card" href="#/subject/' + slug(f) + '" style="--sh:var(--a4)"><h3 style="font-size:22px">Class ' + c + ' ' + esc(f) + '</h3><div class="meta">All chapters, the 2026-27 syllabus, papers and practice questions for this subject.</div><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>' +
+   '<a class="card" href="#/subject/' + slug(f) + '" style="--sh:var(--a4)"><h3 style="font-size:22px">Class ' + c + ' ' + esc(f) + '</h3><div class="meta">All chapters, the 2026-27 syllabus, papers and practice questions for this subject.</div><span class="more">Open <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>' +
    '</div></div>';
 };
 function bks_label(b){ return b.short || b.title; }
@@ -629,8 +619,8 @@ VIEWS.board = function(r){
     btns = '<a class="btn dark" href="#/updates" style="display:inline-flex">See CBSE notices</a>';
     body = '<div class="card" style="--sh:var(--a4)"><h3 style="font-size:22px">Coming soon</h3><div class="meta">For now GraphPaper covers CBSE notices and NCERT books for Class 9 to 12.</div></div>';
   } else {
-    btns = '<a class="btn dark" href="' + b.url + '" target="_blank" rel="noopener" style="display:inline-flex">Open official site ↗</a>';
-    var counts = TYPE_KEYS.map(function(k){ var n = ST.items.filter(function(x){ return x.tag === k; }).length; return '<a class="card sm" href="#/updates?type=' + encodeURIComponent(k) + '" style="--sh:var(' + TYPES[k].c + ')"><h3>' + TYPES[k].plural + '</h3><div class="meta">' + n + ' notice' + (n === 1 ? '' : 's') + '</div><span class="more">See all <span class="arr" aria-hidden="true">→</span></span></a>'; }).join("");
+    btns = '<a class="btn dark" href="' + b.url + '" target="_blank" rel="noopener" style="display:inline-flex">Open official site ' + IC_EXT + '</a>';
+    var counts = TYPE_KEYS.map(function(k){ var n = ST.items.filter(function(x){ return x.tag === k; }).length; return '<a class="card sm" href="#/updates?type=' + encodeURIComponent(k) + '" style="--sh:var(' + TYPES[k].c + ')"><h3>' + TYPES[k].plural + '</h3><div class="meta">' + n + ' notice' + (n === 1 ? '' : 's') + '</div><span class="more">See all <span class="arr" aria-hidden="true">' + IC_ARR + '</span></span></a>'; }).join("");
     body = '<h2>Browse CBSE by type</h2><div class="grid g4" style="margin-bottom:48px">' + counts + '</div><h2>Latest from CBSE</h2><div class="grid g3">' + (ST.items.length ? ST.items.slice(0, 3).map(function(x){ return noticeCard(x, true); }).join("") : loadingOrEmpty("No notices yet.")) + '</div>';
   }
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/home?s=boards">Boards</a> / <b>' + esc(name) + '</b></div>' +
