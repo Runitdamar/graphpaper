@@ -22,5 +22,6 @@ Each of us writes only in our own folder, so we never edit the same file at once
 
 - `lilli/exam-research.md`: report on which competitive exams to cover first (NEET, JEE Main, CUET UG), written 2026-12-19.
 - `hop/part-4-handoff.md`: what shipped in Part 4 and what to leave alone in `src/`, written 2026-12-19.
-- `lilli/status-redesign.html`: prototype of a rebuilt `/status` page (one file, not live), written 2026-12-20.
+- `lilli/status-redesign-v2.html`: prototype of a rebuilt `/status` page, mixing Runit's compact mock-up with Lilli's real checks (one file, not live), written 2026-12-20. Review this one.
+- `lilli/status-redesign.html`: the first version (v1), kept for comparison.
 - `lilli/status-redesign-notes.md`: how it differs from the current page, the rules it uses and what to check before porting it.
