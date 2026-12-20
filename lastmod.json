@@ -1,7 +1,7 @@
 {
 "/": [
-"ff940d5f9e8b",
-"2026-12-17"
+"a965d3814652",
+"2026-12-20"
 ],
 "/about": [
 "eca294a13c9a",
@@ -12,8 +12,8 @@
 "2026-10-30"
 ],
 "/class-10": [
-"c9a2edbfe7bb",
-"2026-10-31"
+"2fb99df0fbbd",
+"2026-12-20"
 ],
 "/class-10/book-list": [
 "1ee8536c4b69",
@@ -60,12 +60,12 @@
 "2026-10-29"
 ],
 "/class-10/syllabus": [
-"c7fccca6244d",
-"2026-10-30"
+"e02d1c4b1269",
+"2026-12-20"
 ],
 "/class-11": [
-"a8bbf7ccc86e",
-"2026-12-17"
+"e9b390256c9b",
+"2026-12-20"
 ],
 "/class-11/accountancy": [
 "5e064a19034c",
@@ -84,8 +84,8 @@
 "2026-10-30"
 ],
 "/class-11/commerce": [
-"f0a5d358fe03",
-"2026-10-31"
+"a02eefdc27db",
+"2026-12-20"
 ],
 "/class-11/commerce/book-list": [
 "19bee2a715fc",
@@ -100,8 +100,8 @@
 "2026-10-30"
 ],
 "/class-11/commerce/syllabus": [
-"6c9fa4e07fc1",
-"2026-10-30"
+"7a0b0b5541e7",
+"2026-12-20"
 ],
 "/class-11/economics": [
 "02f8a25f1f8e",
@@ -124,8 +124,8 @@
 "2026-10-30"
 ],
 "/class-11/humanities": [
-"f7417b70965a",
-"2026-10-31"
+"23c83836f8c3",
+"2026-12-20"
 ],
 "/class-11/humanities/book-list": [
 "4f66db3d178e",
@@ -140,8 +140,8 @@
 "2026-10-30"
 ],
 "/class-11/humanities/syllabus": [
-"2ebbc71cf873",
-"2026-10-30"
+"0157d615f0bd",
+"2026-12-20"
 ],
 "/class-11/mathematics": [
 "8219d50cf202",
@@ -160,8 +160,8 @@
 "2026-10-29"
 ],
 "/class-11/science": [
-"3937fc88d7dd",
-"2026-10-31"
+"cdde9bcd3162",
+"2026-12-20"
 ],
 "/class-11/science/book-list": [
 "1aabe9b29e3e",
@@ -176,16 +176,16 @@
 "2026-10-30"
 ],
 "/class-11/science/syllabus": [
-"070f4998079a",
-"2026-10-30"
+"c1ffcfd26787",
+"2026-12-20"
 ],
 "/class-11/sociology": [
 "00575c064c78",
 "2026-10-30"
 ],
 "/class-12": [
-"a4a6056cf230",
-"2026-12-17"
+"5918910b4c6c",
+"2026-12-20"
 ],
 "/class-12/accountancy": [
 "455c404d4040",
@@ -204,8 +204,8 @@
 "2026-10-29"
 ],
 "/class-12/commerce": [
-"8bc8c8de0c2f",
-"2026-10-31"
+"43e5ddc3e270",
+"2026-12-20"
 ],
 "/class-12/commerce/book-list": [
 "51d7331ed367",
@@ -232,8 +232,8 @@
 "2026-10-29"
 ],
 "/class-12/commerce/syllabus": [
-"c30134e2c81d",
-"2026-10-30"
+"f1bf8e0e19df",
+"2026-12-20"
 ],
 "/class-12/economics": [
 "bac7a1600187",
@@ -256,8 +256,8 @@
 "2026-10-29"
 ],
 "/class-12/humanities": [
-"b725bae4a7c3",
-"2026-10-31"
+"7cf35e1740e9",
+"2026-12-20"
 ],
 "/class-12/humanities/book-list": [
 "c31546d5a74c",
@@ -284,8 +284,8 @@
 "2026-10-29"
 ],
 "/class-12/humanities/syllabus": [
-"ed210a9160cf",
-"2026-10-30"
+"ba365195b7d5",
+"2026-12-20"
 ],
 "/class-12/mathematics": [
 "54411a463e72",
@@ -304,8 +304,8 @@
 "2026-10-29"
 ],
 "/class-12/science": [
-"f21822479e0b",
-"2026-10-31"
+"ae840dbdea03",
+"2026-12-20"
 ],
 "/class-12/science/book-list": [
 "41a96f63c7f3",
@@ -332,16 +332,16 @@
 "2026-10-29"
 ],
 "/class-12/science/syllabus": [
-"c8e431bc3703",
-"2026-10-30"
+"e08b3d4b202f",
+"2026-12-20"
 ],
 "/class-12/sociology": [
 "69eea68c132b",
 "2026-10-29"
 ],
 "/class-9": [
-"b52cd6296426",
-"2026-10-31"
+"8b1a670a1b52",
+"2026-12-20"
 ],
 "/class-9/book-list": [
 "de31c0366c71",
@@ -376,8 +376,8 @@
 "2026-10-29"
 ],
 "/class-9/syllabus": [
-"83b39344fa75",
-"2026-10-30"
+"eb44be5c7ace",
+"2026-12-20"
 ],
 "/contact": [
 "5a4942d9d39f",
@@ -388,8 +388,8 @@
 "2026-10-29"
 ],
 "/notice/09-2026-17-2026-vi-r3": [
-"9f1d1b60483d",
-"2026-12-17"
+"eadffcd888b9",
+"2026-12-20"
 ],
 "/notice/3030-eklavya-computational-thinking-ct-and-artificial-intelligence-ai-online": [
 "80cf1d595e14",
@@ -432,8 +432,8 @@
 "2026-12-17"
 ],
 "/notice/compliance-with-introduction-of-r3-in-class-vi-follow-up-to-circular-no-acad-17": [
-"6882470cc718",
-"2026-12-17"
+"1a94c8e8b562",
+"2026-12-20"
 ],
 "/notice/conduct-of-practical-examination-project-assessment-internal-assessment-for": [
 "658394c51d06",
@@ -692,8 +692,8 @@
 "2026-12-17"
 ],
 "/notice/single-window-cell-swc": [
-"46bdf6fb9899",
-"2026-12-17"
+"eb949d41024d",
+"2026-12-20"
 ],
 "/notice/streamlining-the-process-of-corrections-in-the-demographic-details-reg": [
 "aa3e663fbb7b",
@@ -756,36 +756,36 @@
 "2026-10-25"
 ],
 "/updates": [
-"33a479a949e0",
-"2026-12-19"
+"88bac01c6ec3",
+"2026-12-20"
 ],
 "/updates/circulars": [
-"8a74eca2719a",
-"2026-12-19"
+"b4bf35628660",
+"2026-12-20"
 ],
 "/updates/class-10": [
-"4b832dbe327a",
-"2026-12-17"
+"6cf7cd86dc65",
+"2026-12-20"
 ],
 "/updates/class-11": [
-"7420a314246f",
-"2026-12-17"
+"20e260cdc913",
+"2026-12-20"
 ],
 "/updates/class-12": [
-"b8dd9ab0ac59",
-"2026-12-19"
+"25ef7757528a",
+"2026-12-20"
 ],
 "/updates/class-9": [
-"0a1f7ab9011b",
-"2026-12-17"
+"dd3de47b959b",
+"2026-12-20"
 ],
 "/updates/date-sheets": [
-"ff66861e2d2c",
-"2026-12-17"
+"366ed138fb09",
+"2026-12-20"
 ],
 "/updates/results": [
-"930690f92da8",
-"2026-12-17"
+"6ebfde022156",
+"2026-12-20"
 ],
 "/updates/syllabus-changes": [
 "090a52a9a407",
