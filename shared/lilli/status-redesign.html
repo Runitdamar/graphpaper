@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>System status | GraphPaper (redesign prototype)</title>
+<meta name="description" content="Is GraphPaper working right now? Live checks of the website, the notice list, the books and the automatic CBSE check.">
+<!--
+  Status page redesign, built from scratch by Lilli on 2026-12-20. PROTOTYPE, not live.
+  - One self-contained file: no framework, no build step, nothing in src/ is touched.
+  - Reads only files the site already serves (checked.json, updates.json, books_*.json, daily.json ...).
+    Open it from the same site (for example the Vercel preview of this branch) so those files load.
+  - Add ?demo=late or ?demo=down to the address to preview the other two states.
+  - Notes for Hop (what to port, what to change, open questions): shared/lilli/status-redesign-notes.md
+-->
+<style>
+@font-face{font-family:"Young Serif";src:url("/fonts/young-serif.woff") format("woff");font-display:swap}
+:root{
+  --bg:#FFF8F0;--card:#FFFFFF;--ink:#2B2A4C;--mut:#4F4D70;--line:#2B2A4C;--shadow:#D9CCFF;--grid:185,165,240;
+  --ok:#17794A;--ok-t:#E3F5EB;
+  --late:#8A5700;--late-t:#FFF0C7;
+  --down:#B3261E;--down-t:#FFE2DD;
+  --idle:#6A6888;--idle-t:#EFEDF7;
+  --on:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#151A23;--card:#1E2631;--ink:#E8ECF2;--mut:#AEB8C6;--line:#8E9BB0;--shadow:#2B3442;--grid:110,125,150;
+    --ok:#5FD39A;--ok-t:#16322A;
+    --late:#F0C24B;--late-t:#38300F;
+    --down:#FF8F85;--down-t:#401C19;
+    --idle:#9AA6B6;--idle-t:#27303D;
+    --on:#151A23;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);
+  font:17px/1.5 Nunito,ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+  background-image:
+    linear-gradient(rgba(var(--grid),.34) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid),.34) 1px,transparent 1px),
+    linear-gradient(rgba(var(--grid),.14) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid),.14) 1px,transparent 1px);
+  background-size:128px 128px,128px 128px,32px 32px,32px 32px;background-position:-1px -1px;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.serif{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400}
+.wrap{width:100%;max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.back{font-weight:700;font-size:15px;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* hero */
+.hero{
+  position:relative;margin-top:8px;padding:22px 20px 20px;border:2px solid var(--line);border-radius:28px;
+  background:var(--tint,var(--idle-t));box-shadow:0 6px 0 var(--shadow);transition:background-color .3s;
+}
+.hero[data-s="ok"]{--tint:var(--ok-t);--c:var(--ok)}
+.hero[data-s="late"]{--tint:var(--late-t);--c:var(--late)}
+.hero[data-s="down"]{--tint:var(--down-t);--c:var(--down)}
+.hero[data-s="checking"]{--tint:var(--idle-t);--c:var(--idle)}
+.eyebrow{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.verdict{display:flex;align-items:flex-start;gap:14px}
+.verdict .mark{flex:none;width:44px;height:44px;color:var(--c);margin-top:4px}
+h1{margin:0;font-size:clamp(30px,6.2vw,48px);line-height:1.1;letter-spacing:-.01em}
+.sub{margin:10px 0 0;color:var(--mut);max-width:60ch}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:20px 0 14px}
+.strip i{height:12px;border-radius:4px;background:var(--idle);opacity:.55}
+.strip i[data-s="ok"]{background:var(--ok);opacity:1}
+.strip i[data-s="late"]{background:repeating-linear-gradient(135deg,var(--late) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 2px var(--late);opacity:1}
+.strip i[data-s="down"]{background:var(--down);opacity:1;box-shadow:inset 0 0 0 2px var(--tint),inset 0 0 0 4px var(--down);background-image:radial-gradient(var(--tint) 1.5px,transparent 1.6px);background-size:6px 6px}
+.strip i[data-s="idle"]{background:transparent;box-shadow:inset 0 0 0 2px var(--idle);opacity:.7}
+.herofoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.count{font-weight:700;font-size:15px}
+.count small{display:block;font-weight:600;color:var(--mut);font-size:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;
+  border:2px solid var(--line);background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:16px;cursor:pointer;
+}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn svg{width:18px;height:18px}
+.btn[aria-busy="true"] svg{animation:spin 1s linear infinite}
+.demo{margin:14px 0 0;padding:10px 14px;border:2px dashed var(--line);border-radius:16px;background:var(--card);font-size:15px;font-weight:700}
+
+/* layout */
+.layout{display:grid;gap:22px;margin:30px 0 40px}
+@media(min-width:880px){.layout{grid-template-columns:minmax(0,1fr) 310px;align-items:start}.aside{position:sticky;top:16px}}
+.stack{display:grid;gap:22px}
+
+/* groups */
+.group{border:2px solid var(--line);border-radius:28px;background:var(--card);box-shadow:0 6px 0 var(--shadow);overflow:hidden}
+.group>header{padding:18px 20px 12px}
+.group h2{margin:0;font-size:24px;line-height:1.2}
+.group header p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.rows{list-style:none;margin:0;padding:0}
+.row{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:start;
+  padding:14px 20px;border-top:2px solid rgba(var(--grid),.45);
+}
+.row .ic{width:26px;height:26px;margin-top:2px;color:var(--c,var(--idle))}
+.row[data-s="ok"]{--c:var(--ok)}.row[data-s="late"]{--c:var(--late)}.row[data-s="down"]{--c:var(--down)}.row[data-s="checking"]{--c:var(--idle)}.row[data-s="idle"]{--c:var(--idle)}
+.row b{display:block;font-size:18px;line-height:1.3}
+.row .why{display:block;color:var(--mut);font-size:15.5px;margin-top:1px}
+.row .res{text-align:right;white-space:nowrap}
+.word{display:inline-block;padding:2px 11px;border-radius:999px;font-size:14px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:2px solid var(--c)}
+.row .val{display:block;margin-top:4px;font-size:14px;color:var(--mut);font-weight:700}
+@media(max-width:560px){
+  .row{grid-template-columns:28px minmax(0,1fr)}
+  .row .res{grid-column:2;text-align:left;margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .row .val{margin:0}
+}
+.row a.out{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* aside */
+.note{border:2px solid var(--line);border-radius:24px;background:var(--card);padding:18px 20px}
+.note+.note{margin-top:22px}
+.note h2{margin:0 0 8px;font-size:21px;line-height:1.2}
+.note p,.note li{margin:0;color:var(--mut);font-size:15.5px}
+.note ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.note p+p{margin-top:8px}
+.note a{font-weight:800}
+.fine{margin:0 0 36px;padding:18px 0;color:var(--mut);font-size:14.5px;border-top:2px solid rgba(var(--grid),.5)}
+.fine a{font-weight:700}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-origin:12px 12px;animation:spin 1.1s linear infinite}
+@media(prefers-reduced-motion:reduce){.spin,.btn[aria-busy="true"] svg{animation:none}.hero{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- Icons: each state has its own SHAPE, so colour is never the only signal. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7.4 12.6l3.1 3.1 6.2-6.6" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-late" viewBox="0 0 24 24"><path d="M12 2.6l10.4 18H1.6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.4v4.8M12 17.4v.1" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-checking" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="38 19" stroke-linecap="round" class="spin"/></symbol>
+  <symbol id="i-idle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3.2 4.2" stroke-linecap="round"/><path d="M8 12h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo-96.png" alt="" width="36" height="36"><span>GraphPaper</span></a>
+    <a class="back" href="/">Back to the site</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="hero" data-s="checking" aria-labelledby="verdict">
+      <p class="eyebrow">System status</p>
+      <div class="verdict">
+        <svg class="mark" id="heroIcon" aria-hidden="true"><use href="#i-checking"/></svg>
+        <div>
+          <h1 class="serif" id="verdict">Checking GraphPaper…</h1>
+          <p class="sub" id="sub" role="status" aria-live="polite">Running the checks from your browser. This takes a few seconds.</p>
+        </div>
+      </div>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <div class="herofoot">
+        <div class="count"><span id="tally">Checking…</span><small id="stamp">&nbsp;</small></div>
+        <button class="btn" id="again" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Check again</span></button>
+      </div>
+      <p class="demo" id="demo" hidden></p>
+    </section>
+
+    <div class="layout">
+      <div class="stack" id="groups"></div>
+
+      <aside class="aside" aria-label="Help">
+        <div class="note">
+          <h2 class="serif">If something looks wrong</h2>
+          <ol>
+            <li>Tap <b>Check again</b>. A single failed check is often a slow connection.</li>
+            <li>For a notice, go to the source: the <a href="https://www.cbse.gov.in/" rel="noopener">CBSE website</a> always has the final word.</li>
+            <li>Still stuck? Tell us what you saw on the <a href="/contact">Contact page</a>, or ask on our <a href="https://t.me/graphpaper_updates" rel="noopener">Telegram channel</a>.</li>
+          </ol>
+        </div>
+        <div class="note">
+          <h2 class="serif">What this page can tell you</h2>
+          <p>Every check runs from <b>your</b> browser, right now. Nothing is stored, so there is no history here.</p>
+          <p>GraphPaper links to CBSE and NCERT but does not host their files. If one of their sites is down, GraphPaper can still be up.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <p class="fine">GraphPaper is not an official board website. Always verify notices at the source. · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- how a check is judged (plain rules, easy to change) ----------
+   core  = things a student uses. A failure here means "not working".
+   fresh = things that keep the site up to date. A problem here only means "updates may be slow". */
+var SLOW_MS = 3000;          /* a page that answers but takes longer than this counts as slow */
+var TIMEOUT_MS = 8000;
+var CBSE_OK_DAYS = 1, CBSE_LATE_DAYS = 2;   /* checked.json holds a date (India time), not a time of day */
+var POST_OK_H = 14;                         /* study posts go out at 8 AM and 8 PM India time, so a gap over 14 hours means one is overdue */
+
+var params = new URLSearchParams(location.search);
+var DEMO = params.get("demo");               /* "late" or "down": preview the other states */
+
+var WORD = {ok:"Working", late:"Slow", down:"Not working", checking:"Checking", idle:"Not tested"};
+var HEAD_WORD = {
+  ok:["GraphPaper is working.", "Everything we can check from here is fine."],
+  late:["GraphPaper is working, but updates may be slow.", "You can use everything, but new notices may be late or missing until the slow part recovers."],
+  down:["Some parts are not working right now.", "Try again in a minute. If it stays like this, the help box explains what to do."],
+  checking:["Checking GraphPaper…", "Running the checks from your browser. This takes a few seconds."]
+};
+
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function plu(n,w){return n+" "+w+(n===1?"":"s")}
+function fmtDate(iso){
+  var d=new Date(iso+"T00:00:00Z"); if(isNaN(d)) return iso;
+  return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+}
+function ago(ms){
+  var m=Math.round(ms/60000); if(m<2) return "just now"; if(m<60) return m+" minutes ago";
+  var h=Math.round(m/60); if(h<48) return plu(h,"hour")+" ago";
+  return plu(Math.round(h/24),"day")+" ago";
+}
+function istToday(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
+function dayGap(a,b){return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000)}
+function get(url,method){
+  var ctl=new AbortController(), t=setTimeout(function(){ctl.abort()},TIMEOUT_MS), t0=performance.now();
+  return fetch(url,{method:method||"GET",cache:"no-store",signal:ctl.signal}).then(function(r){
+    clearTimeout(t); return {r:r,ms:Math.round(performance.now()-t0)};
+  },function(e){clearTimeout(t);throw e});
+}
+/* HEAD first (small), GET if a server refuses HEAD */
+function exists(url){
+  return get(url,"HEAD").then(function(x){ if(x.r.status===405||x.r.status===501) return get(url,"GET"); return x; });
+}
+function speed(ms){return ms>SLOW_MS?"late":"ok"}
+
+/* ---------- the checks ---------- */
+var GROUPS=[
+ {id:"use", title:"What you use", intro:"The parts of GraphPaper you open every day.", rows:[
+  {id:"site", core:true, name:"The website", why:"Loads pages and files from our server.",
+   run:function(c){return get("/checked.json").then(function(x){
+     if(!x.r.ok) throw 0;
+     return x.r.json().then(function(d){return d},function(){return null}).then(function(d){
+       c.checked=d;   /* reused by the CBSE check below */
+       return {s:speed(x.ms), val:x.ms+" ms", note:x.ms>SLOW_MS?"Answered, but slowly.":"Answered quickly."};
+     });
+   })}},
+  {id:"notices", core:true, name:"CBSE notices", why:"The list of official notices shown on the home page.",
+   run:function(){return get("/updates.json").then(function(x){
+     if(!x.r.ok) throw 0; return x.r.json().then(function(d){
+       var live=(Array.isArray(d)?d:[]).filter(function(n){return n&&n.status==="approved"&&!n.sample}).sort(function(a,b){return a.date<b.date?1:-1});
+       if(!live.length) return {s:"down", note:"The notice list loaded but is empty."};
+       return {s:speed(x.ms), val:plu(live.length,"notice"), note:"Newest is from "+fmtDate(live[0].date)+"."};
+     })})}},
+  {id:"books", core:true, name:"NCERT book lists", why:"Chapter links for Classes 9 to 12.",
+   run:function(){var f=["/books_9.json","/books_1_10.json","/books_11.json","/books_12.json"];
+     return Promise.all(f.map(function(u){return exists(u).then(function(x){return x.r.ok},function(){return false})})).then(function(a){
+       var ok=a.filter(Boolean).length;
+       return ok===f.length?{s:"ok",val:ok+" of "+f.length+" files",note:"All book files answered."}
+                           :{s:"down",val:ok+" of "+f.length+" files",note:"Some book files did not answer."};
+     })}},
+  {id:"data", core:true, name:"Syllabus, papers and question bank", why:"Three data files behind those sections.",
+   run:function(){var f=["/syllabus.json","/papers.json","/qbank.json"], t0=performance.now();
+     return Promise.all(f.map(function(u){return exists(u).then(function(x){return x.r.ok},function(){return false})})).then(function(a){
+       var ok=a.filter(Boolean).length, ms=Math.round(performance.now()-t0);
+       return ok===f.length?{s:speed(ms),val:ok+" of "+f.length+" files",note:"All three answered."}
+                           :{s:"down",val:ok+" of "+f.length+" files",note:"One or more did not answer."};
+     })}}
+ ]},
+ {id:"fresh", title:"What keeps it up to date", intro:"Automatic jobs. If one is late, you can still use the site.", rows:[
+  {id:"cbse", name:"Automatic CBSE check", why:"Looks for new CBSE notices and adds them.",
+   run:function(c){return (c.checked?Promise.resolve(c.checked):get("/checked.json").then(function(x){if(!x.r.ok)throw 0;return x.r.json()})).then(function(d){
+     if(!d||!d.date) throw 0;
+     var age=dayGap(d.date,istToday()), part=d.sources_total?d.sources_ok+" of "+d.sources_total+" CBSE pages read":"";
+     var when=age<=0?"today":age===1?"yesterday":age+" days ago";
+     var s=!d.sources_ok||age>CBSE_LATE_DAYS?"down":age>CBSE_OK_DAYS?"late":"ok";
+     var why=s==="ok"?"Runs about every 15 minutes.":!d.sources_ok?"The check ran but could not read any CBSE page.":"The check has not run when it should.";
+     return {s:s, val:"Last check: "+when, note:(part?part+". ":"")+why};
+   })}},
+  {id:"posts", name:"Telegram study posts", why:"Two study-resource posts a day, at 8 AM and 8 PM.",
+   run:function(){return get("/daily.json").then(function(x){
+     if(!x.r.ok) throw 0; return x.r.json().then(function(d){
+       var t=Date.parse(d&&d.last); if(isNaN(t)) throw 0;
+       var h=(Date.now()-t)/3600000;
+       return {s:h>POST_OK_H?"late":"ok", val:"Last post "+ago(Date.now()-t), note:h>POST_OK_H?"A post is overdue.":"On schedule."};
+     })})}},
+  {id:"files", name:"Sitemap and news feed", why:"Lets search engines and feed readers see new pages.",
+   run:function(){return Promise.all(["/sitemap.xml","/feed.xml"].map(function(u){return exists(u).then(function(x){return x.r.ok},function(){return false})})).then(function(a){
+     var ok=a.filter(Boolean).length;
+     return ok===2?{s:"ok",val:"2 of 2 files",note:"Both answered."}:{s:"late",val:ok+" of 2 files",note:"A file did not answer."};
+   })}}
+ ]},
+ {id:"src", title:"Official sites we link to", intro:"These belong to CBSE and NCERT. Your browser cannot test them for us.", rows:[
+  {id:"cbsesite", name:"CBSE website", why:"Circulars, date sheets and results are published here first.", idle:true, link:["https://www.cbse.gov.in/","Open cbse.gov.in"]},
+  {id:"ncertsite", name:"NCERT website", why:"The official books that our chapter links point to.", idle:true, link:["https://ncert.nic.in/","Open ncert.nic.in"]}
+ ]}
+];
+
+/* ---------- drawing ---------- */
+function rowHtml(r,res){
+  var s=res?res.s:(r.idle?"idle":"checking");
+  var word=WORD[s], val=res&&res.val?res.val:"";
+  var note=res&&res.note?res.note:(r.idle?"":"Checking…");
+  var right=r.link?'<a class="out" href="'+r.link[0]+'" rel="noopener">'+r.link[1]+'</a>':'<span class="word">'+word+'</span>'+(val?'<span class="val">'+esc(val)+'</span>':'');
+  return '<li class="row" data-s="'+s+'"><svg class="ic" aria-hidden="true"><use href="#i-'+s+'"/></svg>'+
+    '<div><b>'+r.name+'</b><span class="why">'+r.why+(note?" "+esc(note):"")+'</span></div>'+
+    '<div class="res">'+right+(r.link?'':'<span class="sr"> '+word+'</span>')+'</div></li>';
+}
+function draw(results){
+  $("#groups").innerHTML=GROUPS.map(function(g){
+    return '<section class="group" aria-labelledby="g-'+g.id+'"><header><h2 class="serif" id="g-'+g.id+'">'+g.title+'</h2><p>'+g.intro+'</p></header><ul class="rows">'+
+      g.rows.map(function(r){return rowHtml(r,results[r.id])}).join("")+'</ul></section>';
+  }).join("");
+}
+function verdict(results){
+  var pending=false, down=false, late=false, n=0, good=0, cells=[];
+  GROUPS.forEach(function(g){g.rows.forEach(function(r){
+    if(r.idle) return;
+    var x=results[r.id]; n++;
+    if(!x){pending=true;cells.push("idle");return}
+    if(x.s==="ok")good++;
+    if(x.s==="down"){ if(r.core)down=true; else late=true; }
+    if(x.s==="late")late=true;
+    cells.push(x.s==="down"&&!r.core?"late":x.s);   /* a "down" automatic job is drawn as slow, like the verdict */
+  })});
+  return {s:pending?"checking":down?"down":late?"late":"ok", n:n, good:good, cells:cells};
+}
+function paint(results){
+  var v=verdict(results);
+  draw(results);
+  $("#hero").dataset.s=v.s;
+  $("#heroIcon").innerHTML='<use href="#i-'+v.s+'"/>';
+  $("#verdict").textContent=HEAD_WORD[v.s][0];
+  $("#sub").textContent=HEAD_WORD[v.s][1];
+  $("#strip").innerHTML=v.cells.map(function(c){return '<i data-s="'+c+'"></i>'}).join("");
+  $("#tally").textContent=v.s==="checking"?"Checking…":v.good+" of "+v.n+" checks passed";
+}
+
+/* ---------- run ---------- */
+var running=false;
+function run(){
+  if(running) return; running=true;
+  var btn=$("#again"); btn.disabled=true; btn.setAttribute("aria-busy","true");
+  var results={}, ctx={}, jobs=[];
+  paint(results);
+  GROUPS.forEach(function(g){g.rows.forEach(function(r){
+    if(r.idle) return;
+    /* the website check runs first so the others can reuse checked.json */
+    jobs.push({r:r});
+  })});
+  var site=jobs.filter(function(j){return j.r.id==="site"})[0];
+  function one(j){
+    return Promise.resolve().then(function(){return j.r.run(ctx)}).then(function(x){results[j.r.id]=x},
+      function(){results[j.r.id]={s:"down",note:j.r.core?"Did not answer.":"Could not read the result."}}).then(function(){paint(results)});
+  }
+  one(site).then(function(){
+    return Promise.all(jobs.filter(function(j){return j!==site}).map(one));
+  }).then(function(){
+    if(DEMO==="late"&&results.cbse){results.cbse={s:"late",val:"Last check: 2 days ago",note:"1 of 2 CBSE pages read. The check has not run when it should."}}
+    if(DEMO==="down"&&results.books){results.books={s:"down",val:"2 of 4 files",note:"Some book files did not answer."}}
+    paint(results);
+    var t=new Date();
+    $("#stamp").textContent="Checked at "+t.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" in your browser";
+    btn.disabled=false; btn.removeAttribute("aria-busy"); running=false;
+  });
+}
+if(DEMO==="late"||DEMO==="down"){
+  var d=$("#demo"); d.hidden=false;
+  d.textContent="Preview mode: one result is changed on purpose to show the "+(DEMO==="late"?"“slow”":"“not working”")+" look. Remove ?demo from the address to see real results.";
+}
+$("#again").addEventListener("click",run);
+/* re-check every 5 minutes while the page is open and visible */
+setInterval(function(){if(!document.hidden) run()},300000);
+paint({});
+run();
+})();
+</script>
+</body>
+</html>
