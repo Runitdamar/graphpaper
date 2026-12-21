@@ -1,3 +1,3 @@
-FAILED https://cbseacademic.nic.in/circulars.html (HTTP None): ConnectTimeout
-OK https://www.cbse.gov.in/cbsenew/cbse.html (HTTP 200, 241215 bytes, 86 candidate links)
+OK https://cbseacademic.nic.in/circulars.html (HTTP 200, 102895 bytes, 7 candidate links)
+FAILED https://www.cbse.gov.in/cbsenew/cbse.html (HTTP None): ConnectionError
 Added 0 new item(s), 0 published at once, 0 earlier pending item(s) published.
