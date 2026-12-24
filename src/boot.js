@@ -13,14 +13,18 @@ var NEEDS = {blog:["blog"], papers:["papers"], sqp:["papers"], pyq:["papers"], q
 var LOADING = {};
 ST.inflight = 0;
 function ready(){ setBusy(); if (ST.booksLoaded && ST.loaded && !ST.inflight) window.GP_READY = true; }
+/* The home page also needs the blog posts (for its "From the blog" section) once the blog has any. */
+function needsOf(name){ var a = (NEEDS[name] || []).slice(); if (name === "home" && BLG.n && ST.cls) a.push("blog"); return a; }
+/* The Blog link in the top bar appears once there is a published post. */
+if (BLG.n){ var nvb = $("#topnav nav"); if (nvb && !$("#nv-bl")) nvb.insertAdjacentHTML("beforeend", '<a href="#/blog" id="nv-bl">Blog</a>'); }
 function needData(name){
-  (NEEDS[name] || []).forEach(function(k){
+  needsOf(name).forEach(function(k){
     if (LOADING[k]) return;
     LOADING[k] = 1; ST.inflight++;
     var L = LAZY[k];
     fetch(L[0]).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(L[1]).catch(function(){ ST[L[2]] = true; }).then(function(){
       ST.inflight--;
-      if ((NEEDS[parse().name] || []).indexOf(k) > -1) route(true);
+      if (needsOf(parse().name).indexOf(k) > -1) route(true);
       ready();
     });
   });

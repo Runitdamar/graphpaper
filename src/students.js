@@ -107,6 +107,12 @@ function linkStrip(){
   var one = items.map(function(t){ return '<span>' + t + '</span><i aria-hidden="true"></i>'; }).join("");
   return '<section class="sx-mq" aria-label="' + esc(items.join(". ")) + '"><div class="sx-mt" aria-hidden="true">' + one + one + '</div></section>';
 }
+/* "From the blog" on the Class 9 to 12 home page: the three newest posts for this class. Shows nothing until the blog has a post. */
+function blogHome(n){
+  if (!BLG.n || !BLOG || !BLOG.length) return "";
+  var mine = BLOG.filter(function(p){ return p.cls.indexOf(n) > -1; }), list = (mine.length ? mine : BLOG).slice(0, 3);
+  return '<section class="sx-sec" id="blog"><div class="wrap"><h2>From the blog</h2><p class="sx-lead">Guides and explainers from the GraphPaper team.</p><div class="grid g3">' + list.map(function(p){ return blogCard(p); }).join("") + '</div><p class="sx-note"><a class="sx-chg" href="#/blog">See all posts</a></p></div></section>';
+}
 function studentHome(c){
   var n = +c, hi = n >= 11, P = SXP[n], cn = "Class " + n, two = n === 10 || n === 12;
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
@@ -127,7 +133,7 @@ function studentHome(c){
     '<h1 id="pg" tabindex="-1">' + esc(P.h) + '</h1><p class="sx-s">' + esc(P.s) + '</p>' +
     '<a class="btn dark" href="#/class">Open the study shelf</a></div>' +
     '<div class="sx-art" style="--age:' + artAge() + 's">' + SXART[n] + '</div></div></section>' +
-    linkStrip() + sxFind(n, cn, two) + trackerSection(c) +
+    linkStrip() + sxFind(n, cn, two) + trackerSection(c) + blogHome(n) +
     '<section class="sx-sec" id="notices"><div class="wrap"><h2>Latest notices</h2><p class="sx-lead">Each notice shows its date and links to the original document.</p><ul class="sx-nl">' + rows + '</ul><p class="sx-note"><a class="sx-chg" href="#/updates/class-' + n + '">See every notice that mentions ' + cn + '</a></p></div></section>' +
     '<section class="sx-sec"><div class="wrap"><h2>From the study shelf</h2><p class="sx-lead">A few of the things waiting for you.</p><div class="sx-rg">' + jump + '</div><p class="sx-note"><a class="sx-chg" href="#/class">See the whole study shelf</a></p></div></section>' +
     campusAd(n) +
