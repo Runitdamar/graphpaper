@@ -70,6 +70,7 @@ function studentShelf(c){
   res.push(["qb", "Question bank", "#/qbank", two ? "CBSE’s official question bank and practice questions with marking schemes, plus NCERT Exemplar problems." : n === 11 ? "NCERT Exemplar problems for Maths, Physics, Chemistry and Biology." : "CBSE competency-based questions and NCERT Exemplar problems."],
     ["calc", "Calculator", "#/calculator", "Marks to percentage, and CGPA to percentage by CBSE’s own rule."],
     ["bell", "Latest notices", "#/updates/class-" + n, "CBSE circulars, date sheets and results that mention " + cn + ", each with its date and a link to the original."]);
+  if (BLG.n) res.push(["notes", "Blog", "#/blog", "Guides and explainers for Class 9 to 12 students, from the GraphPaper team."]);
   var cards = res.map(function(r, i){
     var t = r[1] + " " + r[3], inner = sxIco(r[0]) + '<h3>' + esc(r[1]) + '</h3><span class="sx-d">' + esc(r[3]) + '</span><span class="sx-go" aria-hidden="true">' + IC_ARR + '</span>', st = '--c:' + P.col[i % P.col.length], hid = sxHit(t, q) ? "" : " hidden";
     return r[2] ? '<a class="sx-rc" data-t="' + esc(t) + '" href="' + r[2] + '" style="' + st + '"' + hid + '>' + inner + '</a>' : '<div class="sx-rc" data-t="' + esc(t) + '" style="' + st + '"' + hid + '>' + inner + '</div>';
@@ -217,6 +218,52 @@ VIEWS.notice = function(r){
   var tg = '<p class="nx-tg">Get new CBSE notices on your phone. <a href="' + TGURL + '" target="_blank" rel="noopener">Join our Telegram channel</a></p>';
   return '<div class="wrap sec nx nx-' + look + '">' + body + tg + '</div>';
 };
+
+/* ---------- blog ---------- */
+function blogFind(a){ var x = null; (BLOG || []).forEach(function(p){ if (p.slug === a) x = p; }); return x; }
+function blogCls(p){ return p.cls.length === 4 ? "Class 9 to 12" : "Class " + p.cls.join(", "); }
+function blogCol(p){ var h = 0, i; for (i = 0; i < p.catSlug.length; i++) h = (h + p.catSlug.charCodeAt(i)) % 4; return "--a" + (h + 1); }
+function blogCard(p, small){
+  var u = "#/blog/" + encodeURIComponent(p.slug);
+  return '<article class="card sm" style="--sh:var(' + blogCol(p) + ')"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px"><span class="pill" style="background:var(' + blogCol(p) + ')">' + esc(p.cat) + '</span><span>' + p.read + ' min read</span></div>' +
+    '<h3' + (small ? '' : ' role="heading" aria-level="2"') + '><a href="' + u + '">' + esc(p.title) + '</a></h3><p style="margin:0;color:var(--mut)">' + esc(p.description) + '</p>' +
+    '<div class="meta">' + esc(fmt(p.date)) + ' \u00b7 ' + esc(blogCls(p)) + '</div><a class="more" href="' + u + '">Read post <span class="arr" aria-hidden="true">' + IC_ARR + '</span></a></article>';
+}
+function blogState(msg){ return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Blog</b></div><h1 id="pg" tabindex="-1" style="font-size:clamp(30px,5vw,48px)">' + esc(msg) + '</h1></div>'; }
+function blogIndex(){
+  if (!BLOG && !ST.blogFail) return blogState("Loading...");
+  var all = BLOG || [], cats = {}, ccls = {};
+  all.forEach(function(p){ cats[p.catSlug] = p.cat; p.cls.forEach(function(c){ ccls[c] = 1; }); });
+  var list = all.filter(function(p){ return (!ST.bcat || p.catSlug === ST.bcat) && (!ST.bcls || p.cls.indexOf(+ST.bcls) > -1); });
+  function chip(k, v, label, cur){ return '<button class="f" data-act="bf" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (cur === v ? "true" : "false") + '">' + esc(label) + '</button>'; }
+  var catChips = Object.keys(cats).length > 1 ? '<div class="flab">Topic</div><div class="chips" role="group" aria-label="Topic" style="margin-bottom:16px">' + chip("bcat", "", "All", ST.bcat) + Object.keys(cats).sort().map(function(k){ return chip("bcat", k, cats[k], ST.bcat); }).join("") + '</div>' : "";
+  var clsChips = '<div class="flab">Class</div><div class="chips" role="group" aria-label="Class" style="margin-bottom:24px">' + chip("bcls", "", "All", ST.bcls) + [9, 10, 11, 12].filter(function(c){ return ccls[c]; }).map(function(c){ return chip("bcls", String(c), "Class " + c, ST.bcls); }).join("") + '</div>';
+  return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Blog</b></div>' +
+    '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("notes", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">Blog</h1><p style="margin:6px 0 0;color:var(--mut);max-width:680px">Guides and explainers for Class 9 to 12 students, written by the GraphPaper team.</p></div></div>' +
+    (all.length ? (all.length > 1 ? catChips + clsChips : "") + '<div class="meta" id="bcount" aria-live="polite" style="margin-bottom:16px">' + plu(list.length, "post") + '</div>' +
+      '<div class="grid g3" id="blist">' + (list.length ? list.map(function(p){ return blogCard(p); }).join("") : '<div class="card" style="grid-column:1/-1;text-align:center">No posts match yet.</div>') + '</div>'
+      : '<div class="card" style="text-align:center">No posts yet. Check back soon.</div>') + '</div>';
+}
+function blogPost(r){
+  if (!BLOG && !ST.blogFail) return blogState("Loading...");
+  var p = blogFind(r.arg);
+  if (!p) return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/blog">Blog</a></div><h1 id="pg" tabindex="-1" style="font-size:clamp(30px,5vw,48px)">Post not found</h1><p style="color:var(--mut)">This post may have been moved or removed. <a href="#/blog" style="text-decoration:underline;font-weight:700">See all posts</a>.</p></div>';
+  var more = BLOG.filter(function(i){ return i.slug !== p.slug; });
+  more = more.filter(function(i){ return i.catSlug === p.catSlug; }).concat(more.filter(function(i){ return i.catSlug !== p.catSlug; })).slice(0, 3);
+  var rc = p.cls.length <= 2 ? p.cls : (ST.cls ? [+ST.cls] : []);
+  var when = 'Published ' + esc(fmt(p.date)) + (p.updated && p.updated !== p.date ? ' \u00b7 Updated ' + esc(fmt(p.updated)) : '') + ' \u00b7 ' + p.read + ' min read \u00b7 ' + esc(blogCls(p));
+  return '<div class="wrap sec" style="padding-bottom:64px"><div class="crumb"><a href="#/home">Home</a> / <a href="#/blog">Blog</a> / <b>' + esc(p.title) + '</b></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><article style="flex:1 1 560px;min-width:0">' +
+    '<div style="margin-bottom:16px"><span class="pill" style="background:var(' + blogCol(p) + ')">' + esc(p.cat) + '</span></div>' +
+    '<h1 id="pg" tabindex="-1" style="font-size:clamp(28px,4.6vw,46px);line-height:1.15;overflow-wrap:anywhere">' + esc(p.title) + '</h1>' +
+    '<p style="margin:14px 0 6px;color:var(--mut);font-size:19px;max-width:680px">' + esc(p.description) + '</p><div class="meta" style="margin-bottom:28px">' + when + '</div>' +
+    '<div class="prose">' + p.html + '</div></article>' +
+    '<aside style="flex:1 1 260px;max-width:340px;display:flex;flex-direction:column;gap:16px;min-width:0">' +
+    '<a class="btn" href="https://wa.me/?text=' + encodeURIComponent(p.title + " " + SITE + "/blog/" + p.slug) + '" target="_blank" rel="noopener" style="text-align:center">Share on WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><div id="shmsg" class="meta" role="status" style="text-align:center"></div>' +
+    relatedBox(p, rc) + '</aside></div>' +
+    (more.length ? '<div style="margin-top:56px"><h2>More from the blog</h2><div class="grid g3">' + more.map(function(p){ return blogCard(p, true); }).join("") + '</div></div>' : '') + '</div>';
+}
+VIEWS.blog = function(r){ return r.arg ? blogPost(r) : blogIndex(); };
 
 var SYLKEY = {"9":"IX", "10":"X", "11":"XI-XII", "12":"XI-XII"};
 var SYL2BOOK = {"English Core":"English", "English Elective":"English", "Hindi Core":"Hindi", "Hindi Elective":"Hindi", "Sanskrit Core":"Other books", "Sanskrit Elective":"Other books", "Computer Science":"Other books", "Informatics Practices":"Other books", "Biotechnology":"Other books", "Psychology":"Psychology", "Accountancy":"Accountancy", "Business Studies":"Business Studies", "Economics":"Economics", "History":"History", "Geography":"Geography", "Political Science":"Political Science", "Sociology":"Sociology", "Fine Arts":"Other books", "Home Science":"Other books", "Sanskrit":"Other books", "Vocational Education (Kaushal Vikas)":"Other books", "Physical Education & Well Being":"Other books", "Physical Education":"Other books", "Health and Physical Education":"Other books", "Art Education":"Other books", "Knowledge Tradition - Practices India":"Other books", "Hindi Course-A":"Hindi", "Hindi Course-B":"Hindi", "English - Language and Literature":"English", "Mathematics":"Mathematics", "Science":"Science", "Social Science":"Social Science", "English":"English", "Hindi":"Hindi", "Physics":"Physics", "Chemistry":"Chemistry", "Biology":"Biology"};

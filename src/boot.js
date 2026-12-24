@@ -6,9 +6,10 @@ if (/^#\//.test(location.hash)) history.replaceState(null, "", toPath(location.h
 var LAZY = {
   papers: ["/papers.json", function(d){ PAP = d; }, "papFail"],
   qbank: ["/qbank.json", function(d){ QB = d; }, "qbFail"],
-  syllabus: ["/syllabus.json", function(d){ SYL = d; }, "sylFail"]
+  syllabus: ["/syllabus.json", function(d){ SYL = d; }, "sylFail"],
+  blog: ["/blog.json", function(d){ BLOG = Array.isArray(d) ? d : []; }, "blogFail"]
 };
-var NEEDS = {papers:["papers"], sqp:["papers"], pyq:["papers"], qbank:["qbank"], syllabus:["syllabus"], subject:["papers", "qbank", "syllabus"], chapter:["papers", "qbank", "syllabus"]};
+var NEEDS = {blog:["blog"], papers:["papers"], sqp:["papers"], pyq:["papers"], qbank:["qbank"], syllabus:["syllabus"], subject:["papers", "qbank", "syllabus"], chapter:["papers", "qbank", "syllabus"]};
 var LOADING = {};
 ST.inflight = 0;
 function ready(){ setBusy(); if (ST.booksLoaded && ST.loaded && !ST.inflight) window.GP_READY = true; }

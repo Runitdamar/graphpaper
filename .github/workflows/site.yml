@@ -12,6 +12,8 @@ on:
       - "scripts/shell.html"
       - "scripts/build_site.py"
       - "scripts/build_tracker.py"
+      - "scripts/blog.py"
+      - "posts/**"
       - "updates.json"
       - "checked.json"
       - "books_*.json"

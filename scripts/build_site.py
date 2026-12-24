@@ -12,7 +12,7 @@ such as a notice in updates.json or a book in books_*.json). Run:
 
 Everything it writes is generated; do not edit it by hand:
     index.html, 404.html, sitemap.xml, robots.txt, llms.txt and the folders
-    class-*/, notice/, board/, updates/, about/, contact/, privacy/, terms/, disclaimer/, welcome/
+    class-*/, notice/, blog/, blog.json, board/, updates/, about/, contact/, privacy/, terms/, disclaimer/, welcome/
 """
 import hashlib
 import http.server
@@ -30,11 +30,14 @@ from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blog as blogmod
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://graphpaper.co.in"
 SHELL = os.path.join(ROOT, "scripts", "shell.html")
 STREAMS = ["science", "commerce", "humanities"]
-GENERATED_DIRS = ["notice", "board", "updates", "about", "contact", "privacy", "terms", "disclaimer", "welcome", "calculator", "status"]
+GENERATED_DIRS = ["notice", "board", "updates", "about", "contact", "privacy", "terms", "disclaimer", "welcome", "calculator", "status", "blog"]
 
 
 SRC = os.path.join(ROOT, "src")
@@ -86,8 +89,9 @@ def shell_html():
     chk = open(os.path.join(ROOT, "checked.json"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(ROOT, "checked.json")) else "{}"
     html = open(SHELL, encoding="utf-8").read()
     html = html.replace("/*CSS*/", build_css())
+    posts, _ = blogmod.load_posts()
     st = json.dumps(link_stats()).replace("</", "<\\/")
-    return html.replace('<script src="/gp.js" defer></script>', '<script type="application/json" id="trk">' + blob + '</script>\n<script type="application/json" id="chk">' + chk + '</script>\n<script type="application/json" id="lks">' + st + '</script>\n<script src="/gp.js" defer></script>').encode("utf-8")
+    return html.replace('<script src="/gp.js" defer></script>', '<script type="application/json" id="trk">' + blob + '</script>\n<script type="application/json" id="chk">' + chk + '</script>\n<script type="application/json" id="lks">' + st + '</script>\n<script type="application/json" id="blg">' + json.dumps({"n": len(posts), "min": blogmod.MIN_INDEX}) + '</script>\n<script src="/gp.js" defer></script>').encode("utf-8")
 
 
 def load(name):
@@ -136,6 +140,11 @@ def routes():
            ("/class-11", None), ("/class-12", None)]
     for sl in ("circulars", "date-sheets", "syllabus-changes", "results", "class-9", "class-10", "class-11", "class-12"):
         out.append(("/updates/" + sl, None))
+    posts, _ = blogmod.load_posts()
+    if posts:
+        out.append(("/blog", None))
+    for bp in posts:
+        out.append(("/blog/" + bp["slug"], bp.get("updated") or bp["date"]))
     notices = [x for x in load("updates.json") if x.get("status") == "approved" and not x.get("sample")]
     for x in sorted(notices, key=lambda n: n["date"], reverse=True):
         out.append(("/notice/" + x.get("slug", x["id"]), x["date"]))
@@ -263,6 +272,8 @@ def main():
 
     build_js()
     ensure_slugs()
+    posts, post_problems = blogmod.load_posts()
+    blogmod.write_json(posts)
     today = (datetime.utcnow() + timedelta(hours=5, minutes=30)).date().isoformat()
     lm_file = os.path.join(ROOT, "lastmod.json")
     LM = json.load(open(lm_file, encoding="utf-8")) if os.path.exists(lm_file) else {}
@@ -321,6 +332,7 @@ def main():
     write_llms(sitemap)
 
     print("built %d pages, %d in sitemap, built on %s" % (len(pages), len(sitemap), date.today()))
+    problems += [("posts/" + f, e) for f, e in post_problems]
     for pth, e in problems:
         print("PROBLEM", pth, e)
     sys.exit(1 if problems else 0)
