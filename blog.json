@@ -1,0 +1,17 @@
+[
+{
+"slug": "sample-post-preview",
+"title": "A sample post that shows how the blog looks",
+"date": "2026-12-24",
+"updated": "",
+"description": "This is a sample post for the preview only. It shows headings, lists, quotes and links, and it is removed before the blog goes live.",
+"cat": "Study tips",
+"catSlug": "study-tips",
+"cls": [
+10,
+12
+],
+"read": 1,
+"html": "<p>This is a sample post. It exists only so the blog pages have something to show while we build the structure. <strong>Nothing here is real advice</strong>, and the file is deleted before the blog goes live.</p>\n<h2>A heading inside a post</h2>\n<p>Paragraphs are plain text. You can add <strong>bold</strong>, <em>italic</em> and links, such as the <a href=\"/class-10/syllabus\">Class 10 syllabus</a> page on this site or the <a href=\"https://www.cbse.gov.in/\" target=\"_blank\" rel=\"noopener\">official CBSE website</a>.</p>\n<ul><li>A bullet point</li><li>Another bullet point with <code>inline code</code></li><li>A third bullet point</li></ul>\n<h3>A smaller heading</h3>\n<ol><li>First numbered step</li><li>Second numbered step</li><li>Third numbered step</li></ol>\n<blockquote><p>A quote or a callout looks like this.</p></blockquote>\n<hr>\n<p>That is everything the post template supports for now.</p>"
+}
+]
