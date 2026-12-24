@@ -697,3 +697,18 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .tick .gi{stroke-width:2.2px}
 @media (hover:hover){.fpill:hover .gi-i{translate:1px -1px}}
 .fpill .gi-i{transition:translate var(--mo-ui) var(--mo-ease)}
+
+/* ---------- blog ---------- */
+.prose{font-size:18px;line-height:1.75;max-width:680px;overflow-wrap:anywhere}
+.prose>*+*{margin-top:1.1em}
+.prose>:first-child{margin-top:0}
+.r .prose h2,.r[data-s] .prose h2{font-size:28px;line-height:1.2;margin:1.8em 0 0}
+.r .prose h3,.r[data-s] .prose h3{font-size:22px;line-height:1.25;margin:1.5em 0 0}
+.prose p,.prose ul,.prose ol,.prose blockquote{margin-bottom:0}
+.prose a{font-weight:700;text-decoration:underline}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li+li{margin-top:.4em}
+.prose blockquote{margin-left:0;padding:4px 0 4px 18px;border-left:4px solid var(--a1)}
+.prose blockquote p{margin:0}
+.prose code{background:var(--card);border:1px solid var(--gl);border-radius:6px;padding:1px 6px;font-size:.92em}
+.prose hr{border:0;border-top:2px solid var(--gl);margin:2em 0}

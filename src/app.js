@@ -55,8 +55,8 @@ try { var sv2 = localStorage.getItem("gp-stream"); if (sv2 === "Science" || sv2 
 ST.ws = ST.streamSet ? ST.stream : ""; ST.pending = 5;
 
 function findNotice(a){ var x = null; ST.items.forEach(function(i){ if (i.slug === a || i.id === a) x = i; }); return x; }
-function relatedBox(x){
-  var cls = noticeClasses(x); if (!cls.length) return "";
+function relatedBox(x, only){
+  var cls = only || noticeClasses(x); if (!cls.length) return "";
   var h = '<div class="card" style="--sh:var(--a3)"><h2 style="font-size:22px;margin:0">Study resources</h2>';
   cls.forEach(function(c){
     var base = "/class-" + c + (hasStreams(c) ? "/" + (ST.streamSet ? ST.stream : "Science").toLowerCase() : ""), links = [];
@@ -72,7 +72,8 @@ function nurl(x){ return "#/notice/" + encodeURIComponent(x.slug || x.id); }
 function typeOf(x){ return TYPES[x.tag] || TYPES.Circular; }
 function pill(x, extra){ var t = typeOf(x); return '<span class="pill" style="background:var(' + t.c + ')">' + esc(t.label) + '</span>' + (extra || ""); }
 var CHECKED = "";
-var LKS = null;
+var LKS = null, BLG = {n: 0, min: 3}, BLOG = null;
+try { var blgEl = document.getElementById("blg"); if (blgEl) BLG = JSON.parse(blgEl.textContent); } catch(e){}
 try { var lksEl = document.getElementById("lks"); if (lksEl) LKS = JSON.parse(lksEl.textContent); } catch(e){}
 try { var chkEl = document.getElementById("chk"); if (chkEl) CHECKED = (JSON.parse(chkEl.textContent) || {}).date || ""; } catch(e){}
 var NSUBJ = [["Physics",/physics/i],["Chemistry",/chemistry/i],["Mathematics",/\bmaths?\b|mathematics/i],["Biology",/biology/i],["Accountancy",/accountancy/i],["Business Studies",/business studies/i],["Economics",/economics/i],["English",/english/i],["Hindi",/hindi/i],["Sanskrit",/sanskrit/i],["History",/history/i],["Geography",/geography/i],["Political Science",/political science/i],["Psychology",/psychology/i],["Sociology",/sociology/i],["Computer Science",/computer science|informatics/i],["Science",null],["Social Science",/social science/i]];
@@ -156,7 +157,7 @@ function clsLabel(){ return ST.cls ? "Class " + ST.cls : "Class 11 and 12"; }
 
 /* ---------- views ---------- */
 var VIEWS = {};
-var TITLES = {home:"GraphPaper: CBSE notices, NCERT books and syllabus", welcome:"Welcome | GraphPaper", status:"System status | GraphPaper", updates:"All updates | GraphPaper", notice:"Notice | GraphPaper", "class":"Study shelf | GraphPaper", books:"NCERT books | GraphPaper", booklist:"Book list | GraphPaper", syllabus:"Syllabus | GraphPaper", papers:"Papers | GraphPaper", qbank:"Question bank | GraphPaper", board:"Boards | GraphPaper", about:"About | GraphPaper", contact:"Contact | GraphPaper", terms:"Terms | GraphPaper", privacy:"Privacy | GraphPaper"};
+var TITLES = {home:"GraphPaper: CBSE notices, NCERT books and syllabus", welcome:"Welcome | GraphPaper", status:"System status | GraphPaper", updates:"All updates | GraphPaper", notice:"Notice | GraphPaper", blog:"Blog | GraphPaper", "class":"Study shelf | GraphPaper", books:"NCERT books | GraphPaper", booklist:"Book list | GraphPaper", syllabus:"Syllabus | GraphPaper", papers:"Papers | GraphPaper", qbank:"Question bank | GraphPaper", board:"Boards | GraphPaper", about:"About | GraphPaper", contact:"Contact | GraphPaper", terms:"Terms | GraphPaper", privacy:"Privacy | GraphPaper"};
 
 function pickerCard(){
   var sel = ST.wc, cb = "";
@@ -537,6 +538,7 @@ function toPath(h){
   var m = /^#\/?([^\/?]*)(?:\/([^?]*))?(?:\?(.*))?$/.exec(h || "#/") || [], name = m[1] || "home", arg = m[2] || "", qs = m[3] ? "?" + m[3] : "", p;
   if (name === "home") p = "/";
   else if (name === "notice" || name === "board") p = "/" + name + "/" + arg;
+  else if (name === "blog") p = "/blog" + (arg ? "/" + arg : "");
   else if (name === "updates") p = "/updates" + (arg ? "/" + arg : "");
   else if (name === "class") p = ST.cls ? classBase(ST.cls) : "/welcome";
   else if (name === "subject") p = "/class-" + (ST.cls || "10") + "/" + arg;
@@ -608,6 +610,16 @@ function pageMeta(name, r){
       m.d = x.summary || (tl + " from CBSE dated " + fmt(x.date) + ": " + nt + ". Official link, publish date and related NCERT books, syllabus and papers.");
       m.art = x; m.bc = [["Updates", "/updates"], [nt, "/notice/" + (x.slug || x.id)]];
     } else { m.t = "Notice not found"; m.ni = true; }
+  }
+  else if (name === "blog"){
+    var bp = r.arg ? blogFind(r.arg) : null;
+    if (r.arg){
+      if (bp){ m.t = bp.title; m.d = bp.description; m.post = bp; m.bc = [["Blog", "/blog"], [bp.title, "/blog/" + bp.slug]]; }
+      else if (BLOG || ST.blogFail){ m.t = "Post not found"; m.ni = true; }
+    } else {
+      m.t = "GraphPaper blog: guides for CBSE Class 9 to 12"; m.d = "Guides and explainers for CBSE Class 9 to 12 students, written by the GraphPaper team."; m.bc = [["Blog", "/blog"]];
+      if (BLG.n < BLG.min) m.ni = true;
+    }
   }
   else if (name === "streams"){ m.t = "Class " + r.cls + ": Science, Commerce or Humanities?"; m.d = "Pick your Class " + r.cls + " stream to see its NCERT books, syllabus" + (r.cls === "12" ? ", sample papers" : "") + " and question bank."; m.bc = [["Class " + r.cls, "/class-" + r.cls]]; }
   else if (name === "class"){ var pp = (n === 10 || n === 12), sy = n >= 9;
@@ -683,7 +695,7 @@ function setMeta(name, r){
   var ogc = r.cls && +r.cls >= 9 && +r.cls <= 12 ? String(r.cls) : "default", ogi = SITE + "/og/og-" + ogc + ".png";
   el('meta[property="og:image"]', "meta", {property:"og:image"}).setAttribute("content", ogi);
   el('meta[name="twitter:image"]', "meta", {name:"twitter:image"}).setAttribute("content", ogi);
-  el('meta[property="og:type"]', "meta", {property:"og:type"}).setAttribute("content", name === "notice" ? "article" : "website");
+  el('meta[property="og:type"]', "meta", {property:"og:type"}).setAttribute("content", name === "notice" || (name === "blog" && r.arg) ? "article" : "website");
   var graph = [];
   if (name === "home"){
     graph.push({"@type":"Organization", "@id":SITE + "/#org", name:"GraphPaper", url:SITE + "/", logo:SITE + "/logo.png"});
@@ -696,6 +708,10 @@ function setMeta(name, r){
   if (m.art && !m.ni){
     graph.push({"@type":"Article", headline:m.art.title.replace(/\s+([:;,])/g, "$1").replace(/\s+/g, " ").trim().slice(0, 110), description:m.d, datePublished:m.art.date, dateModified:m.art.date, mainEntityOfPage:url, url:url, inLanguage:"en-IN",
       about:{"@type":"Organization", name:"Central Board of Secondary Education (CBSE)", url:"https://www.cbse.gov.in/"}, isBasedOn:safeUrl(m.art.url),
+      author:{"@type":"Organization", name:"GraphPaper", url:SITE + "/"}, publisher:{"@type":"Organization", name:"GraphPaper", logo:{"@type":"ImageObject", url:SITE + "/logo.png"}}, image:SITE + "/logo.png"});
+  }
+  if (m.post && !m.ni){
+    graph.push({"@type":"BlogPosting", headline:m.post.title.slice(0, 110), description:m.d, datePublished:m.post.date, dateModified:m.post.updated || m.post.date, mainEntityOfPage:url, url:url, inLanguage:"en-IN", articleSection:m.post.cat,
       author:{"@type":"Organization", name:"GraphPaper", url:SITE + "/"}, publisher:{"@type":"Organization", name:"GraphPaper", logo:{"@type":"ImageObject", url:SITE + "/logo.png"}}, image:SITE + "/logo.png"});
   }
   if (m.col && !m.ni){
@@ -718,7 +734,7 @@ function syncFromPath(r){
   }
 }
 var TGURL = "https://t.me/graphpaper_updates";
-var FOOT_DEFAULT = '<div class="wrap gp-fd"><div class="gp-fb"><div class="fr gp-fn"><img src="/logo-96.png" width="36" height="36" alt="" style="border-radius:10px" loading="lazy">GraphPaper</div><p>GraphPaper is not an official board website. Always verify notices at the source.</p></div><nav class="gp-fl" aria-label="About GraphPaper"><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/disclaimer">Disclaimer</a><a href="' + TGURL + '" target="_blank" rel="noopener">Telegram</a></nav></div>';
+var FOOT_DEFAULT = '<div class="wrap gp-fd"><div class="gp-fb"><div class="fr gp-fn"><img src="/logo-96.png" width="36" height="36" alt="" style="border-radius:10px" loading="lazy">GraphPaper</div><p>GraphPaper is not an official board website. Always verify notices at the source.</p></div><nav class="gp-fl" aria-label="About GraphPaper">' + (BLG.n ? '<a href="#/blog">Blog</a>' : '') + '<a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/disclaimer">Disclaimer</a><a href="' + TGURL + '" target="_blank" rel="noopener">Telegram</a></nav></div>';
 /* ---------- site status: the footer pill and the /status page ----------
    Everything here is read from the visitor's own browser. The CBSE notice check rewrites /checked.json
    ({date, sources_ok, sources_total}); the site counts as operational when that file loads, the last check
@@ -1156,6 +1172,7 @@ D.addEventListener("click", function(e){
   else if (a === "wgo"){ var we = $("#werr"); if (!ST.wc){ we.textContent = "Please pick your class first."; we.hidden = false; return; } if (hasStreams(ST.wc) && !ST.ws){ we.textContent = "Please pick your stream first."; we.hidden = false; return; } var firstPick = !ST.cls; setClass(ST.wc); if (hasStreams(ST.wc)) setStream(ST.ws); if (firstPick) ST.tour = true; go("/"); }
   else if (a === "sxchip"){ if (!$("#resources")){ ST.sxq = v; go(toPath("#/class")); return; } var qi = $("#sxq"); if (qi) qi.value = v; sxFilter(v); var rs = $("#resources"); if (rs) rs.scrollIntoView({behavior: "smooth"}); }
   else if (a === "ut"){ ST.type = v; route(true); }
+  else if (a === "bf"){ ST[el.dataset.k] = v; route(true); }
   else if (a === "uf"){ var uk = el.dataset.k; ST[uk] = ST[uk] === v ? "" : v; route(true); }
   else if (a === "ws"){ ST.ws = v; route(true); }
   else if (a === "bs"){ ST.bsub = v; route(true); }
