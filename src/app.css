@@ -736,8 +736,11 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .nx-col>.nx-tags{margin-bottom:-6px}
 .nx-box{border:1px solid var(--ink);border-radius:14px;background:var(--card);padding:16px}
 .nx-box h2{margin-bottom:8px}
-.nx-share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.nx-share .btn{padding-left:6px;padding-right:6px;justify-content:center;text-align:center;font-size:15px}
+.nx-act{display:flex;gap:8px;align-items:stretch}
+.nx-act .btn.offbtn{flex:1;min-width:0;padding:14px 12px;font-size:16px}
+.nx-act .btn.nx-shr{flex:0 0 60px;width:60px;min-height:60px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.nx-act .nx-shr svg{width:24px;height:24px;flex:none}
+#shmsg:empty{display:none}
 .nx-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 .nx-facts dt{font-size:13px;color:var(--mut)}
 .nx-facts dd{margin:0;font-weight:700}

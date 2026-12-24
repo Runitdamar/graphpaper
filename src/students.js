@@ -197,23 +197,22 @@ VIEWS.notice = function(r){
   var crumb = '<div class="crumb"><a href="#/home">Home</a> / <a href="#/updates">Updates</a> / <a href="#/updates/' + UCAT_SLUG[x.tag] + '">' + esc(t.label) + '</a></div>';
   var tags = '<div class="nx-tags">' + pill(x, m.archived ? '<span class="pill tag-arch">Archived</span>' : isNew(x.date) ? '<span class="pill" style="background:var(--a3)">New</span>' : '') + '<b>CBSE</b></div>';
   var title = '<h1 id="pg" tabindex="-1">' + esc(x.title) + '</h1>';
-  var open = '<a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice ' + IC_EXT + '</a>';
+  var open = '<div class="nx-act"><a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice ' + IC_EXT + '</a><button class="btn dark nx-shr" data-act="share" type="button" aria-label="Share this notice"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div id="shmsg" class="meta" role="status"></div>';
   var old = m.archived ? '<div class="nx-box"><b>This notice is archived.</b> It was published ' + esc(ageText(m)) + ' and may be out of date. Check CBSE for newer notices on the same topic.</div>' : '';
-  var share = '<div class="nx-share"><a class="btn" href="https://wa.me/?text=' + encodeURIComponent(x.title + " " + SITE + "/notice/" + (x.slug || x.id)) + '" target="_blank" rel="noopener">WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><a class="btn" href="' + TGURL + '" target="_blank" rel="noopener">Telegram</a></div><div id="shmsg" class="meta" role="status"></div>';
   var links = '<a href="#/updates/' + UCAT_SLUG[x.tag] + '">More CBSE ' + esc(UCAT[UCAT_SLUG[x.tag]][1]) + '</a>' + m.classes.filter(function(c){ return c >= 9; }).map(function(c){ return '<a href="#/updates/class-' + c + '">Class ' + c + ' notices</a>'; }).join("");
   var note = '<p class="meta">The official file is the only authority for dates and rules.</p>';
   var rows = '<ul class="nx-list">' + more.map(function(i){ return '<li><a href="#/notice/' + esc(i.slug || i.id) + '"><small>' + esc(fmt(i.date)) + ' \u00b7 ' + esc(typeOf(i).label) + '</small>' + esc(i.title) + '</a></li>'; }).join("") + '</ul>';
   var body;
   if (look === "editorial"){
     body = '<article class="nx-col">' + crumb + '<header class="nx-mast">' + tags + title + '<p>Published ' + esc(fmt(x.date)) + ' \u00b7 ' + esc(host(url)) + ' \u00b7 For ' + affects + '</p></header>' + old +
-      (x.summary ? '<p class="nx-lede">' + esc(x.summary) + '</p>' : '') + open + note + share + '<h2>Notice details</h2>' + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '<h2>Read next</h2>' + rows + '</article>';
+      (x.summary ? '<p class="nx-lede">' + esc(x.summary) + '</p>' : '') + open + note + '<h2>Notice details</h2>' + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '<h2>Read next</h2>' + rows + '</article>';
   } else if (look === "dashboard"){
-    body = crumb + '<div class="nx-dash"><header>' + tags + title + '</header><div class="nx-main">' + old + (x.summary ? '<div class="nx-box"><h2>In short</h2><p>' + esc(x.summary) + '</p></div>' : '') + open + note + share + '</div>' +
+    body = crumb + '<div class="nx-dash"><header>' + tags + title + '</header><div class="nx-main">' + old + (x.summary ? '<div class="nx-box"><h2>In short</h2><p>' + esc(x.summary) + '</p></div>' : '') + open + note + '</div>' +
       '<aside><div class="nx-box"><h2>Details</h2>' + dl + '</div><div class="nx-box"><h2>Quick links</h2><div class="nx-links">' + links + '<a href="' + esc(url) + '" target="_blank" rel="noopener">Official source ' + IC_EXT + '</a></div></div>' + relatedBox(x) + '</aside>' +
       '<section><h2>More from CBSE</h2>' + rows + '</section></div>';
   } else {
     body = '<div class="nx-col">' + crumb + tags + title + '<div class="nx-key" style="--kc:var(' + t.c + ')"><small>' + (x.summary ? 'Key update' : 'At a glance') + '</small><p>' + (x.summary ? esc(x.summary) : esc(t.label) + ' published ' + esc(fmt(x.date))) + '</p><span>For: ' + affects + '</span>' + (x.deadline ? '<span>Deadline: ' + esc(x.deadline) + '</span>' : '') + '</div>' +
-      old + open + note + share + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '</div><div class="nx-cards"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div>';
+      old + open + note + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '</div><div class="nx-cards"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div>';
   }
   return '<div class="wrap sec nx nx-' + look + '">' + body + '</div>';
 };
