@@ -948,5 +948,15 @@
     "status": "approved",
     "auto": true,
     "slug": "press-release-cbse-successfully-conducts-the-22nd-edition-of-central-teacher"
+  },
+  {
+    "id": "cbse-25ea25d618",
+    "tag": "Circular",
+    "title": "Submission of Registration Data of Candidates for Class IX/XI, 2026-27",
+    "date": "2026-12-24",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Notification_Class_IX_XI_Registration_26_24122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
