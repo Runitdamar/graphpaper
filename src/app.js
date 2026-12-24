@@ -22,6 +22,8 @@ var P = {
  chevd:'<path d="M6 9l6 6 6-6"/>',
  cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',
  verified:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+ warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',
+ cross:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
  pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  news:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
  Physics:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/>',
@@ -759,65 +761,132 @@ function mountStatus(ft){
   loadChecked(function(v){ GPSTAT.s = v; paintStatus(); });
 }
 
-/* The /status page: five plain checks, each run from this browser. */
-var STAT = {at: 0, running: false, site: null, data: null, chk: null};
+/* The /status page. Every check runs from this browser; the small strips keep this device's own last 7 results.
+   "core" rows are things a student uses: a failure there reads "Not working". The automatic jobs can only read "delayed". */
+var STAT = {at: 0, last: 0, running: false, res: {}};
 var STAT_WORD = {checking: "Checking", ok: "Operational", late: "Delayed", down: "Not working"};
-function statRows(){
-  var nl = ST.items ? ST.items.length : 0, nb = BOOKS.length, nc = 0, i, newest = "";
-  for (i = 0; i < nb; i++) nc += BOOKS[i].ch ? BOOKS[i].ch.length : 0;
-  if (nl) newest = ST.items[0].date;
-  var chk = STAT.chk, ck = chk && chk.d ? chk.d : null;
-  return [
-    {n: "Website", t: "Serves every page, including this one.", s: STAT.site ? STAT.site.s : "checking", x: STAT.site && STAT.site.ms != null ? STAT.site.ms + " ms" : ""},
-    {n: "CBSE notices", t: !ST.loaded ? "Loading the notice list." : nl ? plu(nl, "published notice") + ", newest from " + fmt(newest) + "." : "The notice list did not load.", s: !ST.loaded ? "checking" : nl ? "ok" : "down"},
-    {n: "NCERT books", t: !ST.booksLoaded ? "Loading the book lists." : nb ? plu(nb, "book") + " and " + plu(nc, "chapter") + " for Class 1 to 12." : "The book lists did not load.", s: !ST.booksLoaded ? "checking" : nb ? "ok" : "down"},
-    {n: "Syllabus, papers and question bank", t: STAT.data ? (STAT.data.s === "ok" ? "All three files answered." : "One or more of these files did not answer.") : "Checking the three files.", s: STAT.data ? STAT.data.s : "checking", x: STAT.data && STAT.data.ms != null ? STAT.data.ms + " ms" : ""},
-    {n: "Automatic CBSE check", t: !chk ? "Reading the last result." : ck ? "Last run on " + fmt(ck.date) + ": " + ck.sources_ok + (ck.sources_total ? " of " + ck.sources_total : "") + " CBSE pages read." : "The result of the last run could not be read.", s: chk ? chk.s : "checking"}
-  ];
+var STAT_IC = {checking: "clock", ok: "verified", late: "warn", down: "cross"};
+var STAT_HEAD = {checking: "Checking everything", ok: "All systems operational", late: "Working, with delays", down: "Some parts are not working"};
+var STAT_GROUPS = [
+  ["GraphPaper services", [["site", "Website", 1], ["notices", "CBSE notices", 1], ["books", "NCERT books", 1], ["data", "Syllabus, papers and question bank", 1]]],
+  ["Automatic updates", [["cbse", "Automatic CBSE check"], ["posts", "Telegram study posts"], ["files", "Sitemap and news feed"]]]
+];
+var STAT_EXT = [["https://www.cbse.gov.in/", "cbse.gov.in", "CBSE main website"], ["https://cbseacademic.nic.in/", "cbseacademic.nic.in", "CBSE academic circulars"], ["https://ncert.nic.in/", "ncert.nic.in", "NCERT books"]];
+function statHist(){ try { var h = JSON.parse(localStorage.getItem("gp-stat-hist") || "{}"); return h && typeof h === "object" ? h : {}; } catch(e){ return {}; } }
+function statKeep(){
+  var h = statHist();
+  STAT_GROUPS.forEach(function(g){ g[1].forEach(function(r){
+    var k = r[0], s = statRow(k).s;
+    if (s !== "checking") h[k] = (Array.isArray(h[k]) ? h[k] : []).concat(s).slice(-7);
+  }); });
+  try { localStorage.setItem("gp-stat-hist", JSON.stringify(h)); } catch(e){}
+}
+function statRow(id){
+  if (id === "notices"){
+    var nl = ST.items ? ST.items.length : 0;
+    return !ST.loaded ? {s: "checking", t: "Loading the notice list."} : nl ? {s: "ok", t: plu(nl, "published notice") + ", newest from " + fmt(ST.items[0].date) + "."} : {s: "down", t: "The notice list did not load."};
+  }
+  if (id === "books"){
+    var nb = BOOKS.length, nc = 0, i;
+    for (i = 0; i < nb; i++) nc += BOOKS[i].ch ? BOOKS[i].ch.length : 0;
+    return !ST.booksLoaded ? {s: "checking", t: "Loading the book lists."} : nb ? {s: "ok", t: plu(nb, "book") + " and " + plu(nc, "chapter") + " for Classes 9 to 12."} : {s: "down", t: "The book lists did not load."};
+  }
+  return STAT.res[id] || {s: "checking", t: "Checking."};
+}
+function statSum(){
+  var down = 0, late = 0, wait = 0, good = 0, n = 0;
+  STAT_GROUPS.forEach(function(g){ g[1].forEach(function(r){
+    var s = statRow(r[0]).s; n++;
+    if (s === "ok") good++; else if (s === "checking") wait++; else if (s === "down" && r[2]) down++; else late++;
+  }); });
+  return {s: down ? "down" : wait ? "checking" : late ? "late" : "ok", good: good, n: n};
+}
+function statWhen(){
+  if (STAT.running || !STAT.last) return "Running the checks.";
+  var m = statSum();
+  return m.good + " of " + m.n + " checks passed. Last checked " + new Date(STAT.last).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata"}) + " IST.";
+}
+function statStrip(a){
+  a = (Array.isArray(a) ? a : []).filter(function(x){ return STAT_WORD[x]; });
+  var c = {ok: 0, late: 0, down: 0}, cells = "", i;
+  a.forEach(function(x){ c[x]++; });
+  for (i = a.length; i < 7; i++) cells += "<i></i>";
+  a.forEach(function(x){ cells += '<i data-s="' + esc(x) + '"></i>'; });
+  return '<div class="gp-sh" role="img" aria-label="' + (a.length ? "Last " + plu(a.length, "check") + " on this device: " + c.ok + " operational, " + c.late + " delayed, " + c.down + " not working." : "No earlier checks on this device.") + '">' + cells + '</div>';
 }
 function statList(){
-  return statRows().map(function(r){
-    return '<li class="gp-sr" data-s="' + r.s + '"><i aria-hidden="true"></i><div><b>' + r.n + '</b><span>' + esc(r.t) + '</span></div><em>' + STAT_WORD[r.s] + (r.x ? ' <small>' + r.x + '</small>' : '') + '</em></li>';
+  var h = statHist();
+  return STAT_GROUPS.map(function(g){
+    return '<div class="gp-sg"><h2>' + g[0] + '</h2><span>Last 7 checks on this device</span></div><ul class="gp-sl">' + g[1].map(function(r){
+      var x = statRow(r[0]);
+      return '<li class="gp-sr" data-s="' + x.s + '">' + ico(STAT_IC[x.s], 20, "gp-si") + '<div class="gp-sx"><b>' + r[1] + '</b><span>' + esc(x.t) + '</span></div>' +
+        '<em><span>' + STAT_WORD[x.s] + '</span>' + (x.ms != null ? '<small>' + x.ms + ' ms</small>' : '') + '</em>' +
+        (x.chips ? '<p class="gp-sc">' + x.chips.map(function(c){ return '<span data-ok="' + (c[1] ? 1 : 0) + '">' + c[0] + (c[1] ? " \u2713" : " \u2717") + '</span>'; }).join("") + '</p>' : '') +
+        statStrip(h[r[0]]) + '</li>';
+    }).join("") + '</ul>';
   }).join("");
 }
-function statBanner(rows){
-  var bad = 0, late = 0, wait = 0;
-  rows.forEach(function(r){ if (r.s === "down") bad++; else if (r.s === "late") late++; else if (r.s === "checking") wait++; });
-  if (bad) return ["down", "Some parts are not working"];
-  if (wait) return ["checking", "Checking everything"];
-  if (late) return ["late", "Working, with a delayed notice check"];
-  return ["ok", "All systems operational"];
-}
 function statPaint(){
-  var ul = $("#slist"), bn = $("#sban"); if (!ul || !bn) return;
-  var rows = statRows(), b = statBanner(rows);
-  ul.innerHTML = statList(); bn.dataset.s = b[0]; bn.querySelector("b").textContent = b[1];
+  var box = $("#sgroups"), bn = $("#sban"); if (!box || !bn) return;
+  var m = statSum();
+  box.innerHTML = statList(); bn.dataset.s = m.s;
+  bn.querySelector(".gp-sbi").innerHTML = ico(STAT_IC[m.s], 28);
+  bn.querySelector("b").textContent = STAT_HEAD[m.s];
+  $("#swhen").textContent = statWhen();
   var bt = $("#sagain"); if (bt) bt.disabled = STAT.running;
 }
+function statGet(url, method){ return fetch(url, {method: method || "GET", cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r; }); }
+function statHave(url){ return statGet(url, "HEAD").then(function(){ return true; }, function(){ return false; }); }
 function statRun(force){
   if (navigator.webdriver || STAT.running) return;
   if (!force && STAT.at && Date.now() - STAT.at < 30000) return;
-  STAT.running = true; STAT.at = Date.now();
-  var left = 2, fin = function(){ if (--left === 0){ STAT.running = false; } statPaint(); };
-  loadChecked(function(v, d, ms){
-    STAT.site = {s: d ? "ok" : "down", ms: ms}; STAT.chk = {s: v, d: d}; GPSTAT.s = v; GPSTAT.at = Date.now(); paintStatus(); fin();
+  STAT.running = true; STAT.at = Date.now(); STAT.res = {}; statPaint();
+  var set = function(id, v){ STAT.res[id] = v; statPaint(); };
+  var site = new Promise(function(done){
+    loadChecked(function(v, d, ms){
+      set("site", d ? {s: ms > 3000 ? "late" : "ok", t: ms > 3000 ? "Serves every page. It answered slowly." : "Serves every page, including this one.", ms: ms} : {s: "down", t: "Did not answer."});
+      set("cbse", d ? {s: v, t: "Last run on " + fmt(d.date) + ": " + d.sources_ok + (d.sources_total ? " of " + d.sources_total : "") + " CBSE pages read."} : {s: "down", t: "The result of the last run could not be read."});
+      GPSTAT.s = v; GPSTAT.at = Date.now(); paintStatus(); done();
+    });
   });
-  var t0 = Date.now(), files = ["/syllabus.json", "/papers.json", "/qbank.json"], got = 0, bad = 0;
-  files.forEach(function(f){
-    var done = function(ok){ if (!ok) bad++; if (++got === files.length){ STAT.data = {s: bad ? "down" : "ok", ms: Date.now() - t0}; fin(); } };
-    try { fetch(f, {method: "HEAD", cache: "no-store"}).then(function(r){ done(r.ok); }).catch(function(){ done(false); }); } catch(e){ done(false); }
+  var t0 = Date.now();
+  var data = Promise.all(["/syllabus.json", "/papers.json", "/qbank.json"].map(statHave)).then(function(a){
+    var ok = a[0] && a[1] && a[2];
+    set("data", {s: ok ? "ok" : "down", t: ok ? "All three files answered." : "One or more of these files did not answer.", ms: Date.now() - t0, chips: [["Syllabus", a[0]], ["Papers", a[1]], ["Question bank", a[2]]]});
   });
+  var posts = statGet("/daily.json").then(function(r){ return r.json(); }).then(function(d){
+    var h = Math.floor((Date.now() - Date.parse(d && d.last)) / 3600000);
+    if (isNaN(h)) throw 0;
+    set("posts", {s: h >= 14 ? "late" : "ok", t: "Posts go out at 8 AM and 8 PM. Last one " + (h < 1 ? "under an hour" : plu(h, "hour")) + " ago."});
+  }).catch(function(){ set("posts", {s: "late", t: "The last post time could not be read."}); });
+  var files = Promise.all(["/sitemap.xml", "/feed.xml"].map(statHave)).then(function(a){
+    set("files", a[0] && a[1] ? {s: "ok", t: "Both files answered."} : {s: "late", t: "A file did not answer."});
+  });
+  Promise.all([site, data, posts, files]).then(function(){ STAT.running = false; STAT.last = Date.now(); statKeep(); statPaint(); });
+}
+function statCopy(){
+  var msg = $("#scopied");
+  var out = ["GraphPaper status: " + STAT_HEAD[statSum().s], statWhen()];
+  STAT_GROUPS.forEach(function(g){ g[1].forEach(function(r){ var x = statRow(r[0]); out.push(r[1] + ": " + STAT_WORD[x.s] + " (" + x.t + (x.ms != null ? " " + x.ms + " ms" : "") + ")"); }); });
+  var fail = function(){ msg.textContent = "Could not copy."; };
+  if (navigator.clipboard) navigator.clipboard.writeText(out.join("\n")).then(function(){ msg.textContent = "Copied."; }, fail); else fail();
 }
 VIEWS.status = function(){
-  var rows = statRows(), b = statBanner(rows);
-  return '<div class="wrap sec" style="max-width:860px"><div class="crumb"><a href="#/home">Home</a> / <b>System status</b></div>' +
-   '<h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px);margin-bottom:10px">System status</h1>' +
-   '<p style="margin:0 0 22px;color:var(--mut)">Live checks, run from your browser right now.</p>' +
-   '<div id="sban" class="gp-sb" data-s="' + b[0] + '" role="status" aria-live="polite"><i aria-hidden="true"></i><b>' + b[1] + '</b></div>' +
-   '<ul id="slist" class="gp-sl">' + statList() + '</ul>' +
-   '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px"><button id="sagain" class="btn dark" type="button" data-act="statrun">Check again</button></div>' +
-   '<p class="meta" style="margin-top:22px;max-width:62ch">GraphPaper links to CBSE and NCERT but does not host their files. If one of those websites is down, GraphPaper can still be up. Spotted a problem? Tell us on the <a href="/contact" style="font-weight:700;text-decoration:underline">Contact page</a>.</p></div>';
+  var m = statSum();
+  return '<div class="wrap sec gp-st"><div class="crumb"><a href="#/home">Home</a> / <b>System status</b></div>' +
+   '<h1 id="pg" tabindex="-1">System status</h1>' +
+   '<p class="gp-sint">Live checks, run from your browser right now.</p>' +
+   '<div id="sban" class="gp-sb" data-s="' + m.s + '"><span class="gp-sbi">' + ico(STAT_IC[m.s], 28) + '</span><div role="status" aria-live="polite"><b>' + STAT_HEAD[m.s] + '</b><small id="swhen">' + statWhen() + '</small></div>' +
+   '<button id="sagain" class="btn dark" type="button" data-act="statrun">Check</button></div>' +
+   '<div id="sgroups">' + statList() + '</div>' +
+   '<div class="gp-sg"><h2>External sources (not hosted by GraphPaper)</h2></div>' +
+   '<ul class="gp-sl">' + STAT_EXT.map(function(e){ return '<li><a class="gp-se" href="' + e[0] + '" target="_blank" rel="noopener"><span><b>' + e[1] + '</b><small>' + e[2] + '</small></span>' + IC_EXT + '</a></li>'; }).join("") + '</ul>' +
+   '<p class="meta">We do not test these sites. If one is down, GraphPaper can still be up, even if a PDF link fails to open.</p>' +
+   '<details class="gp-help"><summary>If something looks wrong</summary><ol><li>Tap Check. One failed check is often a slow connection.</li><li>For a notice, the CBSE website has the final word.</li><li>Still stuck? Copy the status summary and tell us on the <a href="/contact">Contact page</a>.</li></ol></details>' +
+   '<div class="gp-sa"><a href="/contact">Report an issue</a><a href="' + TGURL + '" target="_blank" rel="noopener">Telegram alerts</a><button class="btn" type="button" data-act="statcopy">Copy status summary</button><span id="scopied" role="status"></span></div>' +
+   '<p class="meta">Results are not sent anywhere. The small strips are kept only in this browser.</p></div>';
 };
+setInterval(function(){ if ($("#sban") && !document.hidden) statRun(); }, 300000);
 
 function applyClass(){
   var app = $("#app"), n = +ST.cls, st = n >= 9, young = !!ST.cls && n <= 8, up = $("#nv-up"), nav = $("#topnav nav"), ft = $("#foot");
@@ -1152,7 +1221,8 @@ D.addEventListener("click", function(e){
   }
   else if (a === "wc"){ ST.wc = v; route(true); var wa = $("#app"); wa.dataset.c = v; if (+v >= 9) wa.dataset.s = "1"; else delete wa.dataset.s; }
   else if (a === "copyfeed"){ var fu = $("#feedurl").textContent, cm = $("#copymsg"); if (navigator.clipboard) navigator.clipboard.writeText(fu).then(function(){ cm.textContent = "Copied."; }, function(){ cm.textContent = "Press and hold the address to copy it."; }); else cm.textContent = "Press and hold the address to copy it."; }
-  else if (a === "statrun"){ statRun(true); statPaint(); }
+  else if (a === "statrun") statRun(true);
+  else if (a === "statcopy") statCopy();
   else if (a === "wgo"){ var we = $("#werr"); if (!ST.wc){ we.textContent = "Please pick your class first."; we.hidden = false; return; } if (hasStreams(ST.wc) && !ST.ws){ we.textContent = "Please pick your stream first."; we.hidden = false; return; } var firstPick = !ST.cls; setClass(ST.wc); if (hasStreams(ST.wc)) setStream(ST.ws); if (firstPick) ST.tour = true; go("/"); }
   else if (a === "sxchip"){ if (!$("#resources")){ ST.sxq = v; go(toPath("#/class")); return; } var qi = $("#sxq"); if (qi) qi.value = v; sxFilter(v); var rs = $("#resources"); if (rs) rs.scrollIntoView({behavior: "smooth"}); }
   else if (a === "ut"){ ST.type = v; route(true); }
