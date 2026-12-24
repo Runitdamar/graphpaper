@@ -769,7 +769,7 @@ var STAT_IC = {checking: "clock", ok: "verified", late: "warn", down: "cross"};
 var STAT_HEAD = {checking: "Checking everything", ok: "All systems operational", late: "Working, with delays", down: "Some parts are not working"};
 var STAT_GROUPS = [
   ["GraphPaper services", [["site", "Website", 1], ["notices", "CBSE notices", 1], ["books", "NCERT books", 1], ["data", "Syllabus, papers and question bank", 1]]],
-  ["Automatic updates", [["cbse", "Automatic CBSE check"], ["posts", "Telegram study posts"], ["files", "Sitemap and news feed"]]]
+  ["Automatic updates", [["cbse", "Automatic CBSE check"], ["posts", "Telegram study posts"]]]
 ];
 var STAT_EXT = [["https://www.cbse.gov.in/", "cbse.gov.in", "CBSE main website"], ["https://cbseacademic.nic.in/", "cbseacademic.nic.in", "CBSE academic circulars"], ["https://ncert.nic.in/", "ncert.nic.in", "NCERT books"]];
 function statHist(){ try { var h = JSON.parse(localStorage.getItem("gp-stat-hist") || "{}"); return h && typeof h === "object" ? h : {}; } catch(e){ return {}; } }
@@ -808,9 +808,9 @@ function statWhen(){
 }
 function statStrip(a){
   a = (Array.isArray(a) ? a : []).filter(function(x){ return STAT_WORD[x]; });
-  var c = {ok: 0, late: 0, down: 0}, cells = "", i;
+  var c = {ok: 0, late: 0, down: 0}, cells = "";
   a.forEach(function(x){ c[x]++; });
-  for (i = a.length; i < 7; i++) cells += "<i></i>";
+  if (!a.length) cells = "<i></i>";
   a.forEach(function(x){ cells += '<i data-s="' + esc(x) + '"></i>'; });
   return '<div class="gp-sh" role="img" aria-label="' + (a.length ? "Last " + plu(a.length, "check") + " on this device: " + c.ok + " operational, " + c.late + " delayed, " + c.down + " not working." : "No earlier checks on this device.") + '">' + cells + '</div>';
 }
@@ -859,10 +859,7 @@ function statRun(force){
     if (isNaN(h)) throw 0;
     set("posts", {s: h >= 14 ? "late" : "ok", t: "Posts go out at 8 AM and 8 PM. Last one " + (h < 1 ? "under an hour" : plu(h, "hour")) + " ago."});
   }).catch(function(){ set("posts", {s: "late", t: "The last post time could not be read."}); });
-  var files = Promise.all(["/sitemap.xml", "/feed.xml"].map(statHave)).then(function(a){
-    set("files", a[0] && a[1] ? {s: "ok", t: "Both files answered."} : {s: "late", t: "A file did not answer."});
-  });
-  Promise.all([site, data, posts, files]).then(function(){ STAT.running = false; STAT.last = Date.now(); statKeep(); statPaint(); });
+  Promise.all([site, data, posts]).then(function(){ STAT.running = false; STAT.last = Date.now(); statKeep(); statPaint(); });
 }
 function statCopy(){
   var msg = $("#scopied");
