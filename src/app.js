@@ -904,6 +904,7 @@ function route(keepScroll){
     if (tgt) tgt.scrollIntoView({behavior: "smooth"}); else if (back) restoreScroll(back); else window.scrollTo(0, 0);
     var pg = $("#pg"); if (pg && !tgt) pg.focus({preventScroll:true});
   }
+  ST.pg = name;
   popups(name);
 }
 function setStream(v){
@@ -923,6 +924,7 @@ var TOUR = [
   {sel:"#notices .sx-nl > li:first-child", t:"Notices in plain words", p:"New CBSE notices show up here, tagged by type. Tap one to read it. You can change your class any time from the pill at the top."}
 ];
 var PU = {open:false, tour:0, last:null};
+var POP_DELAY_MIN = 15000, POP_DELAY_MAX = 20000;
 function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 function popSeen(){ try { var a = JSON.parse(lsGet("gp-pop", "[]")); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
@@ -1103,7 +1105,13 @@ function popups(name){
   if (ST.popDone || name === "status" || name === "notice") return;
   var x = popPick(); if (!x) return;
   ST.popDone = true;
-  setTimeout(function(){ if (!PU.open && ST.cls) popNotice(x); }, 1200);
+  /* wait 15 to 20 seconds after the site opens; if the visitor is on a notice, status or welcome page
+     (or another pop-up is open) when the time comes, try again after the next page change */
+  setTimeout(function(){
+    if (!ST.cls) return;
+    if (PU.open || ST.pg === "notice" || ST.pg === "status" || ST.pg === "welcome"){ ST.popDone = false; return; }
+    popNotice(x);
+  }, POP_DELAY_MIN + Math.floor(Math.random() * (POP_DELAY_MAX - POP_DELAY_MIN + 1)));
 }
 
 /* ---------- events ---------- */
