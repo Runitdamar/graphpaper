@@ -934,12 +934,16 @@ function setClass(v){
 }
 
 /* ---------- pop-up card and first-visit tour ---------- */
-var TOUR = [
-  {sel:"#nv-sh", t:"Your study shelf", p:"Books, syllabus, sample papers, past papers and question banks for your class sit here. Tick off chapters as you finish them."},
-  {sel:"#status .grid > *", t:"What CBSE is up to", p:"These cards answer the questions students ask most, like whether the date sheet is out, with the date we last checked."},
-  {sel:"#notices .sx-nl > li:first-child", t:"Notices in plain words", p:"New CBSE notices show up here, tagged by type. Tap one to read it. You can change your class any time from the pill at the top."}
-];
-var PU = {open:false, tour:0, last:null};
+var TOUR = [];
+/* The guide visits the study shelf link, the inside of a notice page and the blog link. Steps for things that do not exist yet (no notice for the class, no blog posts) are left out. */
+function tourSteps(){
+  var st = [{sel:"#nv-sh", t:"Your study shelf", p:"Books, syllabus, sample papers, past papers and question banks for your class sit here. Tick off chapters as you finish them."}];
+  var nx = null; for (var k = 0; k < ST.items.length && !nx; k++) if (classOf(ST.items[k], +ST.cls)) nx = ST.items[k];
+  if (nx) st.push({sel:".offbtn", page:toPath(nurl(nx)), t:"Inside a notice", p:"Every notice links to the official document. Below it you see who it affects, the deadline and when we last checked."});
+  if (BLG.n && $("#nv-bl")) st.push({sel:"#nv-bl", t:"The blog", p:"Short guides for Class 9 to 12 students, written by the GraphPaper team."});
+  return st;
+}
+var PU = {open:false, tour:0, last:null, away:false};
 var POP_DELAY_MIN = 15000, POP_DELAY_MAX = 20000;
 function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -962,6 +966,7 @@ function popClose(now){
   var m = $("#pop"); if (!m) return;
   if (m.classList.contains("closing")){ if (now && m.parentNode) m.parentNode.removeChild(m); return; }
   PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
+  if (PU.away){ PU.away = false; if (ST.pg === "notice") setTimeout(function(){ go("/"); }, 0); }
   if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
   var tour = m.classList.contains("tour");
   if (tour){ clearTimeout(TR.tt); clearTimeout(TR.lt); TR.m = null; }
@@ -1048,8 +1053,15 @@ function tourLive(){
   if (!TR.m || TR.busy || TR.raf) return;
   TR.raf = window.requestAnimationFrame(function(){ TR.raf = 0; if (TR.m && !TR.busy) tourPlace(2); });
 }
+function tourPage(i){
+  var pg = TOUR[i].page;
+  if (pg){ if (location.pathname !== pg){ PU.away = true; go(pg); } }
+  else if (PU.away && ST.pg !== "home"){ PU.away = false; go("/"); }
+}
 function tourShow(i){
+  if (i === 0) TOUR = tourSteps();
   if (i >= TOUR.length){ lsSet("gp-tour", "1"); popClose(); return; }
+  tourPage(i);
   var first = !TR.m || !$("#pop") || $("#pop").classList.contains("closing");
   if (first) tourBuild();
   PU.tour = i + 1; TR.i = i; clearTimeout(TR.tt);
