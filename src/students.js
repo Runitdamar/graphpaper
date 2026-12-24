@@ -177,31 +177,45 @@ VIEWS.updates = function(r){
     '<p class="meta" style="margin-top:40px">Notices that name a class: ' + cls.replace(/class="f"/g, 'style="text-decoration:underline;font-weight:700;margin-right:12px"') + '</p></div>';
 };
 
+/* A notice page has three looks, so reading several in a row does not feel repetitive. The look depends only on the
+   notice, so a notice always looks the same: date sheets, results and syllabus changes are "student", circulars that
+   name a class are "dashboard", all other circulars are "editorial". ?look=name previews a look. */
+function noticeLook(x, want){
+  if (want === "editorial" || want === "dashboard" || want === "student") return want;
+  return x.tag !== "Circular" ? "student" : nmeta(x).classes.length ? "dashboard" : "editorial";
+}
 VIEWS.notice = function(r){
   var x = findNotice(r.arg);
   if (!x) return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <a href="#/updates">Updates</a></div><h1 id="pg" tabindex="-1" style="font-size:clamp(30px,5vw,48px)">' + (ST.loaded ? 'Notice not found' : 'Loading...') + '</h1><p style="color:var(--mut)">' + (ST.loaded ? 'This notice may have been removed. <a href="#/updates" style="text-decoration:underline;font-weight:700">See all updates</a>.' : '') + '</p></div>';
-  var t = typeOf(x), url = safeUrl(x.url), m = nmeta(x);
+  var t = typeOf(x), url = safeUrl(x.url), m = nmeta(x), look = noticeLook(x, r.q && r.q.get("look"));
   var more = ST.items.filter(function(i){ return i.id !== x.id && !nmeta(i).archived; });
   more = more.filter(function(i){ return i.tag === x.tag; }).concat(more.filter(function(i){ return i.tag !== x.tag; })).slice(0, 3);
-  function cell(k, v){ return '<div><small>' + k + '</small><div>' + v + '</div></div>'; }
-  var facts = cell("Published", esc(fmt(x.date))) + (CHECKED ? cell("Last checked", esc(fmt(CHECKED))) : "") + cell("Status", m.archived ? "Archived" : "Current") + cell("Type", esc(t.label)) +
-    cell("Who it affects", esc(m.affects) + (m.affectsAuto ? ' <span style="font-weight:400;color:var(--mut);font-size:13px">(from the title)</span>' : '')) +
-    (x.deadline ? cell("Deadline", esc(x.deadline)) : "") + (m.year ? cell("Exam year", esc(m.year)) : "") + (m.subjects.length ? cell("Subject", esc(m.subjects.join(", "))) : "") + cell("Source", esc(host(url)));
-  var typeLink = '<a href="#/updates/' + UCAT_SLUG[x.tag] + '" style="text-decoration:underline;font-weight:700">More CBSE ' + esc(UCAT[UCAT_SLUG[x.tag]][1]) + '</a>';
-  var clsLinks = m.classes.filter(function(c){ return c >= 9; }).map(function(c){ return '<a href="#/updates/class-' + c + '" style="text-decoration:underline;font-weight:700">Class ' + c + ' notices</a>'; });
-  return '<div class="wrap sec" style="padding-bottom:64px"><div class="crumb"><a href="#/home">Home</a> / <a href="#/updates">Updates</a> / <a href="#/updates/' + UCAT_SLUG[x.tag] + '">' + esc(t.label) + '</a></div>' +
-   '<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">' +
-   '<div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px">' + pill(x, (m.archived ? '<span class="pill tag-arch">Archived</span>' : isNew(x.date) ? '<span class="pill" style="background:var(--a3)">New</span>' : '') + '<span style="font-weight:700;font-size:15px">CBSE</span>') + '</div>' +
-   '<h1 id="pg" tabindex="-1" style="font-size:clamp(28px,4.6vw,46px);line-height:1.15;overflow-wrap:anywhere">' + esc(x.title) + '</h1></div>' +
-   '<a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice on ' + esc(host(url)) + ' ' + IC_EXT + '</a>' +
-   (m.archived ? '<div class="card" style="--sh:var(--a4)"><b>This notice is archived.</b> It was published ' + esc(ageText(m)) + ' and may be out of date. Check CBSE for newer notices on the same topic.</div>' : '') +
-   '<div class="info">' + facts + '</div>' +
-   (x.summary ? '<div style="background:var(--a4);border:2px solid var(--ink);border-radius:28px;padding:24px;box-shadow:0 6px 0 var(--ink)"><h2 style="font-size:24px;margin:0 0 12px">In short</h2><div>' + esc(x.summary) + '</div></div>' : '') +
-   '<div class="meta">The official file is the only authority for dates and rules. ' + typeLink + (clsLinks.length ? ' · ' + clsLinks.join(' · ') : '') + '</div></div>' +
-   '<aside style="flex:1 1 280px;max-width:360px;display:flex;flex-direction:column;gap:16px;min-width:0">' +
-   '<a class="btn" href="https://wa.me/?text=' + encodeURIComponent(x.title + " " + SITE + "/notice/" + (x.slug || x.id)) + '" target="_blank" rel="noopener" style="text-align:center">Share on WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><div id="shmsg" class="meta" role="status" style="text-align:center"></div><a class="btn" href="' + TGURL + '" target="_blank" rel="noopener" style="text-align:center">Get new notices on Telegram</a>' +
-   '<div class="badge">' + ico("verified", 20) + 'Official source: ' + esc(host(url)) + '</div>' + relatedBox(x) + '</aside></div>' +
-   '<div style="margin-top:56px"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div></div>';
+  var affects = esc(m.affects) + (m.affectsAuto ? ' <small>(from the title)</small>' : '');
+  var facts = [["Published", esc(fmt(x.date))]].concat(CHECKED ? [["Last checked", esc(fmt(CHECKED))]] : [], [["Status", m.archived ? "Archived" : "Current"], ["Type", esc(t.label)], ["Who it affects", affects]],
+    x.deadline ? [["Deadline", esc(x.deadline)]] : [], m.year ? [["Exam year", esc(m.year)]] : [], m.subjects.length ? [["Subject", esc(m.subjects.join(", "))]] : [], [["Source", esc(host(url))]]);
+  var dl = '<dl class="nx-facts">' + facts.map(function(f){ return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join("") + '</dl>';
+  var crumb = '<div class="crumb"><a href="#/home">Home</a> / <a href="#/updates">Updates</a> / <a href="#/updates/' + UCAT_SLUG[x.tag] + '">' + esc(t.label) + '</a></div>';
+  var tags = '<div class="nx-tags">' + pill(x, m.archived ? '<span class="pill tag-arch">Archived</span>' : isNew(x.date) ? '<span class="pill" style="background:var(--a3)">New</span>' : '') + '<b>CBSE</b></div>';
+  var title = '<h1 id="pg" tabindex="-1">' + esc(x.title) + '</h1>';
+  var open = '<a class="btn dark offbtn" href="' + esc(url) + '" target="_blank" rel="noopener">Open the official notice ' + IC_EXT + '</a>';
+  var old = m.archived ? '<div class="nx-box"><b>This notice is archived.</b> It was published ' + esc(ageText(m)) + ' and may be out of date. Check CBSE for newer notices on the same topic.</div>' : '';
+  var share = '<div class="nx-share"><a class="btn" href="https://wa.me/?text=' + encodeURIComponent(x.title + " " + SITE + "/notice/" + (x.slug || x.id)) + '" target="_blank" rel="noopener">WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><a class="btn" href="' + TGURL + '" target="_blank" rel="noopener">Telegram</a></div><div id="shmsg" class="meta" role="status"></div>';
+  var links = '<a href="#/updates/' + UCAT_SLUG[x.tag] + '">More CBSE ' + esc(UCAT[UCAT_SLUG[x.tag]][1]) + '</a>' + m.classes.filter(function(c){ return c >= 9; }).map(function(c){ return '<a href="#/updates/class-' + c + '">Class ' + c + ' notices</a>'; }).join("");
+  var note = '<p class="meta">The official file is the only authority for dates and rules.</p>';
+  var rows = '<ul class="nx-list">' + more.map(function(i){ return '<li><a href="#/notice/' + esc(i.slug || i.id) + '"><small>' + esc(fmt(i.date)) + ' \u00b7 ' + esc(typeOf(i).label) + '</small>' + esc(i.title) + '</a></li>'; }).join("") + '</ul>';
+  var body;
+  if (look === "editorial"){
+    body = '<article class="nx-col">' + crumb + '<header class="nx-mast">' + tags + title + '<p>Published ' + esc(fmt(x.date)) + ' \u00b7 ' + esc(host(url)) + ' \u00b7 For ' + affects + '</p></header>' + old +
+      (x.summary ? '<p class="nx-lede">' + esc(x.summary) + '</p>' : '') + open + note + share + '<h2>Notice details</h2>' + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '<h2>Read next</h2>' + rows + '</article>';
+  } else if (look === "dashboard"){
+    body = crumb + '<div class="nx-dash"><header>' + tags + title + '</header><div class="nx-main">' + old + (x.summary ? '<div class="nx-box"><h2>In short</h2><p>' + esc(x.summary) + '</p></div>' : '') + open + note + share + '</div>' +
+      '<aside><div class="nx-box"><h2>Details</h2>' + dl + '</div><div class="nx-box"><h2>Quick links</h2><div class="nx-links">' + links + '<a href="' + esc(url) + '" target="_blank" rel="noopener">Official source ' + IC_EXT + '</a></div></div>' + relatedBox(x) + '</aside>' +
+      '<section><h2>More from CBSE</h2>' + rows + '</section></div>';
+  } else {
+    body = '<div class="nx-col">' + crumb + tags + title + '<div class="nx-key" style="--kc:var(' + t.c + ')"><small>' + (x.summary ? 'Key update' : 'At a glance') + '</small><p>' + (x.summary ? esc(x.summary) : esc(t.label) + ' published ' + esc(fmt(x.date))) + '</p><span>For: ' + affects + '</span>' + (x.deadline ? '<span>Deadline: ' + esc(x.deadline) + '</span>' : '') + '</div>' +
+      old + open + note + share + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '</div><div class="nx-cards"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div>';
+  }
+  return '<div class="wrap sec nx nx-' + look + '">' + body + '</div>';
 };
 
 var SYLKEY = {"9":"IX", "10":"X", "11":"XI-XII", "12":"XI-XII"};
