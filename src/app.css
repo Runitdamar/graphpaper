@@ -767,3 +767,5 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .nx-key span{display:inline-block;margin:0 8px 6px 0;padding:4px 12px;border-radius:14px;background:var(--card);font-size:14px;font-weight:700}
 .nx-cards{margin-top:40px}
 .nx-cards h2{margin-bottom:14px}
+.nx-tg{margin:32px auto 0;text-align:center;font-size:15px;color:var(--mut)}
+.nx-tg a{font-weight:700;text-decoration:underline;color:var(--ink,inherit);white-space:nowrap}

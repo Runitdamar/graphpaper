@@ -214,7 +214,8 @@ VIEWS.notice = function(r){
     body = '<div class="nx-col">' + crumb + tags + title + '<div class="nx-key" style="--kc:var(' + t.c + ')"><small>' + (x.summary ? 'Key update' : 'At a glance') + '</small><p>' + (x.summary ? esc(x.summary) : esc(t.label) + ' published ' + esc(fmt(x.date))) + '</p><span>For: ' + affects + '</span>' + (x.deadline ? '<span>Deadline: ' + esc(x.deadline) + '</span>' : '') + '</div>' +
       old + open + note + dl + '<div class="nx-links">' + links + '</div>' + relatedBox(x) + '</div><div class="nx-cards"><h2>More from CBSE</h2><div class="grid g3">' + more.map(function(i){ return noticeCard(i, true); }).join("") + '</div></div>';
   }
-  return '<div class="wrap sec nx nx-' + look + '">' + body + '</div>';
+  var tg = '<p class="nx-tg">Get new CBSE notices on your phone. <a href="' + TGURL + '" target="_blank" rel="noopener">Join our Telegram channel</a></p>';
+  return '<div class="wrap sec nx nx-' + look + '">' + body + tg + '</div>';
 };
 
 var SYLKEY = {"9":"IX", "10":"X", "11":"XI-XII", "12":"XI-XII"};
