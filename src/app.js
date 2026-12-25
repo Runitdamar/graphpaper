@@ -1010,20 +1010,30 @@ function tourSteps(){
   return st;
 }
 var PU = {open:false, tour:0, last:null, away:false};
-var POP_DELAY_MIN = 15000, POP_DELAY_MAX = 20000;
+var POP_DELAY_MIN = 15000, POP_DELAY_MAX = 20000, POP_QUIET = 2500, LASTACT = 0;
+["pointerdown", "keydown", "wheel", "touchstart", "touchmove", "scroll"].forEach(function(ev){ window.addEventListener(ev, function(){ LASTACT = Date.now(); }, {passive: true, capture: true}); });
 function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 function popSeen(){ try { var a = JSON.parse(lsGet("gp-pop", "[]")); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+/* Which notices may pop up: date sheets for 90 days (they matter until the exams), results and syllabus changes for 45 days,
+   and admit card notices for 21 days. Each notice shows once, at most one pop-up a day and two a week. */
+var POP_WEEK_MAX = 2;
+function popWeek(){ try { var a = JSON.parse(lsGet("gp-popw", "[]")); return (Array.isArray(a) ? a : []).filter(function(t){ return Date.now() - t < 6048e5; }); } catch(e){ return []; } }
+function popAge(x, tag){
+  if (x.tag === "Date Sheet") return 90;
+  if (x.tag === "Result" || x.tag === "Syllabus Change") return 45;
+  return /admit\s*card/i.test(x.title) ? 21 : 0;
+}
 function popPick(){
   if (!ST.cls || !ST.loaded) return null;
   var seen = popSeen(), best = null, bt = 0;
-  if (lsGet("gp-popd", "") === new Date().toDateString()) return null;
+  if (lsGet("gp-popd", "") === new Date().toDateString() || popWeek().length >= POP_WEEK_MAX) return null;
   ST.items.forEach(function(x){
     if (seen.indexOf(String(x.id)) > -1) return;
     var t = new Date(x.date + "T00:00:00").getTime(), age = (Date.now() - t) / 864e5;
     if (isNaN(age) || age < -1) return;
-    var named = noticeClasses(x), mine = named.indexOf(+ST.cls) > -1, big = x.tag === "Date Sheet" || x.tag === "Result" || x.tag === "Syllabus Change";
-    var ok = big && (mine || !named.length) && age <= 45;
+    var named = noticeClasses(x), mine = named.indexOf(+ST.cls) > -1, lim = popAge(x);
+    var ok = lim && (mine || !named.length) && age <= lim;
     if (ok && t > bt){ best = x; bt = t; }
   });
   return best;
@@ -1031,7 +1041,7 @@ function popPick(){
 function popClose(now){
   var m = $("#pop"); if (!m) return;
   if (m.classList.contains("closing")){ if (now && m.parentNode) m.parentNode.removeChild(m); return; }
-  PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); PU.tour = 0; }
+  PU.open = false; if (PU.tour){ lsSet("gp-tour", "1"); lsSet("gp-popd", new Date().toDateString()); PU.tour = 0; }
   if (PU.away){ PU.away = false; if (ST.pg === "notice") setTimeout(function(){ go("/"); }, 0); }
   if (PU.last && PU.last.focus) { try { PU.last.focus({preventScroll:true}); } catch(e){} }
   var tour = m.classList.contains("tour");
@@ -1181,6 +1191,7 @@ function pnArt(tag){
 }
 function popNotice(x){
   lsSet("gp-popd", new Date().toDateString());
+  var wk = popWeek(); wk.push(Date.now()); lsSet("gp-popw", JSON.stringify(wk));
   var seen = popSeen(); seen.push(String(x.id)); lsSet("gp-pop", JSON.stringify(seen.slice(-60)));
   var t = typeOf(x), n = PN[x.tag] || {k:t.label, h:"New CBSE notice.", d:"Open the official notice for the details."};
   var sub = x.tag === "Date Sheet" ? x.title.replace(/^date\s*sheet\s*(for|of)?\s*/i, "") : x.title;
@@ -1201,11 +1212,18 @@ function popups(name){
   ST.popDone = true;
   /* wait 15 to 20 seconds after the site opens; if the visitor is on a notice, status or welcome page
      (or another pop-up is open) when the time comes, try again after the next page change */
-  setTimeout(function(){
+  var tries = 0;
+  function fire(){
     if (!ST.cls) return;
     if (PU.open || ST.pg === "notice" || ST.pg === "status" || ST.pg === "welcome"){ ST.popDone = false; return; }
+    /* never interrupt typing, scrolling or tapping: wait for a quiet moment, and try again after the next page change if there is none */
+    var ae = D.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    var busy = Date.now() - LASTACT < (typing ? 2 * POP_QUIET : POP_QUIET);
+    if (busy && ++tries <= 8){ setTimeout(fire, 2500); return; }
+    if (busy){ ST.popDone = false; return; }
     popNotice(x);
-  }, POP_DELAY_MIN + Math.floor(Math.random() * (POP_DELAY_MAX - POP_DELAY_MIN + 1)));
+  }
+  setTimeout(fire, POP_DELAY_MIN + Math.floor(Math.random() * (POP_DELAY_MAX - POP_DELAY_MIN + 1)));
 }
 
 /* ---------- events ---------- */
