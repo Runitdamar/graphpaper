@@ -1015,13 +1015,14 @@ var POP_DELAY_MIN = 15000, POP_DELAY_MAX = 20000, POP_QUIET = 2500, LASTACT = 0;
 function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 function popSeen(){ try { var a = JSON.parse(lsGet("gp-pop", "[]")); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
-/* Which notices may pop up: date sheets for 90 days (they matter until the exams), results and syllabus changes for 45 days,
+/* Which notices may pop up: date sheets for 55 days, results for 65 days, syllabus changes for 45 days,
    and admit card notices for 21 days. Each notice shows once, at most one pop-up a day and two a week. */
 var POP_WEEK_MAX = 2;
 function popWeek(){ try { var a = JSON.parse(lsGet("gp-popw", "[]")); return (Array.isArray(a) ? a : []).filter(function(t){ return Date.now() - t < 6048e5; }); } catch(e){ return []; } }
 function popAge(x, tag){
-  if (x.tag === "Date Sheet") return 90;
-  if (x.tag === "Result" || x.tag === "Syllabus Change") return 45;
+  if (x.tag === "Date Sheet") return 55;
+  if (x.tag === "Result") return 65;
+  if (x.tag === "Syllabus Change") return 45;
   return /admit\s*card/i.test(x.title) ? 21 : 0;
 }
 function popPick(){
