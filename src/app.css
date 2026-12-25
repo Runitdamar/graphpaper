@@ -784,3 +784,19 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 .prose blockquote p{margin:0}
 .prose code{background:var(--card);border:1px solid var(--gl);border-radius:6px;padding:1px 6px;font-size:.92em}
 .prose hr{border:0;border-top:2px solid var(--gl);margin:2em 0}
+
+/* blog cards: an open, newspaper-style entry (rule on top, no box) so they do not read as shelf cards */
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:36px 40px}
+.bl{position:relative;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:3px solid var(--ink)}
+.bl-k{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.bl-cat{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.bl-cat i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.bl h3{font-size:26px;line-height:1.2;margin:2px 0 0}
+.bl h3 a{color:var(--ink);text-decoration:none}
+.bl h3 a::after{content:"";position:absolute;inset:0}
+.bl p{margin:0;color:var(--mut)}
+.bl-m{font-size:14px;color:var(--mut);margin-top:2px}
+.bl:focus-within{outline:3px solid var(--ink);outline-offset:8px;border-radius:2px}
+.bl h3 a:focus-visible{outline:none}
+@media (hover:hover){.bl:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.bl:hover{border-top-color:var(--deep,var(--ink))}}
+@media print{.bl{break-inside:avoid}}

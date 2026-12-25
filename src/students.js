@@ -111,7 +111,7 @@ function linkStrip(){
 function blogHome(n){
   if (!BLG.n || !BLOG || !BLOG.length) return "";
   var mine = BLOG.filter(function(p){ return p.cls.indexOf(n) > -1; }), list = (mine.length ? mine : BLOG).slice(0, 3);
-  return '<section class="sx-sec" id="blog"><div class="wrap"><h2>From the blog</h2><p class="sx-lead">Guides and explainers from the GraphPaper team.</p><div class="grid g3">' + list.map(function(p){ return blogCard(p); }).join("") + '</div><p class="sx-note"><a class="sx-chg" href="#/blog">See all posts</a></p></div></section>';
+  return '<section class="sx-sec" id="blog"><div class="wrap"><h2>From the blog</h2><p class="sx-lead">Guides and explainers from the GraphPaper team.</p><div class="bl-grid">' + list.map(function(p){ return blogCard(p); }).join("") + '</div><p class="sx-note"><a class="sx-chg" href="#/blog">See all posts</a></p></div></section>';
 }
 function studentHome(c){
   var n = +c, hi = n >= 11, P = SXP[n], cn = "Class " + n, two = n === 10 || n === 12;
@@ -231,9 +231,9 @@ function blogCls(p){ return p.cls.length === 4 ? "Class 9 to 12" : "Class " + p.
 function blogCol(p){ var h = 0, i; for (i = 0; i < p.catSlug.length; i++) h = (h + p.catSlug.charCodeAt(i)) % 4; return "--a" + (h + 1); }
 function blogCard(p, small){
   var u = "#/blog/" + encodeURIComponent(p.slug);
-  return '<article class="card sm" style="--sh:var(' + blogCol(p) + ')"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px"><span class="pill" style="background:var(' + blogCol(p) + ')">' + esc(p.cat) + '</span><span>' + p.read + ' min read</span></div>' +
-    '<h3' + (small ? '' : ' role="heading" aria-level="2"') + '><a href="' + u + '">' + esc(p.title) + '</a></h3><p style="margin:0;color:var(--mut)">' + esc(p.description) + '</p>' +
-    '<div class="meta">' + esc(fmt(p.date)) + ' \u00b7 ' + esc(blogCls(p)) + '</div><a class="more" href="' + u + '">Read post <span class="arr" aria-hidden="true">' + IC_ARR + '</span></a></article>';
+  return '<article class="bl" style="--c:var(' + blogCol(p) + ')"><div class="bl-k"><span class="bl-cat"><i aria-hidden="true"></i>' + esc(p.cat) + '</span><span>' + p.read + ' min read</span></div>' +
+    '<h3' + (small ? '' : ' role="heading" aria-level="2"') + '><a href="' + u + '">' + esc(p.title) + '</a></h3><p>' + esc(p.description) + '</p>' +
+    '<div class="bl-m">' + esc(fmt(p.date)) + ' \u00b7 ' + esc(blogCls(p)) + '</div></article>';
 }
 function blogState(msg){ return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Blog</b></div><h1 id="pg" tabindex="-1" style="font-size:clamp(30px,5vw,48px)">' + esc(msg) + '</h1></div>'; }
 function blogIndex(){
@@ -247,7 +247,7 @@ function blogIndex(){
   return '<div class="wrap sec"><div class="crumb"><a href="#/home">Home</a> / <b>Blog</b></div>' +
     '<div class="head"><div class="tile" style="background:var(--a2)">' + ico("notes", 28) + '</div><div style="flex:1 1 320px"><h1 id="pg" tabindex="-1" style="font-size:clamp(34px,5vw,52px)">Blog</h1><p style="margin:6px 0 0;color:var(--mut);max-width:680px">Guides and explainers for Class 9 to 12 students, written by the GraphPaper team.</p></div></div>' +
     (all.length ? (all.length > 1 ? catChips + clsChips : "") + '<div class="meta" id="bcount" aria-live="polite" style="margin-bottom:16px">' + plu(list.length, "post") + '</div>' +
-      '<div class="grid g3" id="blist">' + (list.length ? list.map(function(p){ return blogCard(p); }).join("") : '<div class="card" style="grid-column:1/-1;text-align:center">No posts match yet.</div>') + '</div>'
+      '<div class="bl-grid" id="blist">' + (list.length ? list.map(function(p){ return blogCard(p); }).join("") : '<div class="card" style="grid-column:1/-1;text-align:center">No posts match yet.</div>') + '</div>'
       : '<div class="card" style="text-align:center">No posts yet. Check back soon.</div>') + '</div>';
 }
 function blogPost(r){
@@ -262,12 +262,12 @@ function blogPost(r){
     '<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><article style="flex:1 1 560px;min-width:0">' +
     '<div style="margin-bottom:16px"><span class="pill" style="background:var(' + blogCol(p) + ')">' + esc(p.cat) + '</span></div>' +
     '<h1 id="pg" tabindex="-1" style="font-size:clamp(28px,4.6vw,46px);line-height:1.15;overflow-wrap:anywhere">' + esc(p.title) + '</h1>' +
-    '<p style="margin:14px 0 6px;color:var(--mut);font-size:19px;max-width:680px">' + esc(p.description) + '</p><div class="meta" style="margin-bottom:28px">' + when + '</div>' +
+    '<p style="margin:14px 0 6px;color:var(--mut);font-size:19px;max-width:680px">' + esc(p.description) + '</p><div class="meta" style="margin-bottom:16px">' + when + '</div>' +
+    '<div class="nx-act" style="margin-bottom:28px"><button class="btn dark nx-shr" data-act="share" type="button" aria-label="Share this post"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><div id="shmsg" class="meta" role="status" style="margin:-16px 0 24px"></div>' +
     '<div class="prose">' + p.html + '</div></article>' +
     '<aside style="flex:1 1 260px;max-width:340px;display:flex;flex-direction:column;gap:16px;min-width:0">' +
-    '<a class="btn" href="https://wa.me/?text=' + encodeURIComponent(p.title + " " + SITE + "/blog/" + p.slug) + '" target="_blank" rel="noopener" style="text-align:center">Share on WhatsApp</a><button class="btn" data-act="share" type="button">Share</button><div id="shmsg" class="meta" role="status" style="text-align:center"></div>' +
     relatedBox(p, rc) + '</aside></div>' +
-    (more.length ? '<div style="margin-top:56px"><h2>More from the blog</h2><div class="grid g3">' + more.map(function(p){ return blogCard(p, true); }).join("") + '</div></div>' : '') + '</div>';
+    (more.length ? '<div style="margin-top:56px"><h2>More from the blog</h2><div class="bl-grid">' + more.map(function(p){ return blogCard(p, true); }).join("") + '</div></div>' : '') + '</div>';
 }
 VIEWS.blog = function(r){ return r.arg ? blogPost(r) : blogIndex(); };
 
