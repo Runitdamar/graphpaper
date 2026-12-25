@@ -1,17 +1,19 @@
 [
 {
-"slug": "sample-post-preview",
-"title": "A sample post that shows how the blog looks",
-"date": "2026-12-24",
+"slug": "what-is-graphpaper",
+"title": "What is GraphPaper, and why use it for CBSE Class 9 to 12",
+"date": "2026-12-25",
 "updated": "",
-"description": "This is a sample post for the preview only. It shows headings, lists, quotes and links, and it is removed before the blog goes live.",
-"cat": "Study tips",
-"catSlug": "study-tips",
+"description": "GraphPaper puts the official CBSE and NCERT books, syllabus, papers and notices for your class in one place. Here is what it does and what else we make.",
+"cat": "About GraphPaper",
+"catSlug": "about-graphpaper",
 "cls": [
+9,
 10,
+11,
 12
 ],
-"read": 1,
-"html": "<p>This is a sample post. It exists only so the blog pages have something to show while we build the structure. <strong>Nothing here is real advice</strong>, and the file is deleted before the blog goes live.</p>\n<h2>A heading inside a post</h2>\n<p>Paragraphs are plain text. You can add <strong>bold</strong>, <em>italic</em> and links, such as the <a href=\"/class-10/syllabus\">Class 10 syllabus</a> page on this site or the <a href=\"https://www.cbse.gov.in/\" target=\"_blank\" rel=\"noopener\">official CBSE website</a>.</p>\n<ul><li>A bullet point</li><li>Another bullet point with <code>inline code</code></li><li>A third bullet point</li></ul>\n<h3>A smaller heading</h3>\n<ol><li>First numbered step</li><li>Second numbered step</li><li>Third numbered step</li></ol>\n<blockquote><p>A quote or a callout looks like this.</p></blockquote>\n<hr>\n<p>That is everything the post template supports for now.</p>"
+"read": 2,
+"html": "<p>Most of what a CBSE student needs is already online. The trouble is that it sits on many different websites. The syllabus is on one, the sample papers on another, the NCERT chapters on a third, and a new circular can appear on any of them without warning.</p>\n<p>GraphPaper gathers all of it for Class 9 to 12 and sorts it by class. Every link goes to the official CBSE or NCERT page, so you always read the original. We do not host the files and we do not rewrite them.</p>\n<h2>What you get</h2>\n<ul><li><strong>NCERT books.</strong> Every chapter PDF for the English-medium books, plus the Hindi and Sanskrit language books, with chapter titles, a whole-book download and a printable book list.</li><li><strong>Syllabus.</strong> The official 2026-27 syllabus for each subject.</li><li><strong>Papers and question bank.</strong> CBSE sample papers and past board papers for Class 10 and 12, and practice questions.</li><li><strong>Notices.</strong> CBSE circulars, date sheets and results, each with its date and a link to the original. We check for new ones every 15 minutes, and the <a href=\"/updates\">Updates</a> page keeps older ones separate from current ones.</li><li><strong>Status cards.</strong> Quick answers to questions like whether the date sheet is out, with the date we last checked.</li><li><strong>Subject pages.</strong> One page per subject with its books, syllabus, papers and questions. You can tick off chapters as you finish them.</li><li><strong>Calculator.</strong> Marks to percentage, and CGPA to percentage.</li></ul>\n<h2>Why use it</h2>\n<p>You pick your class once, and your stream if you are in Class 11 or 12. That is saved on your own device, so there is no account to make and nothing to sign in to. After that, the site shows what is relevant to you first.</p>\n<p>We also check every link on the site each week, because an official page that moved is a problem you only find out about the night before a test. The <a href=\"/status\">status page</a> shows whether the automatic checks are running.</p>\n<p>GraphPaper is not an official board website. For anything that affects a deadline or a rule, open the official notice and read it there.</p>\n<h2>Other things we make</h2>\n<p><strong>Postscript</strong> is a set of PDF tools at <a href=\"https://pdf.graphpaper.co.in/\" target=\"_blank\" rel=\"noopener\">pdf.graphpaper.co.in</a>. It runs in your browser, with no sign-in, for jobs like merging, splitting and compressing PDFs or turning images into one.</p>\n<p><strong>Campus</strong> is an early project for school websites and their notices. It is not ready for the public yet.</p>\n<p>If you want CBSE notices in your pocket, the <a href=\"https://t.me/graphpaper_updates\" target=\"_blank\" rel=\"noopener\">Telegram channel</a> posts new ones as they appear, plus one study resource twice a day.</p>\n<p>You can read more on the <a href=\"/about\">about page</a>.</p>"
 }
 ]
