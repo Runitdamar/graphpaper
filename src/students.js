@@ -120,12 +120,12 @@ function studentHome(c){
   var n = +c, hi = n >= 11, P = SXP[n], cn = "Class " + n, two = n === 10 || n === 12;
   var tag = cn + (hi && ST.streamSet ? ' · ' + ST.stream : '');
   var pill = '<a class="sx-tag" href="#/welcome" aria-label="CBSE ' + esc(tag) + ', change class or stream"><svg viewBox="0 0 24 24" aria-hidden="true">' + SXMARK[n] + '</svg>CBSE ' + esc(tag) + '' + ico("chevd", 16, "sx-chev") + '</a>';
-  var mine = ST.items.filter(function(x){ return classOf(x, c); }).slice(0, 5), rows;
+  var mine = ST.items.filter(function(x){ return forClass(x, c); }).slice(0, 5), rows;
   if (mine.length) rows = mine.map(function(x){
     var u = safeUrl(x.url), h = host(u);
     return '<li><span class="sx-dt">' + esc(fmt(x.date)) + '</span><span class="sx-tt"><a href="' + nurl(x) + '">' + esc(x.title) + '</a><span class="sx-sr">' + esc(typeOf(x).label) + ' · ' + esc(srcName(h)) + '</span></span><a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Read on ' + esc(srcName(h)) + '</a></li>';
   }).join("");
-  else rows = '<li><span class="sx-tt">' + (ST.loaded ? 'No notices that mention ' + cn + ' yet.' : 'Loading notices...') + '</span></li>';
+  else rows = '<li><span class="sx-tt">' + (ST.loaded ? 'No notices for ' + cn + ' yet.' : 'Loading notices...') + '</span></li>';
   var why = [["Sourced from official sites", "Every notice and document points back to where it was published."], ["Organised by class and subject", "Find a chapter or a paper without opening five websites."], ["Made for students", "Plain labels and a layout that works on a phone."], ["Updates in one place", "Circulars, date sheets and results, each with a date."]].map(function(w){ return '<div><h3>' + w[0] + '</h3><p>' + w[1] + '</p></div>'; }).join("");
   var nb = classBooks(c).filter(streamOk).length, sh = [
     ["list", "Syllabus", "#/syllabus", "Official 2026-27 syllabus for every subject."],
@@ -137,7 +137,7 @@ function studentHome(c){
     '<a class="btn dark" href="#/class">Open the study shelf</a></div>' +
     '<div class="sx-art" style="--age:' + artAge() + 's">' + SXART[n] + '</div></div></section>' +
     linkStrip() + sxFind(n, cn, two) + trackerSection(c) + blogHome(n) +
-    '<section class="sx-sec" id="notices"><div class="wrap"><h2>Latest notices</h2><p class="sx-lead">Each notice shows its date and links to the original document.</p><ul class="sx-nl">' + rows + '</ul><p class="sx-note"><a class="sx-chg" href="#/updates/class-' + n + '">See every notice that mentions ' + cn + '</a></p></div></section>' +
+    '<section class="sx-sec" id="notices"><div class="wrap"><h2>Latest notices</h2><p class="sx-lead">Each notice shows its date and links to the original document.</p><ul class="sx-nl">' + rows + '</ul><p class="sx-note"><a class="sx-chg" href="#/updates">See all CBSE notices</a></p></div></section>' +
     '<section class="sx-sec"><div class="wrap"><h2>From the study shelf</h2><p class="sx-lead">A few of the things waiting for you.</p><div class="sx-rg">' + jump + '</div><p class="sx-note"><a class="sx-chg" href="#/class">See the whole study shelf</a></p></div></section>' +
     campusAd(n) +
     '<section class="sx-sec"><div class="wrap"><h2 style="margin-bottom:28px">Why GraphPaper</h2><div class="sx-why">' + why + '</div></div></section>' +
