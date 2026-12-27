@@ -799,6 +799,7 @@ function statKeep(){
   try { localStorage.setItem("gp-stat-hist", JSON.stringify(h)); } catch(e){}
 }
 function statRow(id){
+  if (STAT.miss && STAT.miss[id]) return {s: "down", t: "Its file did not answer."};
   if (id === "notices"){
     var nl = ST.items ? ST.items.length : 0;
     return !ST.loaded ? {s: "checking", t: "Loading the notice list."} : nl ? {s: "ok", t: plu(nl, "published notice") + ", newest from " + fmt(ST.items[0].date) + "."} : {s: "down", t: "The notice list did not load."};
@@ -854,10 +855,11 @@ function statPaint(){
 }
 function statGet(url, method){ return fetch(url, {method: method || "GET", cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r; }); }
 function statHave(url){ return statGet(url, "HEAD").then(function(){ return true; }, function(){ return false; }); }
-function statRun(force){
+function statRun(force, fill){
   if (navigator.webdriver || STAT.running) return;
   if (!force && STAT.at && Date.now() - STAT.at < 30000) return;
-  STAT.running = true; STAT.at = Date.now(); STAT.res = {}; statPaint();
+  STAT.running = true; STAT.at = Date.now(); if (!fill) STAT.res = {};  // a fill round keeps the old text on screen instead of flashing "Checking"
+  statPaint();
   var set = function(id, v){ STAT.res[id] = v; statPaint(); };
   var site = new Promise(function(done){
     loadChecked(function(v, d, ms){
@@ -876,7 +878,16 @@ function statRun(force){
     if (isNaN(h)) throw 0;
     set("posts", {s: h >= 14 ? "late" : "ok", t: "Posts go out at 8 AM and 8 PM. Last one " + (h < 1 ? "under an hour" : plu(h, "hour")) + " ago."});
   }).catch(function(){ set("posts", {s: "late", t: "The last post time could not be read."}); });
-  Promise.all([site, data, posts]).then(function(){ STAT.running = false; STAT.last = Date.now(); statKeep(); statPaint(); });
+  var files = Promise.all(["/updates.json", "/books_1_10.json", "/books_9.json", "/books_11.json", "/books_12.json"].map(statHave)).then(function(a){
+    STAT.miss = {notices: !a[0], books: !(a[1] && a[2] && a[3] && a[4])};
+  });
+  Promise.all([site, data, posts, files]).then(function(){
+    STAT.running = false; STAT.last = Date.now(); statKeep(); statPaint();
+    // First visit: keep running real checks, one after another, until all 7 slots are filled.
+    var h = statHist(), short = STAT_GROUPS.some(function(g){ return g[1].some(function(r){ return (h[r[0]] || []).length < 7; }); });
+    fill = fill || 0;
+    if (short && fill < 6) setTimeout(function(){ if ($("#sban") && !document.hidden) statRun(true, fill + 1); }, 400);
+  });
 }
 function statCopy(){
   var msg = $("#scopied");
