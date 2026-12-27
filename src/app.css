@@ -819,7 +819,8 @@ a:focus-visible .arr,.btn:focus-visible .arr{translate:3px 0}
 
 /* notice: open + share joined into one pill */
 .nx-act .btn.offbtn:not(:only-child){border-radius:999px 0 0 999px}
-.r .nx-act .btn.offbtn+.btn.nx-shr,.r[data-s] .nx-act .btn.offbtn+.btn.nx-shr{margin-left:-8px;flex-basis:72px;width:72px;border-radius:0 999px 999px 0;background:var(--a3);border:2px solid var(--deep,var(--ink));color:var(--ink)}
+.r .nx-act .btn.offbtn+.btn.nx-shr,.r[data-s] .nx-act .btn.offbtn+.btn.nx-shr{margin-left:-30px;flex-basis:84px;width:84px;position:relative;border-radius:18px 40px 40px 18px / 50%;background:var(--a3);border:2px solid var(--deep,var(--ink));color:var(--ink)}
+.nx-act .btn.offbtn:not(:only-child){padding-right:32px}
 .nx-act .btn.offbtn:focus-visible,.nx-act .btn.nx-shr:focus-visible{position:relative;z-index:1}
 
 /* welcome: the two shapes drift slowly */
