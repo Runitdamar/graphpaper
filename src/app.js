@@ -59,16 +59,16 @@ ST.ws = ST.streamSet ? ST.stream : ""; ST.pending = 5;
 function findNotice(a){ var x = null; ST.items.forEach(function(i){ if (i.slug === a || i.id === a) x = i; }); return x; }
 function relatedBox(x, only){
   var cls = only || noticeClasses(x); if (!cls.length) return "";
-  var h = '<div class="card" style="--sh:var(--a3)"><h2 style="font-size:22px;margin:0">Study resources</h2>';
+  var h = '<section class="res" aria-label="Study resources"><h2>Study resources</h2>';
   cls.forEach(function(c){
     var base = "/class-" + c + (hasStreams(c) ? "/" + (ST.streamSet ? ST.stream : "Science").toLowerCase() : ""), links = [];
     links.push(['NCERT books', base + "/books"]);
     if (c >= 9) links.push(['Syllabus 2026-27', base + "/syllabus"]);
     if (c === 10 || c === 12){ links.push(['Sample papers', base + "/sample-papers"]); links.push(['Previous year papers', base + "/previous-year-papers"]); }
     if (c >= 6) links.push(['Question bank', base + "/question-bank"]);
-    h += '<div><b>Class ' + c + '</b><div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px">' + links.map(function(l){ return '<a href="' + l[1] + '" style="text-decoration:underline;font-weight:700">' + l[0] + '</a>'; }).join("") + '</div></div>';
+    h += '<div class="res-g"><h3>Class ' + c + '</h3><ul>' + links.map(function(l){ return '<li><a href="' + l[1] + '"><span>' + l[0] + '</span><i aria-hidden="true">\u2192</i></a></li>'; }).join("") + '</ul></div>';
   });
-  return h + '</div>';
+  return h + '</section>';
 }
 function nurl(x){ return "#/notice/" + encodeURIComponent(x.slug || x.id); }
 function typeOf(x){ return TYPES[x.tag] || TYPES.Circular; }
