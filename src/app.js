@@ -827,8 +827,8 @@ function statStrip(a){
   a = (Array.isArray(a) ? a : []).filter(function(x){ return STAT_WORD[x]; });
   var c = {ok: 0, late: 0, down: 0}, cells = "";
   a.forEach(function(x){ c[x]++; });
-  if (!a.length) cells = "<i></i>";
   a.forEach(function(x){ cells += '<i data-s="' + esc(x) + '"></i>'; });
+  for (var i = a.length; i < 7; i++) cells += "<i></i>";  // always 7 slots; unused ones stay empty
   return '<div class="gp-sh" role="img" aria-label="' + (a.length ? "Last " + plu(a.length, "check") + " on this device: " + c.ok + " operational, " + c.late + " delayed, " + c.down + " not working." : "No earlier checks on this device.") + '">' + cells + '</div>';
 }
 function statList(){
