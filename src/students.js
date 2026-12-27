@@ -46,10 +46,13 @@ function sxFoot(n){
     (n === 10 || n === 12 ? L(base + "/sample-papers", "Sample papers") + L(base + "/previous-year-papers", "Previous-year papers") : "") +
     L(base + "/question-bank", "Question bank") + L("/updates/class-" + n, "Notices");
   var all = [9, 10, 11, 12].map(function(k){ return L("/class-" + k, "Class " + k); }).join("");
-  var info = L("/about", "About") + L("/contact", "Contact") + L("/privacy", "Privacy") + L("/terms", "Terms") + L("/disclaimer", "Disclaimer") + '<li><a href="' + TGURL + '" target="_blank" rel="noopener">Telegram channel</a></li>';
-  var off = SXSRC.map(function(s){ return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join("");
+  var info = L("/about", "About") + L("/contact", "Contact") + L("/privacy", "Privacy") + L("/terms", "Terms") + L("/disclaimer", "Disclaimer");
+  function X(h, t){ return '<li><a href="' + h + '" target="_blank" rel="noopener">' + t + '</a></li>'; }
+  var news = L("/updates/date-sheets", "Date sheets") + L("/updates/results", "Results") + L("/updates/syllabus-changes", "Syllabus changes") + L("/updates/circulars", "Circulars") + X(TGURL, "Telegram channel");
+  var tools = L("/calculator", "Marks and CGPA calculator") + (BLG.n ? L("/blog", "Blog") : "") + X("https://results.cbse.nic.in/", "CBSE results portal") + X("https://www.digilocker.gov.in/", "DigiLocker");
   return '<div class="wrap"><div class="sx-fg"><div><h2>GraphPaper</h2><p style="margin:0">A free study hub for CBSE students.</p></div>' +
-    '<div><h2>Class ' + n + '</h2><ul>' + mine + '</ul></div><div><h2>All classes</h2><ul>' + all + '</ul></div>' +
+    '<div><h2>Class ' + n + '</h2><ul>' + mine + '</ul></div><div><h2>Stay updated</h2><ul>' + news + '</ul></div>' +
+    '<div><h2>Tools</h2><ul>' + tools + '</ul></div><div><h2>All classes</h2><ul>' + all + '</ul></div>' +
     '<div><h2>GraphPaper</h2><ul>' + info + '</ul></div></div>' +
     '<p class="sx-fine">GraphPaper is not run by CBSE or NCERT. Always confirm important updates on the official website.</p>' +
     '<p class="sx-fine sx-offl">Linked to official sources: ' + SXSRC.map(function(x){ return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'; }).join(' · ') + '</p></div>';

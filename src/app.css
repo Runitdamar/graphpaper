@@ -156,7 +156,8 @@ details.arch>summary{cursor:pointer;font-family:Fredoka,'Fredoka Fallback',sans-
 .r[data-s] #foot{background:var(--deep)!important;color:var(--ftx)!important;margin-top:24px!important;padding:48px 0 32px!important}
 .r[data-s] #foot a{color:var(--ftx)}
 @media (hover:hover){.r[data-s] #foot a:hover{color:#fff}}
-.sx-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px}
+.sx-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px 24px}
+.sx-fg>div:first-child{grid-column:1/-1}
 .r[data-s] .sx-fg h2{font-family:'Hanken Grotesk',system-ui,sans-serif!important;font-size:17px;font-weight:700!important;color:var(--paper);margin:0 0 10px}
 .sx-fg ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .sx-fine{margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.28);font-size:15px}

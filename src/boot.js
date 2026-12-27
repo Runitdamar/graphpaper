@@ -53,7 +53,25 @@ function liveChecked(){
     }
   }).catch(function(){});
 }
-var updatesLoad = fetch("/updates.json", {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
-  ST.items = (Array.isArray(d) ? d : []).filter(function(x){ return x && x.status === "approved" && !x.sample; }).sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-}).catch(function(){});
+function loadUpdates(){
+  return fetch("/updates.json", {cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+    ST.items = (Array.isArray(d) ? d : []).filter(function(x){ return x && x.status === "approved" && !x.sample; }).sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }).catch(function(){});
+}
+var updatesLoad = loadUpdates();
 Promise.all([updatesLoad, liveChecked()]).then(function(){ ST.loaded = true; route(true); ready(); });
+
+/* A tab left open picks up new notices by itself: every 5 minutes, and whenever you come back to it. */
+var freshAt = Date.now();
+function freshNotices(){
+  if (document.hidden || !ST.loaded || Date.now() - freshAt < 60000) return;
+  freshAt = Date.now();
+  var was = JSON.stringify(ST.items);
+  Promise.all([loadUpdates(), liveChecked()]).then(function(){
+    var el = document.activeElement, typing = el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName), name = parse().name || "home";
+    if (JSON.stringify(ST.items) !== was && !typing && (name === "home" || name === "updates")) route(true);
+  });
+}
+document.addEventListener("visibilitychange", freshNotices);
+window.addEventListener("pageshow", freshNotices);
+setInterval(freshNotices, 300000);
