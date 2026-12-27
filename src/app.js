@@ -228,13 +228,12 @@ function howStep(n, title, text){
 }
 function landing(){
   var latest = ST.items.slice(0, 3);
-  return '<div class="wrap hr" style="align-items:start"><div>' +
+  return '<div class="wrap hr" style="align-items:start;padding-bottom:0"><div>' +
     '<h1 id="pg" tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.08;margin:0 0 16px">Your school year, all in one cozy place.</h1>' +
     '<p style="color:var(--mut);margin:0 0 22px;max-width:520px;font-size:18px">NCERT books, the syllabus and official CBSE notices for Class 9 to 12. Free, with no sign-up.</p>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:10px;font-weight:700;font-size:15px"><span class="pill" style="background:var(--a3);padding:6px 14px">Class 9 to 12</span><span class="pill" style="background:var(--a4);padding:6px 14px">Official sources only</span><span class="pill" style="background:var(--a5);padding:6px 14px">Free</span></div>' +
     '</div>' +
     '<div id="boards" style="scroll-margin-top:16px"><div class="fr" style="font-weight:600;font-size:26px;margin:0 0 12px">Let\u2019s set up your page</div>' + pickerCard() + '</div></div>' +
-    '<div class="wrap sec"><h2 style="font-size:34px;margin:0 0 8px">What you\u2019ll find here</h2><p style="margin:0 0 24px;color:var(--mut);max-width:560px">Everything links to the official CBSE and NCERT websites. We never host the files ourselves.</p>' +
+    '<div class="wrap sec" style="padding-top:56px"><h2 style="font-size:34px;margin:0 0 8px">What you\u2019ll find here</h2><p style="margin:0 0 24px;color:var(--mut);max-width:560px">Everything links to the official CBSE and NCERT websites. We never host the files ourselves.</p>' +
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">' +
     featCard("--a1", "news", "Official updates", "CBSE circulars, date sheets and results, newest first. Pick your class to start.", "#/home?s=boards") +
     featCard("--a3", "book", "NCERT books", "Class 9 to 12, chapter by chapter, with a whole-book download and a printable book list. Pick your class to start.", "#/home?s=boards") +
