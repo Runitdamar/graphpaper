@@ -959,5 +959,25 @@
     "status": "approved",
     "auto": true,
     "slug": "submission-of-registration-data-of-candidates-for-class-ix-xi-2026-27"
+  },
+  {
+    "id": "cbse-b05053f530",
+    "tag": "Circular",
+    "title": "Press Release: CBSE Successfully Conducts the 22nd Edition of the Central Teacher Eligibility Test (CTET)",
+    "date": "2026-12-31",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Press_Release_CTET_22_13122026.pdf",
+    "status": "approved",
+    "auto": true
+  },
+  {
+    "id": "cbse-2f17ff352c",
+    "tag": "Circular",
+    "title": "Display of NCB Awareness Poster 'Nasha Mukt Vidyalaya - Our School is a DrugFree Campus' in CBSE Affiliated Schools",
+    "date": "2026-12-30",
+    "summary": "",
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_01122026.pdf",
+    "status": "approved",
+    "auto": true
   }
 ]
