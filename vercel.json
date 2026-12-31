@@ -536,6 +536,16 @@
       "source": "/notice/cbse-25ea25d618",
       "destination": "/notice/submission-of-registration-data-of-candidates-for-class-ix-xi-2026-27",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-b05053f530",
+      "destination": "/notice/press-release-cbse-successfully-conducts-the-22nd-edition-of-the-central",
+      "permanent": true
+    },
+    {
+      "source": "/notice/cbse-2f17ff352c",
+      "destination": "/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drugfree",
+      "permanent": true
     }
   ],
   "rewrites": [

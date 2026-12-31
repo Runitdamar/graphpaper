@@ -1,6 +1,6 @@
 # GraphPaper
 
-> GraphPaper is a free study hub for CBSE Classes 9 to 12. It does not host files: it links to NCERT and CBSE official sources (4030 links, 2599 PDFs, 1430 whole-book ZIPs, all re-checked every week) and shows CBSE notices within about 20 minutes of publication. GraphPaper is not an official board website.
+> GraphPaper is a free study hub for CBSE Classes 9 to 12. It does not host files: it links to NCERT and CBSE official sources (4032 links, 2601 PDFs, 1430 whole-book ZIPs, all re-checked every week) and shows CBSE notices within about 20 minutes of publication. GraphPaper is not an official board website.
 
 ## Classes 9 to 12
 
@@ -24,6 +24,8 @@
 
 ## Latest CBSE notices
 
+- [Press Release: CBSE Successfully Conducts the 22nd Edition of the Central Teacher Eligibility Test (CTET)](https://graphpaper.co.in/notice/press-release-cbse-successfully-conducts-the-22nd-edition-of-the-central): published 2026-12-31
+- [Display of NCB Awareness Poster 'Nasha Mukt Vidyalaya - Our School is a DrugFree Campus' in CBSE Affiliated Schools](https://graphpaper.co.in/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drugfree): published 2026-12-30
 - [Submission of Registration Data of Candidates for Class IX/XI, 2026-27](https://graphpaper.co.in/notice/submission-of-registration-data-of-candidates-for-class-ix-xi-2026-27): published 2026-12-24
 - [Press Release : CBSE successfully conducts the 22nd Edition of Central Teacher Eligibility Test (CTET)](https://graphpaper.co.in/notice/press-release-cbse-successfully-conducts-the-22nd-edition-of-central-teacher): published 2026-12-13
 - [Strict Compliance with Attendance requirements under the CBSE Examination Bye-Laws For Board Examinations 2026–2027 – Reg.](https://graphpaper.co.in/notice/strict-compliance-with-attendance-requirements-under-the-cbse-examination-bye): published 2026-12-10
@@ -32,8 +34,6 @@
 - [Guidelines and Standard Operating Procedure (SOP) for Conduct of Practical Examinations/Project Work/Internal Assessment – 2027](https://graphpaper.co.in/notice/guidelines-and-standard-operating-procedure-sop-for-conduct-of-practical): published 2026-12-07
 - [Prior Intimation and Preparatory Measures for Registration of Students in Classes IX and XI for the Academic Session 2026-27 - Reg.](https://graphpaper.co.in/notice/prior-intimation-and-preparatory-measures-for-registration-of-students-in): published 2026-12-07
 - [Online portal for aviling exemptions/facilities by CWSN students in examinations - reg.](https://graphpaper.co.in/notice/online-portal-for-aviling-exemptions-facilities-by-cwsn-students-in): published 2026-12-04
-- [Display of NCB Awareness Poster 'Nasha Mukt Vidyalaya - Our School is a Drug-Free Campus' in CBSE-Affiliated Schools - Reg.](https://graphpaper.co.in/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drug-free): published 2026-12-02
-- [Mandatory Installation of CCTV Surveillance Systems in Schools for Eligibility as Examination Centres for CBSE Class X and Class XII Board Examination, 2027 - reg.](https://graphpaper.co.in/notice/mandatory-installation-of-cctv-surveillance-systems-in-schools-for-eligibility): published 2026-12-02
 
 ## Optional
 
