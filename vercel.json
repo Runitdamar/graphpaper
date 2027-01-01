@@ -546,6 +546,11 @@
       "source": "/notice/cbse-2f17ff352c",
       "destination": "/notice/display-of-ncb-awareness-poster-nasha-mukt-vidyalaya-our-school-is-a-drugfree",
       "permanent": true
+    },
+    {
+      "source": "/notice/cbse-55adfdea89",
+      "destination": "/notice/teacher-training-scholarships-2027-under-the-japanese-government-scholarship",
+      "permanent": true
     }
   ],
   "rewrites": [
